@@ -53,6 +53,7 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .mark { display: block; overflow: visible; transform-origin: 50% 51.5%; transition: transform 520ms var(--spring); }
 .petal { transform-origin: 32px 33px; transition: transform 380ms var(--spring); transition-delay: calc(18ms * var(--late)); }
 .header nav { display: flex; gap: 26px; margin-right: auto; }
+.tools { display: flex; gap: 8px; }
 .header nav a { padding: 10px 0; font-size: 13px; font-weight: 500; color: var(--quiet); text-decoration: none; transition: color 150ms ease; }
 .header nav a[aria-current] { color: var(--ink); }
 

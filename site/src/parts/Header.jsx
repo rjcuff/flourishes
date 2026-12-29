@@ -1,8 +1,8 @@
 import { Flourish, getMuted, onMutedChange, opened, setMuted } from 'flourishes';
 import { useEffect, useRef, useState } from 'react';
-import { NAME } from '../project.js';
+import { NAME, REPOSITORY } from '../project.js';
 import { LINKS } from './links.js';
-import { Logo, Speaker } from './Logo.jsx';
+import { GitHub, Logo, Speaker } from './Logo.jsx';
 
 const MENU = { ...opened, color: 'currentColor' };
 
@@ -44,12 +44,15 @@ export function Header({ route }) {
       <header className="header">
         <a className="logo" href="/" onClick={() => setIsOpen(false)}><Logo />{NAME}</a>
         <nav aria-label="Main"><Links route={route} /></nav>
-        <button type="button" className="icon-button" onClick={() => setMuted(!isMuted)} aria-pressed={!isMuted} aria-label="Sound" title={isMuted ? 'Turn sound on' : 'Turn sound off'}>
-          <Speaker isOn={!isMuted} />
-        </button>
-        <span ref={menuButton} className="menu-button">
-          <Flourish of={MENU} label="Menu" isOn={isOpen} onChange={setIsOpen} size={26} className="icon-button" aria-expanded={isOpen} aria-controls="menu" />
-        </span>
+        <div className="tools">
+          <button type="button" className="icon-button" onClick={() => setMuted(!isMuted)} aria-pressed={!isMuted} aria-label="Sound" title={isMuted ? 'Turn sound on' : 'Turn sound off'}>
+            <Speaker isOn={!isMuted} />
+          </button>
+          <a className="icon-button" href={REPOSITORY} aria-label="GitHub" title="GitHub"><GitHub /></a>
+          <span ref={menuButton} className="menu-button">
+            <Flourish of={MENU} label="Menu" isOn={isOpen} onChange={setIsOpen} size={26} className="icon-button" aria-expanded={isOpen} aria-controls="menu" />
+          </span>
+        </div>
       </header>
       <nav id="menu" className="menu" aria-label="Menu" data-open={isOpen || undefined} inert={!isOpen}><Links route={route} onClick={() => setIsOpen(false)} /></nav>
     </>

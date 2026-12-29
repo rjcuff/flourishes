@@ -2,7 +2,7 @@ import { Card } from '../parts/Card.jsx';
 import { Code, CopyButton } from '../parts/Code.jsx';
 import { Heading } from '../parts/Heading.jsx';
 import { SHARED } from '../shared.js';
-import { PACKAGE } from '../project.js';
+import { PACKAGE, REPOSITORY } from '../project.js';
 
 const ASK = `Make a flourish for when someone checks in. Start with npx ${PACKAGE} new --share checked-in`;
 const STEPS = [
@@ -29,7 +29,7 @@ export default function Community() {
         <ol className="steps">
           {STEPS.map(({ title, text, content }) => <li key={title}><h3>{title}</h3><p>{text}</p>{content}</li>)}
         </ol>
-        <p className="note">A shared flourish is only data, so no stranger's code runs in your app.</p>
+        <p className="note">A shared flourish is only data, so no stranger's code runs in your app. <a href={`${REPOSITORY}/blob/main/CONTRIBUTING.md`}>How to contribute</a></p>
       </section>
     </div>
   );

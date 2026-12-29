@@ -54,21 +54,9 @@ npx flourishes strip flourishes/cart-added.js    # draws every moment, to see th
 
 To share one with everybody, start it with `npx flourishes new --share cart-added`. That one is only data, so it is safe for others to use.
 
-## Work on it
+## Contributing
 
-- `src/` the package: the flourishes, and the engine that plays them
-- `components/` the components
-- `community/` what people shared
-- `agent/`, `bin/`, `skill/` Feel Agent, the commands, the MCP server and the skill
-- `vendor/` is made when you need it: the code reader and the MCP kit that the commands use
-- `site/` the website. The name of the project is in `site/src/project.js`
-
-```sh
-npm install
-npm --prefix site install
-npm run dev     # localhost:4340
-npm test
-```
+Share a flourish, report a problem or change the code: [CONTRIBUTING.md](https://github.com/rjcuff/flourishes/blob/main/CONTRIBUTING.md) says how.
 
 ## License
 
