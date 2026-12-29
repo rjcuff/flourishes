@@ -1,9 +1,11 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import './styles.css';
+import { inject } from '@vercel/analytics';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from './App.jsx';
 import { getRoute } from './parts/useRoute.js';
+import { ADDRESS } from './project.js';
 import { findRoute, loadAll } from './routes.jsx';
 
 const root = document.getElementById('root');
@@ -16,3 +18,6 @@ if (root.firstElementChild) hydrateRoot(root, app); else createRoot(root).render
 
 // The other pages come in when there is nothing else to do, so going there takes no time.
 setTimeout(() => loadAll().catch(() => {}), 2500);
+
+// Vercel counts the visits, only on the real site.
+if (location.origin === ADDRESS) inject();
