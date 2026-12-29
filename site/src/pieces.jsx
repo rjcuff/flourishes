@@ -1,0 +1,55 @@
+import { useState } from 'react';
+import { CopyField } from '../../components/CopyField.jsx';
+import { FollowButton } from '../../components/FollowButton.jsx';
+import { LikeButton } from '../../components/LikeButton.jsx';
+import { PasswordField } from '../../components/PasswordField.jsx';
+import { SaveButton } from '../../components/SaveButton.jsx';
+import { StarRating } from '../../components/StarRating.jsx';
+import { TaskRow } from '../../components/TaskRow.jsx';
+import { UndoRow } from '../../components/UndoRow.jsx';
+import { Check } from './parts/Check.jsx';
+import { PACKAGE } from './project.js';
+
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
+
+function Save() {
+  const [fails, setFails] = useState(false);
+  async function save() {
+    await wait(1100);
+    if (fails) throw new Error('This one was meant to fail');
+  }
+  return (
+    <>
+      <SaveButton onSave={save} />
+      <Check isOn={fails} onChange={setFails}>Let it fail</Check>
+    </>
+  );
+}
+
+const FILES = ['Desk lamp.fig', 'Colors, second try.png', 'Notes from Monday.md'];
+
+function Undo() {
+  const [files, setFiles] = useState(FILES);
+  if (files.length === 0) return <button type="button" className="pill" onClick={() => setFiles(FILES)}>Put the files back</button>;
+  return (
+    <ul className="files">
+      {files.map((file) => <UndoRow key={file} name={file} onDelete={() => setFiles((all) => all.filter((other) => other !== file))}><p>{file}</p></UndoRow>)}
+    </ul>
+  );
+}
+
+const TASKS = ['Water the plants', 'Call the landlord', 'Buy a lamp'];
+const Tasks = () => <ul className="files">{TASKS.map((task) => <li key={task}><TaskRow>{task}</TaskRow></li>)}</ul>;
+
+// The components on the page. name is also the name in the package.
+// What is on show for each component of pieceList.js.
+export const SHOWS = {
+  'save-button': Save,
+  'like-button': () => <LikeButton others={128} />,
+  'follow-button': () => <FollowButton />,
+  'star-rating': () => <StarRating />,
+  'password-field': () => <PasswordField defaultValue="correct horse" autoComplete="off" />,
+  'task-row': Tasks,
+  'copy-field': () => <CopyField text={`npm install ${PACKAGE}`} />,
+  'undo-row': Undo,
+};

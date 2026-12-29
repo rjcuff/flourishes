@@ -1,0 +1,32 @@
+.like-button {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  height: 44px;
+  justify-content: center;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 22px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--out), background-color 200ms ease;
+  will-change: transform; /* its own layer, so the digits are not drawn again at every size */
+}
+.like-button:active { transform: scale(0.97); }
+/* The color comes with the hit, 80 ms after the press. It goes at once. */
+.like-button[aria-pressed='true'] { background: color-mix(in srgb, #ff4d6d 16%, transparent); transition-delay: 0ms, 80ms; }
+
+.like-count { display: flex; font-variant-numeric: tabular-nums; line-height: 1.5; }
+.like-digit { display: grid; overflow: hidden; }
+.like-digit > span { grid-area: 1 / 1; transition: transform 240ms var(--out), opacity 160ms ease; will-change: transform; }
+.like-digit > span:last-child { transform: translateY(80%); opacity: 0; }
+.like-count[data-on] .like-digit > span { transition: transform 280ms var(--out), opacity 200ms ease; transition-delay: calc(80ms + 35ms * var(--turn)); }
+.like-count[data-on] .like-digit > span:first-child:not(:last-child) { transform: translateY(-80%); opacity: 0; }
+.like-count[data-on] .like-digit > span:last-child { transform: none; opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .like-button:active { transform: none; filter: brightness(0.85); }
+  .like-digit > span { transform: none !important; transition-property: opacity !important; }
+}

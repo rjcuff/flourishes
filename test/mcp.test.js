@@ -1,0 +1,22 @@
+import assert from 'node:assert/strict';
+import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+
+const root = fileURLToPath(new URL('..', import.meta.url));
+const client = new Client({ name: 'test', version: '1.0.0' });
+await client.connect(new StdioClientTransport({ command: process.execPath, args: ['bin/flourishes.js', 'mcp'], cwd: root }));
+after(() => client.close());
+
+const call = async (name, args = {}) => (await client.callTool({ name, arguments: args })).content[0].text;
+
+test('an agent can list, read and scan', async () => {
+  const { tools } = await client.listTools();
+  assert.deepEqual(tools.map(({ name }) => name), ['list_flourishes', 'get_flourish', 'list_components', 'get_component', 'find_dead_spots']);
+  assert.equal(JSON.parse(await call('list_flourishes')).length, 30);
+  assert.match(await call('get_flourish', { name: 'liked' }), /isOn=\{isOn\}[\s\S]*flourishes\/draw/);
+  assert.equal(JSON.parse(await call('list_components')).length, 8);
+  assert.match(await call('get_component', { name: 'undo-row' }), /UndoRow\.jsx[\s\S]*UndoRow\.css/);
+  assert.ok(JSON.parse(await call('find_dead_spots', { folder: 'src' })).files > 10);
+});

@@ -1,0 +1,53 @@
+{
+  "name": "coffee-ready",
+  "title": "Coffee ready",
+  "about": "The cup lands, and the steam rises",
+  "by": { "name": "Flourishes, as an example" },
+  "color": "#d98a4b",
+  "length": 1500,
+  "impact": 170,
+  "sounds": [[0, "pick", 0.4], [165, "drop", 0.8], [330, "pop", 0.4]],
+  "parts": [
+    {
+      "shape": "M25 21c-3-3.5 3-6 0-10",
+      "kind": "line",
+      "width": 4,
+      "moves": [
+        { "at": 90, "draw": 0, "ease": "out" },
+        { "at": 260, "y": 3 },
+        { "at": 560, "draw": 1, "y": 0, "ease": "out" }
+      ]
+    },
+    {
+      "shape": "M36 21c-3-3.5 3-6 0-10",
+      "kind": "line",
+      "width": 4,
+      "moves": [
+        { "at": 90, "draw": 0, "ease": "out" },
+        { "at": 340, "y": 3 },
+        { "at": 660, "draw": 1, "y": 0, "ease": "out" }
+      ]
+    },
+    {
+      "shape": "M46 33.5h2.5a5.5 5.5 0 0 1 0 11H46",
+      "kind": "line",
+      "around": [32, 56],
+      "moves": [
+        { "at": 80, "y": -4, "ease": "out" },
+        { "at": 170, "y": 0, "ease": "in" },
+        { "at": 230, "y": 1.5, "ease": "out" },
+        { "at": 700, "y": 0, "ease": "settle" }
+      ]
+    },
+    {
+      "shape": "M13.5 27h34a2.5 2.5 0 0 1 2.5 2.5V43a12 12 0 0 1-12 12H23a12 12 0 0 1-12-12V29.5a2.5 2.5 0 0 1 2.5-2.5z",
+      "around": [30.5, 55],
+      "moves": [
+        { "at": 80, "y": -4, "ease": "out" },
+        { "at": 170, "y": 0, "ease": "in" },
+        { "at": 215, "high": 0.95, "wide": 1.025, "ease": "out" },
+        { "at": 700, "high": 1, "wide": 1, "ease": "settle" }
+      ]
+    }
+  ]
+}

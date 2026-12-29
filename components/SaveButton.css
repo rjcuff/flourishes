@@ -1,0 +1,64 @@
+.save-button {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --icon: calc(20px + 0.5em); /* the icon and the gap after it */
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  justify-content: center;
+  height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #ededed;
+  color: #141414;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--out);
+  will-change: transform; /* its own layer, so the letters are not drawn again at every size */
+}
+.save-button:active { transform: scale(0.97); }
+
+/* The answer spreads out from the icon. */
+.save-button::before {
+  --icon-center: calc(30px + var(--near, 0px));
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #3ed47a;
+  clip-path: circle(0 at var(--icon-center) 50%);
+  opacity: 0;
+  transition: opacity 200ms ease, clip-path 0ms 200ms;
+}
+.save-button[data-state='saved']::before {
+  clip-path: circle(130% at var(--icon-center) 50%);
+  opacity: 1;
+  transition: clip-path 300ms var(--out);
+}
+
+/* At rest there is only the word, in the middle. With the icon, the two of them are in the middle. */
+.save-button svg { opacity: 0; transform: translateX(var(--near, 0px)); transition: opacity 140ms ease; will-change: transform; }
+.save-button svg > g > g { color: inherit !important; }
+.save-button[data-state='failed'] svg > g > g { color: #d92d20 !important; }
+.save-button:is([data-state='busy'], [data-state='saved'], [data-state='failed']) svg { opacity: 1; }
+.save-button:is([data-state='saved'], [data-state='failed']) svg { transition: opacity 140ms ease, transform 240ms var(--out); }
+
+/* All the words are on top of each other, so the button never changes size. */
+.save-words { display: grid; justify-items: center; transform: translateX(calc(var(--icon) / -2)); will-change: transform; }
+.save-words[data-placed] { justify-items: start; transform: translateX(calc(var(--near) - var(--icon) / 2)); transition: transform 240ms var(--out); }
+.save-button:is([data-state='busy'], [data-state='saved'], [data-state='failed']) .save-words { transform: translateX(var(--near)); }
+
+/* One word goes as fast as the other comes. Their light adds up, so a letter that is in both does not even flicker. */
+.save-words > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; mix-blend-mode: plus-lighter; transition: opacity 150ms linear; }
+.save-words > [data-on] { opacity: 1; }
+
+.save-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .save-button:active { transform: none; filter: brightness(0.85); }
+  .save-button::before, .save-button[data-state='saved']::before { clip-path: none; transition: opacity 200ms ease; }
+  .save-button svg, .save-button[data-state] svg { transition: opacity 140ms ease; }
+  .save-words[data-placed] { transition: none; }
+}

@@ -1,0 +1,171 @@
+#!/usr/bin/env node
+import { cp, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
+import { join, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { checkFlourish } from '../agent/check.js';
+import { checkShared, getShareLink, sharedStarter } from '../agent/community.js';
+import { COMPONENTS, getFiles } from '../agent/components.js';
+import { flourishes, getSource, names, USES } from '../agent/library.js';
+import { report } from '../agent/report.js';
+import { scan } from '../agent/scan.js';
+import { drawStrip } from '../agent/strip.js';
+import { fromData } from '../src/engine/fromData.js';
+
+const HELP = `
+  npx flourishes scan [folder]      find the dead spots in a React app. Changes nothing
+  npx flourishes list               every flourish and component there is
+  npx flourishes add saved liked    copy flourishes into your project, to change as you like
+  npx flourishes add undo-row       the same for a component: a jsx and a css file
+  npx flourishes skill              teach your coding agent to use, fix and make flourishes
+  npx flourishes mcp                the same, as an MCP server
+
+  npx flourishes new cart-added     start one of your own
+  npx flourishes check <file>       find mistakes in it
+  npx flourishes strip <file>       draw it as a film strip, to see the motion
+
+  npx flourishes new --share my-idea  start one for the community page. It is only data, no code
+  npx flourishes share <file>         check it, and send it in
+
+  scan   --all shows everything, --json is for programs, --min 80 fails below that score
+  add    --dir <folder> is where they go, ./flourishes if left out
+  skill  --codex puts it in .agents, where Codex looks. Without it, it goes in .claude
+`;
+
+function fail(text) {
+  console.error(text);
+  process.exit(1);
+}
+
+// Takes --name value, or --name, out of the words.
+function takeOption(words, name, needsValue) {
+  const at = words.indexOf(`--${name}`);
+  if (at === -1) return undefined;
+  const [, value] = words.splice(at, needsValue ? 2 : 1);
+  if (needsValue && !value) fail(`--${name} needs a value.`);
+  return needsValue ? value : true;
+}
+
+// Never writes over a file that is already there: it may have been changed by hand.
+async function save(path, text) {
+  try {
+    await writeFile(path, text, { flag: 'wx' });
+    console.log(`Added ${path}`);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    console.log(`Skipped ${path}, it is already there`);
+  }
+}
+
+// The code of one from the community page, or null.
+async function getCommunity(name) {
+  const text = await readFile(new URL(`../community/${name}.json`, import.meta.url), 'utf8').catch(() => null);
+  if (!text) return null;
+  return `import { fromData } from 'flourishes/draw';\n\nexport const ${getVariable(name)} = fromData(${text.trim()});\n`;
+}
+
+const getVariable = (name) => name.replace(/-+(.)?/g, (_, letter = '') => letter.toUpperCase());
+const isShared = (file) => file?.endsWith('.json');
+
+async function readShared(file) {
+  try {
+    return JSON.parse(await readFile(file, 'utf8'));
+  } catch (error) {
+    return fail(`${file} could not be read: ${error.message}`);
+  }
+}
+
+async function open(file) {
+  if (!file) fail('Which file?');
+  if (isShared(file)) {
+    const data = await readShared(file);
+    const problems = checkShared(data);
+    if (problems.length > 0) fail(problems.join('\n'));
+    return [[data.name, fromData(data)]];
+  }
+  return Object.entries(await import(pathToFileURL(resolve(file))));
+}
+
+const commands = {
+  async scan(words) {
+    const isFull = takeOption(words, 'all');
+    const isJson = takeOption(words, 'json');
+    const min = takeOption(words, 'min', true);
+    if (min !== undefined && !(Number(min) >= 0)) fail('--min needs a number, like --min 80');
+    const root = resolve(words[0] ?? '.');
+    if (!(await stat(root).catch(() => null))?.isDirectory()) fail(`There is no folder ${root}`);
+    const result = await scan(root);
+    console.log(isJson ? JSON.stringify(result, null, 2) : report(result, { isFull }));
+    if (min !== undefined && result.score !== null && result.score < min) process.exitCode = 1;
+  },
+  list() {
+    for (const { name } of flourishes) console.log(`  ${name.padEnd(15)} ${USES[name]}`);
+    console.log('\nComponents\n');
+    for (const [name, { use }] of Object.entries(COMPONENTS)) console.log(`  ${name.padEnd(15)} ${use}`);
+  },
+  async add(words) {
+    const folder = takeOption(words, 'dir', true) ?? 'flourishes';
+    const shared = (await readdir(new URL('../community/', import.meta.url))).map((file) => file.replace('.json', ''));
+    const all = [...names, ...Object.keys(COMPONENTS), ...shared];
+    if (words.length === 0) fail(`Which one? There is: ${all.join(', ')}.`);
+    const unknown = words.filter((name) => !all.includes(name));
+    if (unknown.length > 0) fail(`There is no ${unknown.join(', ')}. There is: ${all.join(', ')}.`);
+    const hasTypes = Boolean(await stat('tsconfig.json').catch(() => null));
+    await mkdir(folder, { recursive: true });
+    for (const name of words) {
+      const files = COMPONENTS[name] ? await getFiles(name, { hasTypes }) : [{ name: `${name}.js`, text: names.includes(name) ? await getSource(name) : await getCommunity(name) }];
+      if (hasTypes && !COMPONENTS[name]) files.push({ name: `${name}.d.ts`, text: `import type { FlourishData } from 'flourishes';\n\nexport const ${getVariable(name)}: FlourishData;\n` });
+      for (const file of files) await save(join(folder, file.name), file.text);
+    }
+  },
+  async new(words) {
+    const forOthers = takeOption(words, 'share');
+    const folder = takeOption(words, 'dir', true) ?? 'flourishes';
+    const [name] = words;
+    if (!/^[a-z][a-z0-9-]*$/.test(name ?? '')) fail('Give it a name in small letters, like: npx flourishes new cart-added');
+    if (forOthers) {
+      await save(`${name}.json`, `${JSON.stringify({ ...sharedStarter, name }, null, 2)}\n`);
+      return;
+    }
+    const text = await readFile(new URL('../agent/starter.js', import.meta.url), 'utf8');
+    await mkdir(folder, { recursive: true });
+    await save(join(folder, `${name}.js`), text.replace('const starter', `const ${getVariable(name)}`).replace('my-flourish', name));
+  },
+  async check([file]) {
+    for (const [name, flourish] of await open(file)) {
+      const problems = checkFlourish(flourish);
+      console.log(problems.length === 0 ? `${name} is fine` : `${name}\n${problems.map((text) => `  ${text}`).join('\n')}`);
+      if (problems.length > 0) process.exitCode = 1;
+    }
+  },
+  async share([file]) {
+    if (!isShared(file)) fail('Which file? It ends in .json. Start one with: npx flourishes new --share my-idea');
+    const [[name]] = await open(file);
+    const { bugs } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+    console.log(`${name} is fine.`);
+    console.log(`\nOpen this to send it in. GitHub makes the pull request for you:\n\n${getShareLink(bugs.replace('/issues', ''), await readShared(file))}`);
+  },
+  async strip([file]) {
+    const all = names.includes(file) ? flourishes.filter(({ name }) => name === file).map((flourish) => [file, flourish]) : await open(file);
+    for (const [name, flourish] of all) {
+      await writeFile(`${name}-strip.svg`, drawStrip(flourish));
+      console.log(`Drew ${name}-strip.svg`);
+    }
+  },
+  async skill(words) {
+    const target = join(takeOption(words, 'codex') ? '.agents' : '.claude', 'skills', 'flourishes');
+    await cp(fileURLToPath(new URL('../skill', import.meta.url)), target, { recursive: true });
+    console.log(`Added ${target}`);
+  },
+  async mcp() {
+    const { start } = await import('./mcp.js');
+    await start();
+  },
+};
+
+const [command, ...words] = process.argv.slice(2);
+if (!Object.hasOwn(commands, command ?? '')) {
+  console.log(HELP);
+  if (command && command !== 'help' && command !== '--help') process.exitCode = 1;
+} else {
+  await commands[command](words);
+}

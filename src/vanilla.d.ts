@@ -1,0 +1,124 @@
+/** The sounds there are. */
+export type Cue =
+  | 'press' | 'release' | 'tick' | 'notch' | 'on' | 'off'
+  | 'stop' | 'wind' | 'lock' | 'key' | 'error' | 'success'
+  | 'tap' | 'pop' | 'like' | 'pick' | 'drop' | 'snap'
+  | 'unlock' | 'open' | 'close' | 'send' | 'receive' | 'notify'
+  | 'warning' | 'trash' | 'undo' | 'shutter';
+
+/**
+ * [time in ms, name of the sound, how hard it hits from 0 to 1, how a phone buzzes with it].
+ * The buzz is a number of ms, a list like [10, 60, 20], which is buzz, pause, buzz, or 0 for none.
+ */
+export type Sound = [time: number, cue: Cue, force?: number, buzz?: number | number[]];
+/**
+ * Draws one moment as svg in currentColor, on a 64 by 64 grid. id keeps its masks apart from other icons.
+ * fill goes from 0 to 1 when it gets its color.
+ */
+export type Draw = (time: number, id: string, fill: number) => string;
+
+export interface FlourishData {
+  name: string;
+  /** What it turns into at the hit. Before that it has the color of the text. */
+  color: string;
+  /** ms */
+  length: number;
+  /** The moment of the hit, in ms. Here it gets its color. */
+  impact: number;
+  sounds: Sound[];
+  draw: Draw;
+  /** It stays in color when it is over. */
+  keeps?: boolean;
+  /** It can be switched on and off, like a heart. */
+  toggles?: boolean;
+  /** The piece that repeats while a promise is pending. */
+  loop?: [start: number, end: number];
+  /** What it does instead when that promise fails. */
+  failed?: { color: string; sounds: Sound[]; draw: Draw };
+}
+
+export const saved: FlourishData;
+export const liked: FlourishData;
+export const sent: FlourishData;
+export const copied: FlourishData;
+export const deleted: FlourishData;
+export const added: FlourishData;
+export const uploaded: FlourishData;
+export const locked: FlourishData;
+export const loading: FlourishData;
+export const done: FlourishData;
+export const failed: FlourishData;
+export const notified: FlourishData;
+export const starred: FlourishData;
+export const followed: FlourishData;
+export const pinned: FlourishData;
+export const hidden: FlourishData;
+export const opened: FlourishData;
+export const played: FlourishData;
+export const dimmed: FlourishData;
+export const muted: FlourishData;
+export const expanded: FlourishData;
+export const checked: FlourishData;
+export const shared: FlourishData;
+export const downloaded: FlourishData;
+export const edited: FlourishData;
+export const archived: FlourishData;
+export const undone: FlourishData;
+export const refreshed: FlourishData;
+export const scheduled: FlourishData;
+export const paid: FlourishData;
+
+export interface PlayOptions { until?: Promise<unknown>; isQuiet?: boolean }
+
+export interface ConnectOptions {
+  id?: string;
+  /** For a flourish that toggles: whether it starts filled. */
+  isOn?: boolean;
+  hasSound?: boolean;
+  /** Called on every press. Return a promise and loading waits for it. */
+  until?: () => Promise<unknown> | void;
+  onChange?: (isOn: boolean) => void;
+  onFrame?: (time: number) => void;
+}
+export interface FlourishControls {
+  play(options?: PlayOptions): void;
+  /** Turns it on or off without a press. */
+  set(isOn: boolean, options?: { isQuiet?: boolean }): void;
+  /** Shows one exact time, without sound. */
+  seek(time: number): void;
+  /** 1 is normal, 0.1 is ten times slower. */
+  setSpeed(speed: number): void;
+  isPlaying(): boolean;
+  remove(): void;
+}
+/** Puts the icon in a button and plays it on every press. */
+export function addFlourish(button: HTMLElement, flourish: FlourishData, options?: ConnectOptions & { size?: number | string }): FlourishControls;
+export function connectFlourish(button: HTMLElement, svg: SVGElement, flourish: FlourishData, options?: ConnectOptions): FlourishControls;
+
+export interface Player {
+  play(options?: PlayOptions): void;
+  turnOff(options?: { isQuiet?: boolean }): void;
+  press(): void;
+  release(): void;
+  seek(time: number): void;
+  stop(): void;
+  setSpeed(speed: number): void;
+  getTime(): number;
+  isPlaying(): boolean;
+}
+export function createPlayer(svg: SVGElement, flourish: FlourishData, options: {
+  id: string; isOn?: boolean; hasSound?: boolean; onFrame?: (time: number) => void; onEnd?: () => void;
+}): Player;
+/** One moment of a flourish as svg. fill goes from 0, in the color of the text, to 1, in its own. */
+export function drawFlourish(flourish: FlourishData, time: number, id: string, fill?: number): string;
+
+/** Turns a shared flourish, which is only data, into one that plays. Check it first with npx flourishes check. */
+export function fromData(data: object): FlourishData;
+
+/** One small tick for every tap on an iPhone, for a button of your own. Returns a function that takes it out again. */
+export function addTapBuzz(button: HTMLElement): () => void;
+
+/** Turns all sound off. Haptics stay. */
+export function setMuted(isMuted: boolean): void;
+export function getMuted(): boolean;
+export function onMutedChange(listener: (isMuted: boolean) => void): () => void;

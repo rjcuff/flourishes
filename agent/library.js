@@ -1,0 +1,63 @@
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import * as library from '../src/flourishes/index.js';
+
+export const flourishes = Object.values(library);
+export const names = flourishes.map(({ name }) => name);
+
+// When to use each one, for people and for coding agents.
+export const USES = {
+  saved: 'Save or bookmark something. Can be switched off again.',
+  liked: 'Like or favorite something. Can be switched off again.',
+  sent: 'Send a message, submit a form, publish a post.',
+  copied: 'Copy a link or a piece of code.',
+  deleted: 'Delete something, or throw it away.',
+  added: 'Add something to a cart or a list.',
+  uploaded: 'Upload or publish a file.',
+  locked: 'Lock something, or make it private.',
+  starred: 'Star or favorite something. Can be switched off again.',
+  followed: 'Follow a person or a page. Can be switched off again.',
+  pinned: 'Pin something to the top. Can be switched off again.',
+  hidden: 'Hide something, like a password or a layer. Can be switched off again.',
+  opened: 'Open and close a menu.',
+  played: 'Play and pause.',
+  dimmed: 'Switch between a light and a dark theme.',
+  muted: 'Turn sound off and on.',
+  expanded: 'Show more, and less again.',
+  checked: 'Tick something off. Can be switched off again.',
+  shared: 'Share something with others.',
+  downloaded: 'Download or export a file.',
+  edited: 'Rename or change something.',
+  archived: 'Put something away without deleting it.',
+  undone: 'Take back what just happened.',
+  refreshed: 'Load the newest version of something.',
+  scheduled: 'Pick a day, or book something.',
+  loading: 'Anything that takes time. Goes round until a promise settles, then shows a check or a cross.',
+  paid: 'A payment went through.',
+  done: 'A bigger thing is finished, like a payment or a last step.',
+  failed: 'Something went wrong.',
+  notified: 'Something new arrived.',
+};
+
+// What it says on the button.
+const VERBS = {
+  saved: 'Save', liked: 'Like', starred: 'Star', followed: 'Follow', pinned: 'Pin', hidden: 'Hide', opened: 'Menu',
+  played: 'Play', dimmed: 'Dark theme', muted: 'Mute', expanded: 'Show more', checked: 'Done',
+  sent: 'Send', copied: 'Copy link', deleted: 'Delete', added: 'Add to cart', uploaded: 'Upload', locked: 'Lock',
+  shared: 'Share', downloaded: 'Download', edited: 'Rename', archived: 'Archive', undone: 'Undo', refreshed: 'Refresh', scheduled: 'Book',
+};
+
+// The code of a flourish, ready to live in someone's project.
+export async function getSource(name) {
+  const text = await readFile(fileURLToPath(new URL(`../src/flourishes/${name}.js`, import.meta.url)), 'utf8');
+  const parts = [...text.matchAll(/import \{ (.+?) \} from '\.\.\/engine\/\w+\.js';\n/g)].flatMap(([, list]) => list.split(', '));
+  return `import { ${parts.sort().join(', ')} } from 'flourishes/draw';\n${text.replace(/import .+? from '\.\.\/engine\/\w+\.js';\n/g, '')}`;
+}
+
+export function getUsage(name) {
+  const { toggles, loop } = library[name];
+  if (loop) return `import { Flourish, loading } from 'flourishes';\n\n<Flourish of={loading} until={() => save(file)}>Save</Flourish>`;
+  if (toggles) return `import { Flourish, ${name} } from 'flourishes';\n\n<Flourish of={${name}} label="${VERBS[name]}" isOn={isOn} onChange={setIsOn} />`;
+  if (['failed', 'notified', 'done', 'paid'].includes(name)) return `import { ${name}, useFlourish } from 'flourishes';\n\nconst [icon, player] = useFlourish(${name});\n// when it happens:\nplayer.current.play();`;
+  return `import { Flourish, ${name} } from 'flourishes';\n\n<Flourish of={${name}} onClick={onClick}>${VERBS[name]}</Flourish>`;
+}

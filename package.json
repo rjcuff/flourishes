@@ -1,0 +1,72 @@
+{
+  "name": "flourishes",
+  "version": "0.1.0",
+  "description": "Make your app feel as good as it looks. Icons, sounds and haptics that move together, ready to drop into your app.",
+  "license": "MIT",
+  "author": "Ryan Cuff",
+  "homepage": "https://flourishes.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rjcuff/flourishes.git"
+  },
+  "bugs": "https://github.com/rjcuff/flourishes/issues",
+  "keywords": ["icons", "animation", "sound", "haptics", "microinteractions", "ui", "react", "mcp", "agent-skill"],
+  "type": "module",
+  "sideEffects": false,
+  "bin": {
+    "flourishes": "bin/flourishes.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./vanilla": {
+      "types": "./src/vanilla.d.ts",
+      "default": "./src/vanilla.js"
+    },
+    "./draw": {
+      "types": "./src/draw.d.ts",
+      "default": "./src/draw.js"
+    }
+  },
+  "files": [
+    "src",
+    "components",
+    "agent",
+    "community",
+    "bin",
+    "skill",
+    "vendor"
+  ],
+  "scripts": {
+    "dev": "npm --prefix site run dev",
+    "phone": "npm --prefix site run phone",
+    "build": "npm --prefix site run build",
+    "preview": "npm --prefix site run preview",
+    "test": "node --test test/*.test.js",
+    "vendor": "node scripts/vendor.js",
+    "predev": "npm run vendor",
+    "prephone": "npm run vendor",
+    "prebuild": "npm run vendor",
+    "pretest": "npm run vendor",
+    "prepack": "npm run vendor"
+  },
+  "devDependencies": {
+    "@babel/parser": "^7.29.21",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "esbuild": "^0.28.2",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,32 @@
+.follow-button {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  justify-content: center;
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: #ededed;
+  color: #141414;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 160ms var(--out), background-color 200ms ease, color 200ms ease;
+  will-change: transform; /* its own layer, so the letters are not drawn again at every size */
+}
+.follow-button:active { transform: scale(0.97); }
+.follow-button[aria-pressed='true'] { background: color-mix(in srgb, #4a8dff 18%, transparent); color: #6ea4ff; }
+
+/* Both words are on top of each other, so the button never changes size. */
+.follow-button svg, .follow-words { transform: translateX(var(--near, 0px)); transition: transform 240ms var(--out); will-change: transform; }
+.follow-button[data-still] :is(svg, .follow-words) { transition: none; }
+.follow-words { display: grid; justify-items: start; }
+
+/* Their light adds up, so the letters that are in both do not even flicker. */
+.follow-words > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; mix-blend-mode: plus-lighter; transition: opacity 150ms linear; }
+.follow-words > [data-on] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .follow-button:active { transform: none; filter: brightness(0.85); }
+  .follow-button svg, .follow-words { transition: none; }
+}
