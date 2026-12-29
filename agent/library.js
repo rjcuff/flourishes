@@ -49,7 +49,8 @@ const VERBS = {
 
 // The code of a flourish, ready to live in someone's project.
 export async function getSource(name) {
-  const text = await readFile(fileURLToPath(new URL(`../src/flourishes/${name}.js`, import.meta.url)), 'utf8');
+  const file = await readFile(fileURLToPath(new URL(`../src/flourishes/${name}.js`, import.meta.url)), 'utf8');
+  const text = file.replaceAll('\r\n', '\n'); // git on Windows can change the line endings
   const parts = [...text.matchAll(/import \{ (.+?) \} from '\.\.\/engine\/\w+\.js';\n/g)].flatMap(([, list]) => list.split(', '));
   return `import { ${parts.sort().join(', ')} } from 'flourishes/draw';\n${text.replace(/import .+? from '\.\.\/engine\/\w+\.js';\n/g, '')}`;
 }
