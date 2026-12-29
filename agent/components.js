@@ -32,6 +32,26 @@ export const COMPONENTS = {
     use: 'Something to do, in a list or an onboarding, that gets crossed off.',
     usage: "import { TaskRow } from './flourishes/TaskRow';\n\n<TaskRow isDone={isDone} onChange={setIsDone}>Water the plants</TaskRow>",
   },
+  'cart-button': {
+    file: 'CartButton',
+    use: 'Add to cart, and then how many. For shops, tickets and food.',
+    usage: "import { CartButton } from './flourishes/CartButton';\n\n<CartButton count={count} onChange={setCount} />",
+  },
+  'message-box': {
+    file: 'MessageBox',
+    use: 'A place to write a message in, for a chat, comments or an AI. If it does not get through, the text comes back.',
+    usage: "import { MessageBox } from './flourishes/MessageBox';\n\n<MessageBox onSend={(text) => send(text)} />",
+  },
+  'upload-row': {
+    file: 'UploadRow',
+    use: 'Pick a file or drop one, and see how far the upload is. It can be stopped, and tried again.',
+    usage: "import { UploadRow } from './flourishes/UploadRow';\n\n<UploadRow onUpload={(file, { onProgress, signal }) => upload(file, onProgress, signal)} />",
+  },
+  switch: {
+    file: 'Switch',
+    use: 'A setting that is on or off.',
+    usage: "import { Switch } from './flourishes/Switch';\n\n<Switch label=\"Reminders\" isOn={isOn} onChange={setIsOn} />",
+  },
   'copy-field': {
     file: 'CopyField',
     use: 'A link, a key or a command that people copy.',

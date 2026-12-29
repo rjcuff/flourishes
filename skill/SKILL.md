@@ -27,10 +27,11 @@ import { Flourish, liked, loading } from 'flourishes';
 
 | Flourish | Use it for |
 | --- | --- |
-| `saved`, `liked`, `starred`, `followed`, `pinned`, `hidden`, `opened`, `played`, `dimmed`, `muted`, `expanded`, `checked` | Things that switch on and off. They take `isOn` and `onChange` |
-| `sent`, `copied`, `deleted`, `added`, `uploaded`, `locked`, `shared`, `downloaded`, `edited`, `archived`, `undone`, `refreshed`, `scheduled` | Something someone just did. They take `onClick` |
+| `saved`, `liked`, `starred`, `followed`, `pinned`, `hidden`, `opened`, `played`, `dimmed`, `muted`, `expanded`, `checked`, `reacted`, `voted`, `recorded`, `connected`, `filtered` | Things that switch on and off. They take `isOn` and `onChange` |
+| `sent`, `copied`, `deleted`, `added`, `uploaded`, `locked`, `shared`, `downloaded`, `edited`, `archived`, `undone`, `refreshed`, `scheduled`, `commented`, `searched`, `reminded` | Something someone just did. They take `onClick` |
 | `loading` | Anything that takes time. `until` returns a promise, and the icon becomes a check, or a red cross if the promise fails. Before that it is an open ring. `save-button` has no icon until it is pressed |
 | `done`, `paid`, `failed`, `notified` | Something that happened by itself |
+| `lit`, `won` | A streak that goes on, and a goal or a level that is reached |
 
 For what nobody pressed:
 
@@ -44,6 +45,7 @@ player.current.play();
 - `size` is a number of pixels or any CSS size. It is 1.5em if left out.
 - Without React: `addFlourish(button, liked)` from `flourishes/vanilla`.
 - People who ask their device for less motion get a fade and the sound. That is built in.
+- `playSound('tap')` from `flourishes` plays one of the sounds, and buzzes, for something without an icon.
 - `setMuted(true)` turns all sound off. If an app has a sound setting, connect it.
 
 ## Components
@@ -58,6 +60,10 @@ player.current.play();
 | `star-rating` | One to five stars. `value` and `onChange` |
 | `password-field` | A password input with an eye. Every prop goes to the input |
 | `task-row` | Something to do that gets crossed off. `isDone` and `onChange` |
+| `cart-button` | Add to cart, and then how many. `count` and `onChange` |
+| `message-box` | A message for a chat, comments or an AI. `onSend` returns a promise, and the text comes back if it fails |
+| `upload-row` | Pick or drop a file, with progress, stop and try again. `onUpload(file, { onProgress, signal })` returns a promise |
+| `switch` | A setting that is on or off. `label`, `isOn` and `onChange` |
 | `copy-field` | A link, a key or a command to copy |
 | `undo-row` | A row that can be deleted, with a few seconds to undo it. Better than asking "are you sure?". `onDelete` is called when the time is over |
 

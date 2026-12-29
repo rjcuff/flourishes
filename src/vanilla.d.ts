@@ -67,6 +67,16 @@ export const undone: FlourishData;
 export const refreshed: FlourishData;
 export const scheduled: FlourishData;
 export const paid: FlourishData;
+export const commented: FlourishData;
+export const reacted: FlourishData;
+export const voted: FlourishData;
+export const searched: FlourishData;
+export const recorded: FlourishData;
+export const connected: FlourishData;
+export const reminded: FlourishData;
+export const filtered: FlourishData;
+export const lit: FlourishData;
+export const won: FlourishData;
 
 export interface PlayOptions { until?: Promise<unknown>; isQuiet?: boolean }
 
@@ -117,6 +127,9 @@ export function fromData(data: object): FlourishData;
 
 /** One small tick for every tap on an iPhone, for a button of your own. Returns a function that takes it out again. */
 export function addTapBuzz(button: HTMLElement): () => void;
+
+/** Plays one of the sounds, and buzzes with it on Android. force goes from 0 to 1. buzz is like the one of a Sound. */
+export function playSound(name: Cue, options?: { force?: number; buzz?: number | number[] }): void;
 
 /** Turns all sound off. Haptics stay. */
 export function setMuted(isMuted: boolean): void;

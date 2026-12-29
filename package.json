@@ -1,6 +1,6 @@
 {
   "name": "flourishes",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Make your app feel as good as it looks. Icons, sounds and haptics that move together, ready to drop into your app.",
   "license": "MIT",
   "author": "Ryan Cuff",
@@ -10,7 +10,17 @@
     "url": "git+https://github.com/rjcuff/flourishes.git"
   },
   "bugs": "https://github.com/rjcuff/flourishes/issues",
-  "keywords": ["icons", "animation", "sound", "haptics", "microinteractions", "ui", "react", "mcp", "agent-skill"],
+  "keywords": [
+    "icons",
+    "animation",
+    "sound",
+    "haptics",
+    "microinteractions",
+    "ui",
+    "react",
+    "mcp",
+    "agent-skill"
+  ],
   "type": "module",
   "sideEffects": false,
   "bin": {

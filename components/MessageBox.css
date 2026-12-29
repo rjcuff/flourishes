@@ -1,0 +1,59 @@
+.message-box { --out: cubic-bezier(0.23, 1, 0.32, 1); width: 100%; font-size: 16px; line-height: 24px; } /* 16px, or an iPhone zooms in */
+
+.message-line { display: flex; align-items: flex-end; gap: 4px; padding: 4px; border-radius: 22px; background: color-mix(in srgb, currentColor 9%, transparent); transition: background-color 200ms ease; }
+.message-line:focus-within { background: color-mix(in srgb, currentColor 13%, transparent); }
+.message-box[data-failed] .message-line { background: color-mix(in srgb, #f5483b 16%, transparent); }
+
+.message-field { position: relative; display: grid; flex: 1; min-width: 0; max-height: 132px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.message-size, .message-field textarea { grid-area: 1 / 1; min-width: 0; margin: 0; padding: 6px 4px 6px 14px; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.message-size { visibility: hidden; }
+.message-field textarea { width: 100%; overflow: hidden; border: 0; border-radius: 0; outline: none; background: none; color: inherit; resize: none; }
+.message-field textarea::placeholder { color: inherit; opacity: 0.45; transition: opacity 160ms ease; }
+.message-field:has(.message-leaving) textarea::placeholder { opacity: 0; transition: none; }
+
+/* What you wrote goes the way of the plane. */
+.message-leaving {
+  position: absolute;
+  inset: 0;
+  padding: 6px 4px 6px 14px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  animation: message-leaving 260ms cubic-bezier(0.5, 0, 0.75, 0.4) backwards;
+}
+@keyframes message-leaving {
+  from { opacity: 1; transform: none; filter: none; }
+  to { opacity: 0; transform: translateX(28px); filter: blur(3px); }
+}
+
+@keyframes message-fading { from { opacity: 1; } }
+
+.message-send {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ededed;
+  color: #141414;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 160ms var(--out), background-color 200ms ease, color 200ms ease;
+}
+.message-send::after { content: ''; position: absolute; inset: -4px; }
+.message-send[aria-disabled] { background: color-mix(in srgb, currentColor 0%, transparent); color: inherit; cursor: default; }
+.message-send:not([aria-disabled]):active { transform: scale(0.92); }
+.message-send:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+.message-note { display: block; min-height: 24px; padding: 4px 18px 0; font-size: 13px; line-height: 20px; color: #ff6a5e; }
+
+@media (prefers-reduced-motion: reduce) {
+  .message-send:not([aria-disabled]):active { transform: none; filter: brightness(0.85); }
+  .message-leaving { animation-name: message-fading; }
+}

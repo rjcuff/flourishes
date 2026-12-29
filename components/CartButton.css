@@ -1,0 +1,73 @@
+.cart-button {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease: 260ms var(--out);
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  min-width: 176px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 14px;
+  color: #141414;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 200ms ease, transform 160ms var(--out);
+}
+.cart-button[data-in] { color: inherit; }
+.cart-button:has(.cart-add:active) { transform: scale(0.97); }
+
+/* The whole thing is one button, until there is something in the cart. */
+.cart-add { position: absolute; inset: 0; z-index: -1; padding: 0; border: 0; border-radius: inherit; background: #ededed; cursor: pointer; touch-action: manipulation; transition: opacity 200ms ease; }
+.cart-button::before { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: color-mix(in srgb, currentColor 9%, transparent); }
+.cart-button[data-in] .cart-add { opacity: 0; }
+
+.cart-face { display: flex; align-items: center; gap: 8px; pointer-events: none; transform: translateX(var(--near, 0px)); transition: transform var(--ease); will-change: transform; }
+.cart-words { display: grid; justify-items: start; }
+.cart-words > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transition: opacity 140ms ease; }
+.cart-words > [data-on] { opacity: 1; transition: opacity 200ms ease 60ms; }
+
+/* More comes from below, less from above. */
+.cart-count { position: relative; font-variant-numeric: tabular-nums; }
+.cart-count > span { display: block; }
+.cart-new { animation: cart-new 220ms var(--out) backwards; }
+.cart-out { position: absolute; inset: 0; opacity: 0; animation: cart-out 160ms var(--out); }
+.cart-new[data-way='up'], .cart-out[data-way='down'] { --from: 70%; }
+.cart-new[data-way='down'], .cart-out[data-way='up'] { --from: -70%; }
+@keyframes cart-new { from { transform: translateY(var(--from)); opacity: 0; } }
+@keyframes cart-out { from { transform: none; opacity: 1; } to { transform: translateY(var(--from)); opacity: 0; } }
+
+.cart-step {
+  position: absolute;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 140ms ease, transform var(--ease);
+}
+.cart-more { left: auto; right: 0; transform: translateX(-14px); }
+.cart-button[data-in] .cart-step { opacity: 1; transform: none; }
+.cart-button[data-in] .cart-step[aria-disabled] { opacity: 0.35; }
+.cart-step svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; transition: transform 160ms var(--out); }
+.cart-step:active svg { transform: scale(0.85); }
+.cart-add:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.cart-step:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+.cart-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cart-button, .cart-face, .cart-step { transition-property: opacity, color; }
+  .cart-button:has(.cart-add:active) { transform: none; }
+  .cart-step { transform: none; }
+  .cart-new, .cart-out { --from: 0% !important; }
+}

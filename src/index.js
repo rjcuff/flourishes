@@ -65,7 +65,7 @@ export function Flourish({ of: flourish, label, isOn, defaultOn = false, sound =
 
 // One small tick for every tap on an iPhone, for a button of your own. Flourish has it already.
 export function useTapBuzz(ref) {
-  useEffect(() => addTapBuzz(ref.current), [ref]);
+  useEffect(() => (ref.current ? addTapBuzz(ref.current) : undefined), [ref]);
 }
 
 // For a flourish that nobody presses, like an error that comes back from a server.

@@ -86,6 +86,7 @@ export const DOCS = [
     parts: [
       { title: 'Turn all sound off', text: 'For the sound setting in your app. Haptics stay.', code: `import { getMuted, setMuted } from '${PACKAGE}';\n\nsetMuted(true);` },
       { title: 'Or for one button', text: 'Without sound and haptics.', code: '<Flourish of={liked} label="Like" sound={false} />' },
+      { title: 'Only a sound', text: 'For something without an icon. On Android it buzzes too.', code: `import { playSound } from '${PACKAGE}';\n\nplaySound('tap');\nplaySound('drop', { force: 0.9, buzz: 24 });` },
       { title: 'Change a buzz', text: 'It is the last number of a sound, in ms. A list is buzz, pause, buzz.', code: `import { saved } from '${PACKAGE}';\n\nconst heavier = { ...saved, sounds: [[0, 'tap', 0.4, 10], [145, 'drop', 0.9, 40]] };` },
       {
         title: 'Feel nothing?', list: [['iPhone', 'System Haptics needs to be on, in Settings, Sounds & Haptics'], ['Android', 'Vibration needs to be on, and some phones turn it off to save battery']],

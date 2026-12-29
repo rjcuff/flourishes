@@ -1,12 +1,16 @@
 import { useState } from 'react';
+import { CartButton } from '../../components/CartButton.jsx';
 import { CopyField } from '../../components/CopyField.jsx';
 import { FollowButton } from '../../components/FollowButton.jsx';
 import { LikeButton } from '../../components/LikeButton.jsx';
+import { MessageBox } from '../../components/MessageBox.jsx';
 import { PasswordField } from '../../components/PasswordField.jsx';
 import { SaveButton } from '../../components/SaveButton.jsx';
 import { StarRating } from '../../components/StarRating.jsx';
+import { Switch } from '../../components/Switch.jsx';
 import { TaskRow } from '../../components/TaskRow.jsx';
 import { UndoRow } from '../../components/UndoRow.jsx';
+import { UploadRow } from '../../components/UploadRow.jsx';
 import { Check } from './parts/Check.jsx';
 import { PACKAGE } from './project.js';
 
@@ -41,6 +45,32 @@ function Undo() {
 const TASKS = ['Water the plants', 'Call the landlord', 'Buy a lamp'];
 const Tasks = () => <ul className="files">{TASKS.map((task) => <li key={task}><TaskRow>{task}</TaskRow></li>)}</ul>;
 
+function Message() {
+  const [fails, setFails] = useState(false);
+  async function send() {
+    await wait(500);
+    if (fails) throw new Error('This one was meant to fail');
+  }
+  return (
+    <>
+      <div className="demo-wide"><MessageBox onSend={send} placeholder="Say something" /></div>
+      <Check isOn={fails} onChange={setFails}>Let it fail</Check>
+    </>
+  );
+}
+
+// Nothing is sent anywhere here. It only counts.
+async function pretend(file, { onProgress, signal }) {
+  for (let share = 0; share < 1 && !signal.aborted; share += 0.04 + 0.12 * Math.random()) {
+    onProgress(share);
+    await wait(160);
+  }
+}
+const Upload = () => <div className="demo-wide upload-demo"><UploadRow onUpload={pretend} /><p className="note">Your file stays with you</p></div>;
+
+const SETTINGS = ['Reminders', 'Sounds'];
+const Settings = () => <ul className="files switches">{SETTINGS.map((name) => <li key={name}><p>{name}</p><Switch label={name} /></li>)}</ul>;
+
 // The components on the page. name is also the name in the package.
 // What is on show for each component of pieceList.js.
 export const SHOWS = {
@@ -50,6 +80,10 @@ export const SHOWS = {
   'star-rating': () => <StarRating />,
   'password-field': () => <PasswordField defaultValue="correct horse" autoComplete="off" />,
   'task-row': Tasks,
+  'cart-button': () => <CartButton />,
+  'message-box': Message,
+  'upload-row': Upload,
+  switch: Settings,
   'copy-field': () => <CopyField text={`npm install ${PACKAGE}`} />,
   'undo-row': Undo,
 };

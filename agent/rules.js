@@ -4,7 +4,9 @@ import { getName, getProp, getTexts, has, hasSpread, isCall, isFunction, walk } 
 const MOMENTS = [
   ['copied', /\bcop(y|ied)\b/i],
   ['deleted', /\b(delete|remove|trash|discard)\b/i],
-  ['liked', /\b(like|unlike|heart|favou?rite|upvote)\b/i],
+  ['liked', /\b(like|unlike|heart|favou?rite)\b/i],
+  ['voted', /\b(upvote|vote)\b/i],
+  ['commented', /\b(add|post|leave)( a)? comment\b|^comment$/i],
   ['saved', /\b(save|bookmark)\b/i],
   ['shared', /\b(share|invite)\b/i],
   ['sent', /\b(send|submit|reply|publish|post)\b/i],
@@ -20,6 +22,11 @@ const MOMENTS = [
   ['dimmed', /\b(dark|light) (mode|theme)\b|\btoggle theme\b/i],
   ['added', /\badd to (cart|bag|basket|list)\b/i],
   ['uploaded', /\bupload\b/i],
+  ['connected', /\b(dis)?connect\b/i],
+  ['recorded', /\b(start|stop) recording\b|^record$/i],
+  ['reminded', /\bremind me\b|\bset (a )?reminder\b/i],
+  ['searched', /^search$/i],
+  ['filtered', /^filters?$/i],
 ];
 const TELLS = /toast|notify|notif|snackbar|alert|message\.|enqueue|^on(Error|Success|Copy|Copied)|captureException|dispatch|navigate|push$|replace$|redirect|play$|haptic|vibrate/i;
 const SETS = /(^|\.)(set[A-Z]\w*|setState)$/;

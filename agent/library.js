@@ -32,6 +32,16 @@ export const USES = {
   undone: 'Take back what just happened.',
   refreshed: 'Load the newest version of something.',
   scheduled: 'Pick a day, or book something.',
+  commented: 'Comment on something, or answer someone.',
+  searched: 'Search for something.',
+  reminded: 'Set a reminder or an alarm.',
+  reacted: 'React to something. Can be switched off again.',
+  voted: 'Vote something up. Can be switched off again.',
+  recorded: 'Start and stop a recording.',
+  connected: 'Connect an account or a device. Can be switched off again.',
+  filtered: 'Turn filters on and off.',
+  lit: 'A streak goes on for another day.',
+  won: 'A goal, a level or a prize is reached.',
   loading: 'Anything that takes time. Goes round until a promise settles, then shows a check or a cross.',
   paid: 'A payment went through.',
   done: 'A bigger thing is finished, like a payment or a last step.',
@@ -43,6 +53,8 @@ export const USES = {
 const VERBS = {
   saved: 'Save', liked: 'Like', starred: 'Star', followed: 'Follow', pinned: 'Pin', hidden: 'Hide', opened: 'Menu',
   played: 'Play', dimmed: 'Dark theme', muted: 'Mute', expanded: 'Show more', checked: 'Done',
+  reacted: 'React', voted: 'Upvote', recorded: 'Record', connected: 'Connect', filtered: 'Filters',
+  commented: 'Comment', searched: 'Search', reminded: 'Remind me',
   sent: 'Send', copied: 'Copy link', deleted: 'Delete', added: 'Add to cart', uploaded: 'Upload', locked: 'Lock',
   shared: 'Share', downloaded: 'Download', edited: 'Rename', archived: 'Archive', undone: 'Undo', refreshed: 'Refresh', scheduled: 'Book',
 };
@@ -59,6 +71,6 @@ export function getUsage(name) {
   const { toggles, loop } = library[name];
   if (loop) return `import { Flourish, loading } from 'flourishes';\n\n<Flourish of={loading} until={() => save(file)}>Save</Flourish>`;
   if (toggles) return `import { Flourish, ${name} } from 'flourishes';\n\n<Flourish of={${name}} label="${VERBS[name]}" isOn={isOn} onChange={setIsOn} />`;
-  if (['failed', 'notified', 'done', 'paid'].includes(name)) return `import { ${name}, useFlourish } from 'flourishes';\n\nconst [icon, player] = useFlourish(${name});\n// when it happens:\nplayer.current.play();`;
+  if (['failed', 'notified', 'done', 'paid', 'lit', 'won'].includes(name)) return `import { ${name}, useFlourish } from 'flourishes';\n\nconst [icon, player] = useFlourish(${name});\n// when it happens:\nplayer.current.play();`;
   return `import { Flourish, ${name} } from 'flourishes';\n\n<Flourish of={${name}} onClick={onClick}>${VERBS[name]}</Flourish>`;
 }
