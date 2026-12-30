@@ -25,7 +25,7 @@ export const ROUTES = [
   { path: '', title: `${NAME}: ${LINE}`, about: ABOUT, page: HOME },
   ...DOCS.map((doc) => ({ path: doc.path, title: `${doc.title}, ${NAME} docs`, about: doc.summary, page: DOC, props: { doc } })),
   { path: 'community', title: `Community, ${NAME}`, about: 'Flourishes people make for their own apps, and how to add yours.', page: COMMUNITY },
-  { path: 'pricing', title: `Pricing, ${NAME}`, about: 'Free to start. Pro gives your whole app one feel, from $4 a month.', page: PRICING },
+  { path: 'pricing', title: `Pro, ${NAME}`, about: 'Free to start. Pro gives your whole app one feel, from $4 a month.', page: PRICING },
   { path: 'account', title: `Your account, ${NAME}`, about: 'Sign in to Flourishes Pro.', page: ACCOUNT, isPrivate: true },
   ...LIBRARY.map((entry) => ({
     path: entry.name, title: `${entry.title}, an animated icon with sound and haptics, ${NAME}`, about: `${entry.about}. ${code[entry.name].use}`, page: DETAIL, props: { entry },

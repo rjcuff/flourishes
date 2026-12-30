@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { NAME, REPOSITORY } from '../project.js';
 import { LINKS } from './links.js';
 import { GitHub, Logo, Speaker } from './Logo.jsx';
+import { ProBadge } from './ProBadge.jsx';
 
 const MENU = { ...opened, color: 'currentColor' };
 
@@ -45,6 +46,7 @@ export function Header({ route }) {
         <a className="logo" href="/" onClick={() => setIsOpen(false)}><Logo />{NAME}</a>
         <nav aria-label="Main"><Links route={route} /></nav>
         <div className="tools">
+          <ProBadge isHere={route === 'pricing'} onClick={() => setIsOpen(false)} />
           <button type="button" className="icon-button" onClick={() => setMuted(!isMuted)} aria-pressed={!isMuted} aria-label="Sound" title={isMuted ? 'Turn sound on' : 'Turn sound off'}>
             <Speaker isOn={!isMuted} />
           </button>

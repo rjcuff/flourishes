@@ -6,5 +6,4 @@ export const LINKS = [
   { label: 'Skill and MCP', href: '/#skill' },
   { label: 'Community', href: '/community' },
   { label: 'Docs', href: '/docs' },
-  { label: 'Pricing', href: '/pricing' },
 ];

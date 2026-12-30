@@ -52,10 +52,16 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
 .mark { display: block; overflow: visible; transform-origin: 50% 51.5%; transition: transform 520ms var(--spring); }
 .petal { transform-origin: 32px 33px; transition: transform 380ms var(--spring); transition-delay: calc(18ms * var(--late)); }
-.header nav { display: flex; gap: 24px; margin-right: auto; }
+.header nav { display: flex; gap: 26px; margin-right: auto; }
 .tools { display: flex; gap: 8px; }
 .header nav a { padding: 10px 0; font-size: 13px; font-weight: 500; color: var(--quiet); text-decoration: none; transition: color 150ms ease; }
 .header nav a[aria-current] { color: var(--ink); }
+.pro-badge { position: relative; display: grid; place-items: center; width: 62px; height: 36px; margin-right: 6px; border-radius: 18px; overflow: clip; color: #121212; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 160ms var(--out); }
+.pro-badge:active { transform: scale(0.96); }
+.pro-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pro-badge span { position: relative; }
+.pro-badge polygon { stroke-width: 0.6; animation: facet 420ms ease-out calc(500ms + var(--i) * 70ms); }
+@keyframes facet { 25% { fill: #fff; stroke: #fff; } }
 
 /* On a phone the links are behind a button */
 .menu-button, .menu { display: none; }
@@ -73,7 +79,6 @@ code, pre { font-family: var(--mono); font-size: 13px; }
   .menu[data-open] a:nth-child(4) { transition-delay: 69ms; }
   .menu[data-open] a:nth-child(5) { transition-delay: 88ms; }
   .menu[data-open] a:nth-child(6) { transition-delay: 105ms; }
-  .menu[data-open] a:nth-child(7) { transition-delay: 120ms; }
 }
 
 /* Hero */
@@ -325,6 +330,7 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .plan-picker::before { transition: none; }
+  .pro-badge polygon { animation: none; }
   .price :is(b, span, .note), .panel { animation: none; }
   html { scroll-behavior: auto; }
   .menu a, .menu[data-open] a { transform: none; transition: opacity 140ms ease; transition-delay: 0ms !important; }

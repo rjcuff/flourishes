@@ -11,7 +11,7 @@ export function Footer() {
         <p>Made by <a href="https://ryancuff.com">Ryan</a></p>
       </div>
       <nav aria-label="Pages">
-        <ul>{LINKS.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}<li><a href={REPOSITORY}>GitHub</a></li></ul>
+        <ul>{LINKS.map(({ label, href }) => <li key={href}><a href={href}>{label}</a></li>)}<li><a href="/pricing">Pro</a></li><li><a href={REPOSITORY}>GitHub</a></li></ul>
       </nav>
     </footer>
   );
