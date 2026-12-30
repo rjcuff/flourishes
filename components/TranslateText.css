@@ -1,0 +1,28 @@
+.translate-text { --out: cubic-bezier(0.23, 1, 0.32, 1); display: grid; justify-items: start; gap: 6px; font-size: 16px; line-height: 24px; }
+
+/* Both texts are in the same place. One goes up and out, the other comes in under it. */
+.translate-both { display: grid; }
+.translate-both p { grid-area: 1 / 1; margin: 0; opacity: 0; filter: blur(3px); transform: translateY(6px); transition: opacity 140ms ease, filter 200ms ease, transform 260ms var(--out); }
+.translate-both p:first-child { transform: translateY(-6px); }
+.translate-both p[data-on] { opacity: 1; filter: none; transform: none; transition: opacity 220ms ease 80ms, filter 220ms ease 80ms, transform 300ms var(--out) 80ms; }
+.translate-both p:last-child:not(:first-child)[data-on] { animation: translate-in 300ms var(--out) backwards; }
+@keyframes translate-in { from { opacity: 0; filter: blur(3px); transform: translateY(6px); } }
+.translate-text[data-state='busy'] p[data-on] { opacity: 0.45; }
+
+.translate-button { min-height: 40px; margin-left: -10px; padding: 0 12px 0 10px; border: 0; border-radius: 12px; background: none; color: inherit; font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: transform 160ms var(--out), background-color 150ms ease; }
+.translate-button:active { transform: scale(0.97); }
+.translate-button[aria-disabled] { cursor: default; transform: none; }
+.translate-button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.translate-words { display: grid; justify-items: start; }
+.translate-words > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transition: opacity 140ms ease; }
+.translate-words > [data-on] { opacity: 0.75; }
+.translate-text[data-state='failed'] .translate-words > [data-on] { color: #ff6a5e; opacity: 1; }
+
+@media (hover: hover) {
+  .translate-button:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .translate-both p { filter: none !important; transform: none !important; animation: none !important; }
+  .translate-button:active { transform: none; }
+}

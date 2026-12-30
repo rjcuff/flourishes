@@ -44,8 +44,28 @@ export const COMPONENTS = {
   },
   'upload-row': {
     file: 'UploadRow',
-    use: 'Pick a file or drop one, and see how far the upload is. It can be stopped, and tried again.',
+    use: 'Pick a file or drop one, and see how far the upload is. It can be stopped, tried again, and started over.',
     usage: "import { UploadRow } from './flourishes/UploadRow';\n\n<UploadRow onUpload={(file, { onProgress, signal }) => upload(file, onProgress, signal)} />",
+  },
+  'workspace-switcher': {
+    file: 'WorkspaceSwitcher',
+    use: 'A list of workspaces, teams or projects, and which one you are in.',
+    usage: "import { WorkspaceSwitcher } from './flourishes/WorkspaceSwitcher';\n\n<WorkspaceSwitcher workspaces={workspaces} value={id} onChange={setId} />",
+  },
+  'call-bar': {
+    file: 'CallBar',
+    use: 'Join a call, see how long it takes, mute yourself and leave.',
+    usage: "import { CallBar } from './flourishes/CallBar';\n\n<CallBar isIn={isIn} onChange={setIsIn} isMuted={isMuted} onMute={setIsMuted} />",
+  },
+  'translate-text': {
+    file: 'TranslateText',
+    use: 'A comment, a message or a review in another language.',
+    usage: "import { TranslateText } from './flourishes/TranslateText';\n\n<TranslateText text={comment.text} from=\"nl\" to=\"en\" onTranslate={() => translate(comment.text)} />",
+  },
+  'feedback-row': {
+    file: 'FeedbackRow',
+    use: 'Ask if an answer, a page or a result was helpful.',
+    usage: "import { FeedbackRow } from './flourishes/FeedbackRow';\n\n<FeedbackRow onChange={(answer) => rate(answer)} />",
   },
   switch: {
     file: 'Switch',

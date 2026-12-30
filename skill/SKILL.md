@@ -27,11 +27,11 @@ import { Flourish, liked, loading } from 'flourishes';
 
 | Flourish | Use it for |
 | --- | --- |
-| `saved`, `liked`, `starred`, `followed`, `pinned`, `hidden`, `opened`, `played`, `dimmed`, `muted`, `expanded`, `checked`, `reacted`, `voted`, `recorded`, `connected`, `filtered` | Things that switch on and off. They take `isOn` and `onChange` |
-| `sent`, `copied`, `deleted`, `added`, `uploaded`, `locked`, `shared`, `downloaded`, `edited`, `archived`, `undone`, `refreshed`, `scheduled`, `commented`, `searched`, `reminded` | Something someone just did. They take `onClick` |
+| `saved`, `liked`, `starred`, `followed`, `pinned`, `hidden`, `opened`, `played`, `dimmed`, `muted`, `expanded`, `checked`, `reacted`, `voted`, `recorded`, `connected`, `filtered`, `approved`, `silenced` | Things that switch on and off. They take `isOn` and `onChange` |
+| `sent`, `copied`, `deleted`, `added`, `uploaded`, `locked`, `shared`, `downloaded`, `edited`, `archived`, `undone`, `refreshed`, `scheduled`, `commented`, `searched`, `reminded`, `published`, `mailed`, `translated`, `generated`, `joined`, `called`, `captured`, `granted`, `switched`, `launched`, `located`, `gifted`, `adjusted` | Something someone just did. They take `onClick` |
 | `loading` | Anything that takes time. `until` returns a promise, and the icon becomes a check, or a red cross if the promise fails. Before that it is an open ring. `save-button` has no icon until it is pressed |
-| `done`, `paid`, `failed`, `notified` | Something that happened by itself |
-| `lit`, `won` | A streak that goes on, and a goal or a level that is reached |
+| `done`, `paid`, `failed`, `warned`, `notified` | Something that happened by itself |
+| `lit`, `won`, `celebrated` | A streak that goes on, a goal that is reached, and something big. Keep `celebrated` for once in a while |
 
 For what nobody pressed:
 
@@ -62,7 +62,11 @@ player.current.play();
 | `task-row` | Something to do that gets crossed off. `isDone` and `onChange` |
 | `cart-button` | Add to cart, and then how many. `count` and `onChange` |
 | `message-box` | A message for a chat, comments or an AI. `onSend` returns a promise, and the text comes back if it fails |
-| `upload-row` | Pick or drop a file, with progress, stop and try again. `onUpload(file, { onProgress, signal })` returns a promise |
+| `upload-row` | Pick or drop a file, with progress, stop, try again and start over. `onUpload(file, { onProgress, signal })` returns a promise |
+| `workspace-switcher` | `workspaces` is a list of `{ id, name, note }`. `value` and `onChange` |
+| `call-bar` | Join a call, mute and leave. `isIn` and `onChange`, `isMuted` and `onMute` |
+| `translate-text` | A text in another language. `onTranslate` returns a promise with the translation |
+| `feedback-row` | Thumbs up or down, for an answer or a page. `onChange` gets `up`, `down` or `null` |
 | `switch` | A setting that is on or off. `label`, `isOn` and `onChange` |
 | `copy-field` | A link, a key or a command to copy |
 | `undo-row` | A row that can be deleted, with a few seconds to undo it. Better than asking "are you sure?". `onDelete` is called when the time is over |

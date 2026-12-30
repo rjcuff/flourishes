@@ -2,10 +2,10 @@
 
 ## 0.2.0
 
-- 10 new flourishes: commented, reacted, voted, searched, recorded, connected, reminded, filtered, lit and won
-- 4 new components: cart-button, message-box, upload-row and switch
+- 27 new flourishes: commented, reacted, voted, searched, recorded, connected, reminded, filtered, lit, won, published, mailed, translated, generated, joined, called, captured, granted, switched, launched, located, gifted, adjusted, approved, silenced, warned and celebrated
+- 8 new components: cart-button, message-box, upload-row, switch, workspace-switcher, call-bar, translate-text and feedback-row
 - `playSound` plays a sound, with its buzz, without an icon
-- Feel Agent knows more buttons, like comment, vote and connect
+- Feel Agent knows more buttons, like comment, translate and join call
 
 ## 0.1.0
 

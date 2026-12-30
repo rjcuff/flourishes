@@ -77,6 +77,23 @@ export const reminded: FlourishData;
 export const filtered: FlourishData;
 export const lit: FlourishData;
 export const won: FlourishData;
+export const published: FlourishData;
+export const mailed: FlourishData;
+export const translated: FlourishData;
+export const generated: FlourishData;
+export const joined: FlourishData;
+export const called: FlourishData;
+export const captured: FlourishData;
+export const granted: FlourishData;
+export const switched: FlourishData;
+export const launched: FlourishData;
+export const located: FlourishData;
+export const gifted: FlourishData;
+export const adjusted: FlourishData;
+export const approved: FlourishData;
+export const silenced: FlourishData;
+export const warned: FlourishData;
+export const celebrated: FlourishData;
 
 export interface PlayOptions { until?: Promise<unknown>; isQuiet?: boolean }
 

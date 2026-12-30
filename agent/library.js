@@ -42,6 +42,23 @@ export const USES = {
   filtered: 'Turn filters on and off.',
   lit: 'A streak goes on for another day.',
   won: 'A goal, a level or a prize is reached.',
+  published: 'Publish a site or a post, or make something public.',
+  mailed: 'Send an email, or sign up for a newsletter.',
+  translated: 'Translate a text, or change the language.',
+  generated: 'Let AI write, draw or answer something.',
+  joined: 'Join or start a video call.',
+  called: 'Call someone.',
+  captured: 'Take a photo or a screenshot.',
+  granted: 'Create a key, sign in, or give someone access.',
+  switched: 'Switch to another workspace, team or project.',
+  launched: 'Launch or deploy something.',
+  located: 'Find a place, or share where you are.',
+  gifted: 'Give or open a gift, or use a code.',
+  adjusted: 'Open the settings, or change one.',
+  approved: 'Say that something is good or helpful. Can be switched off again.',
+  silenced: 'Turn the microphone off and on.',
+  warned: 'Something needs a look before it goes wrong.',
+  celebrated: 'Something big worked out, like a first sale or a last lesson.',
   loading: 'Anything that takes time. Goes round until a promise settles, then shows a check or a cross.',
   paid: 'A payment went through.',
   done: 'A bigger thing is finished, like a payment or a last step.',
@@ -54,6 +71,9 @@ const VERBS = {
   saved: 'Save', liked: 'Like', starred: 'Star', followed: 'Follow', pinned: 'Pin', hidden: 'Hide', opened: 'Menu',
   played: 'Play', dimmed: 'Dark theme', muted: 'Mute', expanded: 'Show more', checked: 'Done',
   reacted: 'React', voted: 'Upvote', recorded: 'Record', connected: 'Connect', filtered: 'Filters',
+  published: 'Publish', mailed: 'Email me', translated: 'Translate', generated: 'Generate', joined: 'Join call',
+  called: 'Call', captured: 'Take photo', granted: 'Create key', switched: 'Switch workspace', launched: 'Launch',
+  located: 'Find me', gifted: 'Send gift', adjusted: 'Settings', approved: 'Helpful', silenced: 'Mute microphone',
   commented: 'Comment', searched: 'Search', reminded: 'Remind me',
   sent: 'Send', copied: 'Copy link', deleted: 'Delete', added: 'Add to cart', uploaded: 'Upload', locked: 'Lock',
   shared: 'Share', downloaded: 'Download', edited: 'Rename', archived: 'Archive', undone: 'Undo', refreshed: 'Refresh', scheduled: 'Book',
@@ -71,6 +91,6 @@ export function getUsage(name) {
   const { toggles, loop } = library[name];
   if (loop) return `import { Flourish, loading } from 'flourishes';\n\n<Flourish of={loading} until={() => save(file)}>Save</Flourish>`;
   if (toggles) return `import { Flourish, ${name} } from 'flourishes';\n\n<Flourish of={${name}} label="${VERBS[name]}" isOn={isOn} onChange={setIsOn} />`;
-  if (['failed', 'notified', 'done', 'paid', 'lit', 'won'].includes(name)) return `import { ${name}, useFlourish } from 'flourishes';\n\nconst [icon, player] = useFlourish(${name});\n// when it happens:\nplayer.current.play();`;
+  if (['failed', 'notified', 'done', 'paid', 'lit', 'won', 'warned', 'celebrated'].includes(name)) return `import { ${name}, useFlourish } from 'flourishes';\n\nconst [icon, player] = useFlourish(${name});\n// when it happens:\nplayer.current.play();`;
   return `import { Flourish, ${name} } from 'flourishes';\n\n<Flourish of={${name}} onClick={onClick}>${VERBS[name]}</Flourish>`;
 }

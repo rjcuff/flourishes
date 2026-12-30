@@ -18,8 +18,8 @@ Press it. You see it, you hear it, and on a phone you feel it.
 
 ## What is in it
 
-- **40 flourishes**, each one moment in an app: liked, saved, sent, copied, deleted, paid and more
-- **12 components** that become your code: `npx flourishes add save-button like-button`
+- **57 flourishes**, each one moment in an app: liked, saved, sent, copied, deleted, paid and more
+- **16 components** that become your code: `npx flourishes add save-button like-button`
 - **Feel Agent** finds the buttons, waits and errors that nothing answers: `npx flourishes scan`
 - **A skill and an MCP server** for coding agents, below
 

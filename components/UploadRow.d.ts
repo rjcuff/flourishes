@@ -5,5 +5,7 @@ export function UploadRow(props: {
   onUpload: (file: File, options: { onProgress: (share: number) => void; signal: AbortSignal }) => Promise<unknown> | void;
   /** Like the accept of an input: "image/*". */
   accept?: string;
-  labels?: { idle: string; busy: string; done: string; failed: string };
+  /** Someone put the file away again, after it was uploaded or after it failed. */
+  onClear?: (file: File) => void;
+  labels?: { idle?: string; busy?: string; done?: string; failed?: string; stop?: string; again?: string };
 }): ReactElement;

@@ -2,6 +2,10 @@ import { getName, getProp, getTexts, has, hasSpread, isCall, isFunction, walk } 
 
 // Which flourish fits a button, by the words on it.
 const MOMENTS = [
+  ['granted', /\b(create|new|generate) (an? )?(api |access )?key\b|\bgrant access\b/i],
+  ['silenced', /\b(un)?mute (the )?(mic|microphone)\b/i],
+  ['mailed', /\bsend (an? )?e-?mail\b|\bemail me\b/i],
+  ['published', /\bpublish\b|\bgo live\b/i],
   ['copied', /\bcop(y|ied)\b/i],
   ['deleted', /\b(delete|remove|trash|discard)\b/i],
   ['liked', /\b(like|unlike|heart|favou?rite)\b/i],
@@ -9,7 +13,7 @@ const MOMENTS = [
   ['commented', /\b(add|post|leave)( a)? comment\b|^comment$/i],
   ['saved', /\b(save|bookmark)\b/i],
   ['shared', /\b(share|invite)\b/i],
-  ['sent', /\b(send|submit|reply|publish|post)\b/i],
+  ['sent', /\b(send|submit|reply|post)\b/i],
   ['starred', /\bstar\b/i],
   ['followed', /\b(follow|unfollow|subscribe)\b/i],
   ['pinned', /\b(un)?pin\b/i],
@@ -27,6 +31,16 @@ const MOMENTS = [
   ['reminded', /\bremind me\b|\bset (a )?reminder\b/i],
   ['searched', /^search$/i],
   ['filtered', /^filters?$/i],
+  ['joined', /\b(join|start) (the )?(video )?(call|meeting)\b/i],
+  ['translated', /\btranslate\b/i],
+  ['generated', /\b(re)?generate\b/i],
+  ['captured', /\btake (a )?(photo|picture|screenshot)\b/i],
+  ['launched', /\b(launch|deploy)\b/i],
+  ['switched', /\bswitch (workspace|team|project|organization)\b/i],
+  ['located', /\b(use|share) (my )?(current )?location\b/i],
+  ['approved', /\bthumbs up\b|^(approve|helpful)$/i],
+  ['called', /^call( |$)/i],
+  ['adjusted', /^(open )?settings$/i],
 ];
 const TELLS = /toast|notify|notif|snackbar|alert|message\.|enqueue|^on(Error|Success|Copy|Copied)|captureException|dispatch|navigate|push$|replace$|redirect|play$|haptic|vibrate/i;
 const SETS = /(^|\.)(set[A-Z]\w*|setState)$/;

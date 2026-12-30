@@ -1,0 +1,31 @@
+.feedback-row {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  display: inline-flex;
+  align-items: center;
+  height: 52px;
+  padding: 0 4px 0 18px;
+  border-radius: 16px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 15px;
+  line-height: 20px;
+}
+
+/* Both sentences are in the same place, so the row never changes size. */
+.feedback-words { display: grid; margin-right: 10px; }
+.feedback-words > span { grid-area: 1 / 1; opacity: 0; transform: translateY(6px); transition: opacity 120ms ease, transform 220ms var(--out); }
+.feedback-words > span:first-child { transform: translateY(-6px); }
+.feedback-words > [data-on] { opacity: 1; transform: none !important; transition: opacity 200ms ease 90ms, transform 260ms var(--out) 90ms; }
+
+.feedback-thumb { justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; color: inherit; cursor: pointer; transition: transform 160ms var(--out), background-color 150ms ease; }
+.feedback-thumb:active { transform: scale(0.94); }
+.feedback-thumb:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.feedback-down svg { rotate: 180deg; }
+
+@media (hover: hover) {
+  .feedback-thumb:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-words > span { transform: none !important; }
+  .feedback-thumb:active { transform: none; }
+}

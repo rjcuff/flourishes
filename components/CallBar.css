@@ -1,0 +1,44 @@
+.call-bar {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease: 280ms var(--out);
+  position: relative;
+  isolation: isolate;
+  width: 252px;
+  height: 56px;
+  border-radius: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  transition: transform 160ms var(--out);
+}
+.call-bar:has(.call-join:active) { transform: scale(0.97); }
+.call-bar::before { content: ''; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: color-mix(in srgb, currentColor 9%, transparent); }
+
+/* The whole bar is one button, until you are in. */
+.call-join { position: absolute; inset: 0; z-index: -1; padding: 0; border: 0; border-radius: inherit; background: #ededed; cursor: pointer; touch-action: manipulation; transition: opacity 200ms ease; }
+.call-bar[data-in] .call-join { opacity: 0; }
+
+/* It starts in the middle, and makes room on the right. */
+.call-face { position: absolute; inset: 0 auto 0 50%; display: flex; align-items: center; gap: 10px; color: #141414; pointer-events: none; transform: translateX(-50%); transition: transform var(--ease), left var(--ease), color 200ms ease; }
+.call-bar[data-in] .call-face { left: 18px; color: inherit; transform: none; }
+.call-words { display: grid; justify-items: start; }
+.call-words > span { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transition: opacity 120ms ease; }
+.call-words > [data-on] { opacity: 1; transition: opacity 200ms ease 80ms; }
+.call-clock { font-variant-numeric: tabular-nums; }
+
+.call-tools { position: absolute; inset: 0 6px 0 auto; display: flex; align-items: center; gap: 4px; }
+.call-tool { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 13px; background: none; color: inherit; cursor: pointer; touch-action: manipulation; opacity: 0; transform: scale(0.9); transition: opacity 120ms ease, transform var(--ease), background-color 150ms ease; }
+.call-leave { background: #f04438; color: #fff; }
+.call-leave svg { rotate: 135deg; }
+.call-bar[data-in] .call-tool { opacity: 1; transform: none; transition: opacity 200ms ease 60ms, transform 160ms var(--out), background-color 150ms ease; }
+.call-bar[data-in] .call-tool:active { transform: scale(0.93); }
+.call-join:focus-visible, .call-tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (hover: hover) {
+  .call-tool:not(.call-leave):hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .call-face, .call-tool, .call-bar { transition-property: opacity, color !important; }
+  .call-tool, .call-bar:has(.call-join:active), .call-bar[data-in] .call-tool:active { transform: none; }
+}

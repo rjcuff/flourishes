@@ -14,9 +14,9 @@ const call = async (name, args = {}) => (await client.callTool({ name, arguments
 test('an agent can list, read and scan', async () => {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(({ name }) => name), ['list_flourishes', 'get_flourish', 'list_components', 'get_component', 'find_dead_spots']);
-  assert.equal(JSON.parse(await call('list_flourishes')).length, 40);
+  assert.equal(JSON.parse(await call('list_flourishes')).length, 57);
   assert.match(await call('get_flourish', { name: 'liked' }), /isOn=\{isOn\}[\s\S]*flourishes\/draw/);
-  assert.equal(JSON.parse(await call('list_components')).length, 12);
+  assert.equal(JSON.parse(await call('list_components')).length, 16);
   assert.match(await call('get_component', { name: 'undo-row' }), /UndoRow\.jsx[\s\S]*UndoRow\.css/);
   assert.ok(JSON.parse(await call('find_dead_spots', { folder: 'src' })).files > 10);
 });

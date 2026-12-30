@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { CallBar } from '../../components/CallBar.jsx';
 import { CartButton } from '../../components/CartButton.jsx';
 import { CopyField } from '../../components/CopyField.jsx';
+import { FeedbackRow } from '../../components/FeedbackRow.jsx';
 import { FollowButton } from '../../components/FollowButton.jsx';
 import { LikeButton } from '../../components/LikeButton.jsx';
 import { MessageBox } from '../../components/MessageBox.jsx';
@@ -9,8 +11,10 @@ import { SaveButton } from '../../components/SaveButton.jsx';
 import { StarRating } from '../../components/StarRating.jsx';
 import { Switch } from '../../components/Switch.jsx';
 import { TaskRow } from '../../components/TaskRow.jsx';
+import { TranslateText } from '../../components/TranslateText.jsx';
 import { UndoRow } from '../../components/UndoRow.jsx';
 import { UploadRow } from '../../components/UploadRow.jsx';
+import { WorkspaceSwitcher } from '../../components/WorkspaceSwitcher.jsx';
 import { Check } from './parts/Check.jsx';
 import { PACKAGE } from './project.js';
 
@@ -71,6 +75,17 @@ const Upload = () => <div className="demo-wide upload-demo"><UploadRow onUpload=
 const SETTINGS = ['Reminders', 'Sounds'];
 const Settings = () => <ul className="files switches">{SETTINGS.map((name) => <li key={name}><p>{name}</p><Switch label={name} /></li>)}</ul>;
 
+const WORKSPACES = [
+  { id: 'home', name: 'Home', note: 'Just you' },
+  { id: 'studio', name: 'Lamp studio', note: '4 people' },
+  { id: 'club', name: 'Book club', note: '12 people' },
+];
+
+async function translate() {
+  await wait(700);
+  return 'What a lovely lamp. It makes the whole room warmer.';
+}
+
 // The components on the page. name is also the name in the package.
 // What is on show for each component of pieceList.js.
 export const SHOWS = {
@@ -83,6 +98,10 @@ export const SHOWS = {
   'cart-button': () => <CartButton />,
   'message-box': Message,
   'upload-row': Upload,
+  'workspace-switcher': () => <div className="demo-wide"><WorkspaceSwitcher workspaces={WORKSPACES} /></div>,
+  'call-bar': () => <CallBar />,
+  'translate-text': () => <div className="demo-wide"><TranslateText text="Wat een mooie lamp. De hele kamer wordt er warmer van." from="nl" to="en" onTranslate={translate} /></div>,
+  'feedback-row': () => <FeedbackRow />,
   switch: Settings,
   'copy-field': () => <CopyField text={`npm install ${PACKAGE}`} />,
   'undo-row': Undo,
