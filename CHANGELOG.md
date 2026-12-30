@@ -6,7 +6,7 @@
   - `plan_feel` lists every button and what it deserves
   - `check_motion` finds animations that feel slow, late or cheap, with the line and the fix
   - `draw_icon` and `look_at_icon` help your agent to draw new icons in the style of Glass or Arcade, and to see every frame of them
-- Pro: `motion`, how menus, dialogs, sheets, toasts, tabs and lists move and sound with each pack. Menus open where there is room, and a finger can throw a sheet away. `npx flourishes add motion`
+- Pro: `motion`, how menus, dialogs, sheets, toasts, tabs and lists move and sound with each pack. Menus open where there is room and wait for the icon and the work, a finger can throw a sheet away, and only what was done makes a sound. `npx flourishes add motion`
 - The Pro skill knows how to fix motion and draw icons
 
 ## 0.6.0
