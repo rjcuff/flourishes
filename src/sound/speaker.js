@@ -1,4 +1,4 @@
-import { CUES } from './cues.js';
+import { getCue, onSoundAdded } from './ownSounds.js';
 import { renderSound } from './renderSound.js';
 
 const TAKES = 4; // versions of every sound, so the same one never plays twice in a row
@@ -45,12 +45,16 @@ function createContext() {
   return newContext;
 }
 
+// A sound that someone added is there already. Ours is made here, a little different every time.
 function addTake(name, takes) {
-  const samples = renderSound(CUES[name].layers, context.sampleRate, Math.random);
-  const buffer = context.createBuffer(1, samples.length, context.sampleRate);
-  buffer.getChannelData(0).set(samples);
+  const { layers, samples, sampleRate = context.sampleRate } = getCue(name);
+  const channels = layers ? [renderSound(layers, sampleRate, Math.random)] : typeof samples === 'function' ? samples() : samples;
+  const buffer = context.createBuffer(channels.length, channels[0].length, sampleRate);
+  channels.forEach((channel, i) => buffer.getChannelData(i).set(channel));
   takes.push(buffer);
 }
+const wantsMore = ([name, { takes }]) => takes.length < (getCue(name).layers ? TAKES : 1);
+onSoundAdded((name) => sounds.delete(name));
 
 // Making a sound takes a few ms. So a page only makes the ones it plays, and only one version of them.
 function getSound(name) {
@@ -68,7 +72,7 @@ let timer;
 function makeMoreLater() {
   clearTimeout(timer);
   timer = setTimeout(() => {
-    const next = [...sounds].find(([, { takes }]) => takes.length < TAKES);
+    const next = [...sounds].find(wantsMore);
     if (!next || !context) return;
     addTake(next[0], next[1].takes);
     makeMoreLater();
@@ -88,6 +92,7 @@ export function playSound(name, force) {
     waiting = { name, force, time: now };
     return;
   }
+  const cue = getCue(name);
   const sound = getSound(name);
   if (now - sound.lastPlayed < SHORTEST_GAP) return;
   sound.lastPlayed = now;
@@ -96,7 +101,7 @@ export function playSound(name, force) {
   const source = context.createBufferSource();
   source.buffer = sound.takes[sound.next % sound.takes.length];
   sound.next += 1;
-  source.playbackRate.value = vary(PITCH_CHANGE);
+  source.playbackRate.value = vary(cue.vary ?? PITCH_CHANGE);
 
   const filter = context.createBiquadFilter();
   filter.type = 'lowpass';
@@ -104,7 +109,7 @@ export function playSound(name, force) {
   filter.Q.value = 0.5;
 
   const volume = context.createGain();
-  volume.gain.value = CUES[name].loudness * (0.35 + 0.65 * force) * vary(LOUDNESS_CHANGE);
+  volume.gain.value = (cue.loudness ?? 0.3) * (0.35 + 0.65 * force) * vary(LOUDNESS_CHANGE);
 
   source.connect(filter).connect(volume).connect(context.destination);
   source.start();

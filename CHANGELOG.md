@@ -1,5 +1,9 @@
 # Changes
 
+## 0.3.0
+
+- `addSounds` adds sounds of your own, or puts them in the place of ours
+
 ## 0.2.1
 
 - A better `workspace-switcher`: it opens as one surface, and the one you pick moves to the top

@@ -1,4 +1,4 @@
-import { CUES } from './cues.js';
+import { getCue } from './ownSounds.js';
 import { playSound } from './speaker.js';
 
 const SHORTEST_BUZZ = 10; // ms. Most phones do not get their motor going any faster than this
@@ -6,9 +6,9 @@ const SHORTEST_BUZZ = 10; // ms. Most phones do not get their motor going any fa
 // Plays a sound, and buzzes in the same moment. buzz is a number of ms, a list like [10, 60, 20],
 // which is buzz, pause, buzz, or 0 for none. Left out, it is the one that goes with the sound.
 export function play(name, { force = 0.7, buzz } = {}) {
-  if (!Object.hasOwn(CUES, name)) throw new Error(`There is no sound "${name}". There is: ${Object.keys(CUES).join(', ')}.`);
+  const cue = getCue(name);
   playSound(name, force);
-  vibrate(buzz ?? getPattern(CUES[name].buzz, force));
+  vibrate(buzz ?? getPattern(cue.buzz ?? 0, force));
 }
 
 // Android phones can vibrate from code. An iPhone can not, see tapBuzz.js. Anything else stays still.

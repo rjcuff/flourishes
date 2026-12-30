@@ -4,7 +4,8 @@ export type Cue =
   | 'stop' | 'wind' | 'lock' | 'key' | 'error' | 'success'
   | 'tap' | 'pop' | 'like' | 'pick' | 'drop' | 'snap'
   | 'unlock' | 'open' | 'close' | 'send' | 'receive' | 'notify'
-  | 'warning' | 'trash' | 'undo' | 'shutter';
+  | 'warning' | 'trash' | 'undo' | 'shutter'
+  | (string & {}); // one of your own, see addSounds
 
 /**
  * [time in ms, name of the sound, how hard it hits from 0 to 1, how a phone buzzes with it].
@@ -16,6 +17,21 @@ export type Sound = [time: number, cue: Cue, force?: number, buzz?: number | num
  * fill goes from 0 to 1 when it gets its color.
  */
 export type Draw = (time: number, id: string, fill: number) => string;
+
+export interface OwnSound {
+  /** One Float32Array for every channel, or a function that returns them the first time it is needed. */
+  samples: Float32Array[] | (() => Float32Array[]);
+  /** Of the samples, in Hz. The one of the device if left out. */
+  sampleRate?: number;
+  /** From 0 to 1. 0.3 if left out. */
+  loudness?: number;
+  /** How a phone buzzes with it: a number of ms, or a list like [10, 60, 20], which is buzz, pause, buzz. */
+  buzz?: number | number[];
+  /** How much higher or lower it can be every time. 0.03 if left out. */
+  vary?: number;
+}
+/** Adds sounds of your own. One with the name of a sound that is already there takes its place, everywhere. */
+export function addSounds(sounds: Record<string, OwnSound>): void;
 
 export interface FlourishData {
   name: string;

@@ -50,3 +50,13 @@ test('a press lands on the button, never on a drawing that is about to be replac
   createPlayer(svg, Object.values(flourishes)[0], { id: 'a' });
   assert.equal(svg.style.pointerEvents, 'none');
 });
+
+test('a sound of your own takes the place of ours, and an unknown one says so', async () => {
+  const { addSounds, getCue } = await import('../src/sound/ownSounds.js');
+  assert.ok(getCue('tap').layers);
+  const mine = { samples: [new Float32Array(8)], loudness: 0.2 };
+  addSounds({ tap: mine, mine });
+  assert.equal(getCue('tap'), mine);
+  assert.equal(getCue('mine'), mine);
+  assert.throws(() => getCue('nope'), /There is no sound "nope"/);
+});

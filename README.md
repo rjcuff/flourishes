@@ -41,6 +41,7 @@ Then ask: "Add a like button that feels good", or "Use flourishes to fix the dea
 ## Good to know
 
 - `setMuted(true)` turns all sound off. Haptics stay.
+- `addSounds({ tap: { samples: [left, right], sampleRate: 48000 } })` puts a sound of your own in the place of ours.
 - People who ask their device for less motion get a short fade and the sound.
 - On Android, every flourish has its own buzz in Chrome, Edge and Samsung Internet. On an iPhone there is one small tick for every tap, because Apple does not let websites do more. Everywhere else it is motion and sound.
 
