@@ -6,3 +6,5 @@ export const ADDRESS = 'https://flourishes.dev';
 // Where the code is.
 export const REPOSITORY = 'https://github.com/rjcuff/flourishes';
 export const ABOUT = 'Icons, sounds and haptics that move together, ready to drop into your app.';
+// Signing in and buying happen there. The pages for it are here.
+export const PRO_SERVER = 'https://pro.flourishes.dev';

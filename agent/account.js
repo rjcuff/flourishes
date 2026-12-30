@@ -6,7 +6,8 @@ import { chmod, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir, hostname, platform } from 'node:os';
 import { join } from 'node:path';
 
-const SITE = process.env.FLOURISHES_SITE ?? 'https://pro.flourishes.dev';
+const SITE = process.env.FLOURISHES_SITE ?? 'https://flourishes.dev';
+const SERVER = process.env.FLOURISHES_SERVER ?? 'https://pro.flourishes.dev';
 const FOLDER = join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'flourishes');
 const FILE = join(FOLDER, 'account.json');
 const LINK_LIFE = 15 * 60_000; // ms
@@ -30,11 +31,11 @@ async function save(data) {
 }
 
 async function ask(path, { key, body } = {}) {
-  const response = await fetch(`${SITE}/api/${path}`, {
+  const response = await fetch(`${SERVER}/api/${path}`, {
     method: body ? 'POST' : 'GET', body: body && JSON.stringify(body), redirect: 'error',
     headers: { ...(key && { Authorization: `Bearer ${key}` }), ...(body && { 'Content-Type': 'application/json' }) },
     signal: AbortSignal.timeout(20_000),
-  }).catch(() => { throw new Error(`${SITE} could not be reached. Are you online?`); });
+  }).catch(() => { throw new Error(`${SERVER} could not be reached. Are you online?`); });
   const data = await response.json().catch(() => ({}));
   return { status: response.status, ...data };
 }

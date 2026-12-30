@@ -5,6 +5,7 @@ import { Code } from '../parts/Code.jsx';
 import { CodeField } from '../parts/CodeField.jsx';
 import { BuyButton, PlanPicker, Price } from '../parts/Plan.jsx';
 import { PLANS } from '../parts/plans.js';
+import { PRO_SERVER } from '../project.js';
 import { Swap } from '../parts/Swap.jsx';
 
 const CONNECT = 'flourishes-connect';
@@ -15,7 +16,7 @@ const DATE = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', y
 // Gives back { error } when it did not work.
 async function post(path, body = {}) {
   try {
-    const response = await fetch(`/api/${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const response = await fetch(`${PRO_SERVER}/api/${path}`, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
     if (response.ok) return {};
     return { error: (await response.json().catch(() => ({}))).error ?? 'Something went wrong. Please try again.' };
   } catch {
@@ -211,7 +212,7 @@ function Home({ account, isNew, onChange }) {
       )}
       {!isLifetime && account.canBuy && <section><h2>Pay once instead</h2><p className="note">$79 for good. Your plan now stops by itself.</p><BuyButton plan="lifetime">Get lifetime</BuyButton></section>}
       <div className="pills">
-        {account.canManage && <form action="/api/manage" method="post"><button className="pill">{isLifetime ? 'Receipts' : 'Change or cancel'}</button></form>}
+        {account.canManage && <form action={`${PRO_SERVER}/api/manage`} method="post"><button className="pill">{isLifetime ? 'Receipts' : 'Change or cancel'}</button></form>}
         <button type="button" className="pill" onClick={signOut}>Sign out</button>
       </div>
       <p className="note">{account.email}</p>
@@ -227,7 +228,7 @@ export default function Account() {
 
   async function ask() {
     try {
-      const response = await fetch('/api/me');
+      const response = await fetch(`${PRO_SERVER}/api/me`, { credentials: 'include' });
       return response.ok ? await response.json() : null;
     } catch {
       return null;
@@ -269,7 +270,7 @@ export default function Account() {
   };
   return (
     <div className="account-page">
-      <form ref={buying} action="/api/buy" method="post" hidden><input name="plan" defaultValue={plan ?? ''} /></form>
+      <form ref={buying} action={`${PRO_SERVER}/api/buy`} method="post" hidden><input name="plan" defaultValue={plan ?? ''} /></form>
       {pro === 'error' && !account.plan && <p className="problem" role="alert">The payment did not go through. Please try again.</p>}
       {pro === 'waiting' && !account.plan && <p className="lead" role="status">Your payment is still on its way. Look again in a minute.</p>}
       {show && <CardStage id={show}>{steps[show]()}</CardStage>}

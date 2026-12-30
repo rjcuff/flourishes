@@ -1,5 +1,6 @@
 import { playSound } from 'flourishes';
 import { useId, useLayoutEffect, useRef } from 'react';
+import { PRO_SERVER } from '../project.js';
 import { PLANS } from './plans.js';
 import { Swap, useTurn } from './Swap.jsx';
 
@@ -62,5 +63,5 @@ export function Price({ plan }) {
 
 // A form and not a link, so nothing can start a purchase by only loading an address.
 export function BuyButton({ plan, children }) {
-  return <form action="/api/buy" method="post"><input type="hidden" name="plan" value={plan} /><button className="button big-button">{children}</button></form>;
+  return <form action={`${PRO_SERVER}/api/buy`} method="post"><input type="hidden" name="plan" value={plan} /><button className="button big-button">{children}</button></form>;
 }
