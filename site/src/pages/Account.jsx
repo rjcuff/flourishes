@@ -1,11 +1,15 @@
-import { celebrated, failed, playSound, useFlourish } from 'flourishes';
+import { celebrated, failed, mailed, playSound, useFlourish } from 'flourishes';
 import { useEffect, useRef, useState } from 'react';
+import { CardStage, shake } from '../parts/CardStage.jsx';
 import { Code } from '../parts/Code.jsx';
+import { CodeField } from '../parts/CodeField.jsx';
 import { BuyButton, PlanPicker, Price } from '../parts/Plan.jsx';
 import { PLANS } from '../parts/plans.js';
+import { Swap } from '../parts/Swap.jsx';
 
 const CONNECT = 'flourishes-connect';
 const LIFE = 15 * 60_000; // ms, as long as the terminal waits
+const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 const DATE = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
 // Gives back { error } when it did not work.
@@ -38,58 +42,104 @@ function Playing({ of }) {
   return icon;
 }
 
-function SignIn({ reason, onDone }) {
+const NEXT_CODE = 45; // seconds, the server asks for this pause
+
+function useCountdown() {
+  const [left, setLeft] = useState(0);
+  useEffect(() => {
+    if (left <= 0) return undefined;
+    const timer = setTimeout(() => setLeft(left - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [left]);
+  return [left, setLeft];
+}
+
+// One card. The envelope stays while the email field makes room for the code.
+function SignIn({ reason, onRight, onDone }) {
   const [email, setEmail] = useState('');
   const [isSent, setIsSent] = useState(false);
   const [code, setCode] = useState('');
-  const [error, setError] = useState('');
-  const [isBusy, setIsBusy] = useState(false);
+  const [state, setState] = useState('open'); // open, busy, wrong or right
+  const [problem, setProblem] = useState('');
+  const [left, setLeft] = useCountdown();
+  const [icon, player] = useFlourish(mailed, { size: 72 });
+  const form = useRef(null);
   const field = useRef(null);
   useEffect(() => { field.current.focus({ preventScroll: true }); }, [isSent]);
 
+  function refuse(text, element) {
+    playSound('error', { force: 0.6 });
+    setProblem(text);
+    shake(element);
+  }
   async function send(event) {
     event?.preventDefault();
-    if (isBusy) return;
-    setIsBusy(true);
-    const { error: problem } = await post('code', { email });
-    setIsBusy(false);
-    setError(problem ?? '');
-    if (problem) { playSound('error', { force: 0.6 }); return; }
-    playSound('pick');
+    if (state !== 'open' || left > 0) return;
+    setState('busy');
+    const { error } = await post('code', { email });
+    setState('open');
+    if (error) { refuse(error, form.current); return; }
+    setProblem('');
     setCode('');
+    setLeft(NEXT_CODE);
     setIsSent(true);
+    player.current.play();
+    field.current?.focus({ preventScroll: true });
   }
   // The sixth digit sends it, so there is no button to press.
   async function type(text) {
     const digits = text.replace(/\D/g, '').slice(0, 6);
+    if (state !== 'open' || digits === code) return;
+    if (digits.length > code.length) playSound('tick');
     setCode(digits);
-    setError('');
-    if (digits.length < 6 || isBusy) return;
-    setIsBusy(true);
-    const { error: problem } = await post('verify', { email, code: digits });
-    if (!problem) { onDone(); return; }
-    setIsBusy(false);
-    setError(problem);
+    setProblem('');
+    if (digits.length < 6) return;
+    setState('busy');
+    const { error } = await post('verify', { email, code: digits });
+    if (error) {
+      setState('wrong');
+      refuse(error, field.current.parentElement);
+      await wait(520);
+      setCode('');
+      setState('open');
+      return;
+    }
+    playSound('success');
+    setState('right');
+    // The account comes in while the check is drawn, so this costs no time.
+    await Promise.all([onRight(), wait(950)]);
+    onDone();
+  }
+  function goBack() {
+    setProblem('');
     setCode('');
-    playSound('error', { force: 0.6 });
+    setIsSent(false);
+    setLeft(0);
   }
 
-  return isSent ? (
-    <div className="panel" key="code">
-      <h1>Check your email</h1>
-      <p className="lead">We sent a code to <b>{email.trim()}</b></p>
-      <input ref={field} className="field code-field" value={code} onChange={(event) => type(event.target.value)} readOnly={isBusy} inputMode="numeric" autoComplete="one-time-code" aria-label="Code with 6 digits" aria-invalid={Boolean(error) || undefined} aria-describedby="problem" placeholder="000000" />
-      <p id="problem" className="problem" role="alert">{error}</p>
-      <div className="pills"><button type="button" className="pill" onClick={() => { setError(''); setIsSent(false); }}>Use another email</button><button type="button" className="pill" onClick={send}>Send a new code</button></div>
+  return (
+    <div className="step" data-state={state}>
+      <div className="step-icon">{icon}</div>
+      <h1><Swap way={isSent ? 1 : -1}>{state === 'right' ? 'You are in' : isSent ? 'Check your email' : 'Sign in'}</Swap></h1>
+      {isSent ? (
+        <div className="step-part" key="code">
+          <p className="lead">We sent a code to <b>{email.trim()}</b></p>
+          <CodeField ref={field} code={code} state={state} onType={type} />
+          <p id="problem" className="hint" role="alert" key={problem} data-wrong={problem ? '' : undefined}>{problem || 'It works for 10 minutes.'}</p>
+          <div className="pills" inert={state === 'right'}>
+            <button type="button" className="pill" onClick={goBack}>Other email</button>
+            <button type="button" className="pill" onClick={send} aria-disabled={left > 0 || undefined}>{left > 0 ? <>New code in <span className="seconds">{left}</span></> : 'Send a new code'}</button>
+          </div>
+        </div>
+      ) : (
+        <form className="step-part" key="email" ref={form} onSubmit={send} noValidate>
+          <p className="lead">{reason}</p>
+          <input ref={field} className="field" type="email" name="email" value={email} onChange={(event) => { setEmail(event.target.value); setProblem(''); }} autoComplete="email" placeholder="you@example.com" aria-label="Email" aria-invalid={Boolean(problem) || undefined} aria-describedby="problem" />
+          <button className="button big-button" aria-disabled={state === 'busy' || undefined}><Swap>{state === 'busy' ? 'Sending' : 'Email me a code'}</Swap></button>
+          <p id="problem" className="hint" role="alert" key={problem} data-wrong="">{problem}</p>
+        </form>
+      )}
     </div>
-  ) : (
-    <form className="panel" key="email" onSubmit={send} noValidate>
-      <h1>Sign in</h1>
-      <p className="lead">{reason}</p>
-      <input ref={field} className="field" type="email" name="email" value={email} onChange={(event) => { setEmail(event.target.value); setError(''); }} autoComplete="email" placeholder="you@example.com" aria-label="Email" aria-invalid={Boolean(error) || undefined} aria-describedby="problem" />
-      <button className="button big-button" aria-disabled={isBusy || undefined}>{isBusy ? 'Sending' : 'Email me a code'}</button>
-      <p id="problem" className="problem" role="alert">{error}</p>
-    </form>
   );
 }
 
@@ -104,9 +154,9 @@ function Connect({ request, onDone }) {
     setState(problem ? 'open' : 'done');
     if (!problem) forgetConnect();
   }
-  if (state === 'done') return <div className="panel"><Playing of={celebrated} /><h1>Connected</h1><p className="lead">Go back to your terminal. You can close this page.</p><button type="button" className="pill" onClick={onDone}>See your account</button></div>;
+  if (state === 'done') return <div className="step"><Playing of={celebrated} /><h1>Connected</h1><p className="lead">Go back to your terminal. You can close this page.</p><button type="button" className="pill" onClick={onDone}>See your account</button></div>;
   return (
-    <div className="panel">
+    <div className="step">
       <h1>Connect {request.name || 'this computer'}</h1>
       <p className="lead">Your terminal shows the same code. If it does not, do not connect.</p>
       <p className="same-code">{request.challenge.replace(/[^a-z0-9]/gi, '').slice(0, 4).toUpperCase()}</p>
@@ -120,7 +170,7 @@ function Connect({ request, onDone }) {
 function Buy({ first, canBuy }) {
   const [plan, setPlan] = useState(first ?? 'yearly');
   return (
-    <div className="panel">
+    <div className="step">
       <h1>Get Pro</h1>
       <PlanPicker plan={plan} onChange={setPlan} />
       <Price plan={plan} />
@@ -148,7 +198,7 @@ function Home({ account, isNew, onChange }) {
   }
   const isLifetime = account.plan === 'lifetime';
   return (
-    <div className="panel account">
+    <div className="step account">
       {isNew && <Playing of={celebrated} />}
       <h1>You have Pro</h1>
       <p className="lead">{getLine(account)}</p>
@@ -175,18 +225,18 @@ export default function Account() {
   const [from, setFrom] = useState(null); // what the address said
   const buying = useRef(null);
 
-  async function load() {
+  async function ask() {
     try {
       const response = await fetch('/api/me');
-      if (!response.ok) throw new Error('no');
-      const news = await response.json();
-      setIsOffline(false);
-      setAccount(news);
-      return news;
+      return response.ok ? await response.json() : null;
     } catch {
-      setIsOffline(true);
       return null;
     }
+  }
+  async function load() {
+    const news = await ask();
+    setIsOffline(!news);
+    if (news) setAccount(news);
   }
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -197,23 +247,32 @@ export default function Account() {
   }, []);
 
   // Someone who picked a plan before signing in goes straight on to paying.
-  async function signedIn() {
-    const news = await load();
-    if (news?.email && !news.plan && news.canBuy && from.plan) buying.current.submit();
+  const coming = useRef(null);
+  async function getAccount() { coming.current = await ask(); }
+  function signedIn() {
+    const news = coming.current;
+    if (news?.email && !news.plan && news.canBuy && from.plan) { buying.current.submit(); return; }
+    setIsOffline(!news);
+    if (news) setAccount(news);
   }
 
-  if (isOffline) return <div className="account-page"><div className="panel"><Playing of={failed} /><h1>That did not load</h1><button type="button" className="button big-button" onClick={load}>Try again</button></div></div>;
+  if (isOffline) return <div className="account-page"><CardStage id="offline"><div className="step"><Playing of={failed} /><h1>That did not load</h1><button type="button" className="button big-button" onClick={load}>Try again</button></div></CardStage></div>;
   if (!account || !from) return <div className="account-page" aria-busy="true" />;
   const { plan, pro, connect } = from;
   const finishConnect = () => { setFrom({ ...from, connect: null }); load(); };
+  const show = !account.email ? 'sign-in' : !account.plan ? (pro === 'waiting' ? null : 'buy') : connect ? 'connect' : 'home';
+  const steps = {
+    'sign-in': () => <SignIn reason={plan ? 'So Pro has an account to live on. Paying is next.' : connect ? 'Then you connect this computer.' : 'No password. We email you a code.'} onRight={getAccount} onDone={signedIn} />,
+    buy: () => <Buy first={plan} canBuy={account.canBuy} />,
+    connect: () => <Connect request={connect} onDone={finishConnect} />,
+    home: () => <Home account={account} isNew={pro === 'welcome'} onChange={load} />,
+  };
   return (
     <div className="account-page">
       <form ref={buying} action="/api/buy" method="post" hidden><input name="plan" defaultValue={plan ?? ''} /></form>
       {pro === 'error' && !account.plan && <p className="problem" role="alert">The payment did not go through. Please try again.</p>}
       {pro === 'waiting' && !account.plan && <p className="lead" role="status">Your payment is still on its way. Look again in a minute.</p>}
-      {!account.email && <SignIn reason={plan ? 'So Pro has an account to live on. Paying is next.' : connect ? 'Then you connect this computer.' : 'No password. We email you a code.'} onDone={signedIn} />}
-      {account.email && !account.plan && pro !== 'waiting' && <Buy first={plan} canBuy={account.canBuy} />}
-      {account.plan && (connect ? <Connect request={connect} onDone={finishConnect} /> : <Home account={account} isNew={pro === 'welcome'} onChange={load} />)}
+      {show && <CardStage id={show}>{steps[show]()}</CardStage>}
     </div>
   );
 }

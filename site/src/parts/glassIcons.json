@@ -1,0 +1,84 @@
+{
+  "size": 176,
+  "perRow": 10,
+  "fps": 60,
+  "room": 8,
+  "icons": {
+    "liked": {
+      "frames": 70,
+      "starts": 0,
+      "loudness": 0.288,
+      "buzz": [
+        12,
+        48,
+        17
+      ]
+    },
+    "sent": {
+      "frames": 76,
+      "starts": 0,
+      "loudness": 0.261,
+      "buzz": [
+        10,
+        40,
+        10,
+        30,
+        14
+      ]
+    },
+    "paid": {
+      "frames": 79,
+      "starts": 0,
+      "loudness": 0.253,
+      "buzz": [
+        10,
+        249,
+        12,
+        58,
+        26
+      ]
+    },
+    "notified": {
+      "frames": 85,
+      "starts": 50,
+      "loudness": 0.253,
+      "buzz": [
+        22,
+        90,
+        17
+      ]
+    },
+    "deleted": {
+      "frames": 73,
+      "starts": 0,
+      "loudness": 0.367,
+      "buzz": [
+        10,
+        259,
+        10,
+        20,
+        10,
+        24,
+        10,
+        56,
+        29
+      ]
+    },
+    "won": {
+      "frames": 85,
+      "starts": 0,
+      "loudness": 0.255,
+      "buzz": [
+        10,
+        229,
+        26,
+        58,
+        12,
+        58,
+        12,
+        58,
+        31
+      ]
+    }
+  }
+}

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BuyButton, PlanPicker, Price } from '../parts/Plan.jsx';
+import { Compare, Flows, TwoFeels } from '../parts/Compare.jsx';
 import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
 
@@ -25,7 +26,7 @@ export default function Pricing() {
       <div className="offers">
         <section className="offer">
           <h2>Free</h2>
-          <div className="price"><p><b>$0</b></p><p className="note">For good.</p></div>
+          <div className="price"><p className="price-line"><b>$0</b></p><p className="note">For good.</p></div>
           <a className="pill big-button" href="/docs">Start free</a>
           <List items={FREE} />
         </section>
@@ -37,6 +38,10 @@ export default function Pricing() {
         </section>
       </div>
       <p className="note have-pro">Already have Pro? <a href="/account">Go to your account</a></p>
+      <TwoFeels />
+      <Flows />
+      <Compare />
+      <BuyButton plan={plan}>Get Pro</BuyButton>
       <dl className="questions">{QUESTIONS.map(([question, answer]) => <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>
     </div>
   );

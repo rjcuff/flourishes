@@ -1,6 +1,7 @@
 import { playSound } from 'flourishes';
-import { useId, useLayoutEffect, useRef, useState } from 'react';
+import { useId, useLayoutEffect, useRef } from 'react';
 import { PLANS } from './plans.js';
+import { Swap, useTurn } from './Swap.jsx';
 
 // Monthly, yearly or lifetime. The light part slides to the one you pick.
 export function PlanPicker({ plan, onChange }) {
@@ -18,41 +19,42 @@ export function PlanPicker({ plan, onChange }) {
   );
 }
 
-// One piece of text that turns into the next. The old one leaves while the new one comes in from the
-// other side, and the width glides along, so what stands next to it never jumps.
-function Swap({ children: text, way, wait = 0 }) {
-  const box = useRef(null);
-  const width = useRef(null);
-  const [{ now, old, turn }, setPair] = useState({ now: text, old: null, turn: 0 });
-  if (now !== text) setPair({ now: text, old: now, turn: turn + 1 });
-  useLayoutEffect(() => {
-    // Pressed again before it was there? Then it goes on from where it is.
-    const running = box.current.getAnimations();
-    const start = running.length > 0 ? box.current.getBoundingClientRect().width : width.current;
-    for (const animation of running) animation.cancel();
-    const end = box.current.getBoundingClientRect().width;
-    width.current = end;
-    if (start === null || Math.abs(start - end) < 0.5 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    box.current.animate([{ width: `${start}px` }, { width: `${end}px` }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
-  }, [turn]);
-  return (
-    <span ref={box} className="swap" style={{ '--way': way, '--wait': `${wait}ms` }}>
-      {turn > 0 && old && <span key={`old ${turn}`} className="swap-old">{old}</span>}
-      <span key={turn} className={turn > 0 ? 'swap-new' : undefined}>{now}</span>
-    </span>
-  );
-}
+const Parts = ({ plan: { price, per }, state }) => (
+  <span className={`price-parts swap-${state}`}>
+    <b>{[...price.slice(1)].map((digit, i) => <span key={i} style={{ '--wait': `${i * 35}ms` }}>{digit}</span>)}</b>
+    <span style={{ '--wait': '60ms' }}>{per}</span>
+  </span>
+);
 
 export function Price({ plan }) {
   const at = PLANS.findIndex(({ id }) => id === plan);
-  const [{ last, way }, setMove] = useState({ last: at, way: 1 });
-  if (last !== at) setMove({ last: at, way: at > last ? 1 : -1 });
-  const { price, per, note } = PLANS[at];
-  const [tens, ones] = price.slice(1).padStart(2, ' ').trimEnd();
+  const { now, old, turn } = useTurn(at);
+  const { price, per, note } = PLANS[now];
+  const way = old === null || now > old ? 1 : -1;
+  // In the middle of a card a wider price starts further to the left. So the whole line slides there, as one picture.
+  const line = useRef(null);
+  const place = useRef(null);
+  useLayoutEffect(() => {
+    const { left, width } = line.current.parentElement.getBoundingClientRect();
+    const read = () => line.current.firstChild.getBoundingClientRect().left - left - width / 2;
+    const seen = read();
+    for (const animation of line.current.getAnimations()) animation.cancel();
+    const end = read();
+    const start = (place.current ?? end) + seen - end; // it may still be on its way
+    place.current = end;
+    if (Math.abs(start - end) < 0.5 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    line.current.animate([{ transform: `translateX(${start - end}px)` }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  }, [turn]);
   return (
     <div className="price">
       <p className="hidden-text" aria-live="polite">{price} {per}. {note}</p>
-      <p aria-hidden="true"><b>$<Swap way={way}>{tens.trim()}</Swap><Swap way={way} wait={35}>{ones}</Swap></b><Swap way={way} wait={60}>{per}</Swap></p>
+      <p ref={line} className="price-line" aria-hidden="true" style={{ '--way': way }}>
+        <b>$</b>
+        <span className="price-turn">
+          {turn > 0 && <Parts key={`old ${turn}`} plan={PLANS[old]} state="old" />}
+          <Parts key={turn} plan={PLANS[now]} state={turn > 0 ? 'new' : 'still'} />
+        </span>
+      </p>
       <p className="note" aria-hidden="true"><Swap way={way} wait={85}>{note}</Swap></p>
     </div>
   );
