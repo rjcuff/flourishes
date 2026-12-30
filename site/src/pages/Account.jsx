@@ -192,6 +192,7 @@ export default function Account() {
     const params = new URLSearchParams(location.search);
     const plan = PLANS.some(({ id }) => id === params.get('plan')) ? params.get('plan') : null;
     setFrom({ plan, pro: params.get('pro'), connect: readConnect(params) });
+    history.replaceState(history.state, '', location.pathname); // so nothing of it is seen, shared or counted later
     load();
   }, []);
 
