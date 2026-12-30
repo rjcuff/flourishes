@@ -40,7 +40,7 @@ const FACTS = `<script type="application/ld+json">${JSON.stringify({
 
 const [{ title: homeTitle, about: homeAbout }] = pages;
 
-for (const { path, title, about, file, html } of pages) {
+for (const { path, title, about, file, html, isPrivate } of pages) {
   const isMissing = path === '404';
   const page = template
     // The styles are in the page itself, so it is on the screen after one trip to the server.
@@ -49,7 +49,7 @@ for (const { path, title, about, file, html } of pages) {
     .replaceAll(escape(homeAbout), () => escape(about))
     .replaceAll('/share.png"', existsSync(`dist/share/${path}.png`) ? `/share/${path}.png"` : '/share.png"')
     .replaceAll(`"${ADDRESS}/"`, `"${ADDRESS}/${path}"`)
-    .replace('<link rel="canonical"', isMissing ? '<meta name="robots" content="noindex"><link rel="canonical"' : '<link rel="canonical"')
+    .replace('<link rel="canonical"', isPrivate ? '<meta name="robots" content="noindex"><link rel="canonical"' : '<link rel="canonical"')
     .replace('</head>', () => `${getPreloads(file)}${path ? '' : FACTS}</head>`)
     .replace('<div id="root"></div>', () => `<div id="root">${html}</div>`);
   const folder = path && !isMissing ? `dist/${path}` : 'dist';
@@ -57,11 +57,11 @@ for (const { path, title, about, file, html } of pages) {
   await writeFile(isMissing ? 'dist/404.html' : `${folder}/index.html`, page);
 }
 
-const places = pages.filter(({ path }) => path !== '404').map(({ path }) => `  <url><loc>${ADDRESS}/${path}</loc></url>`);
+const places = pages.filter(({ isPrivate }) => !isPrivate).map(({ path }) => `  <url><loc>${ADDRESS}/${path}</loc></url>`);
 await writeFile('dist/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${places.join('\n')}\n</urlset>\n`);
 
 // The same list for coding agents, see llmstxt.org.
-const [home, ...others] = pages.filter(({ path }) => path !== '404');
+const [home, ...others] = pages.filter(({ isPrivate }) => !isPrivate);
 await writeFile('dist/llms.txt', `# ${home.title}\n\n> ${home.about}\n\nInstall: npm install flourishes\n\n## Pages\n\n${others.map(({ path, title, about }) => `- [${title}](${ADDRESS}/${path}): ${about}`).join('\n')}\n`);
 await rm('dist/.vite', { recursive: true });
 await rm('dist-server', { recursive: true });

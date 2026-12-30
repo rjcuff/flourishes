@@ -2,6 +2,7 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { McpServer, StdioServerTransport, z } from '../vendor/mcp.js';
+import { getProFiles, PRO } from '../agent/account.js';
 import { COMPONENTS, getFiles } from '../agent/components.js';
 import { flourishes, getSource, getUsage, names, USES } from '../agent/library.js';
 import { scan } from '../agent/scan.js';
@@ -38,6 +39,25 @@ server.registerTool('get_component', {
 }, async ({ name }) => {
   const files = (await getFiles(name)).map((file) => `flourishes/${file.name}:\n\n${file.text}`);
   return say(`${COMPONENTS[name].use}\n\nUse it (npm install flourishes):\n\n${COMPONENTS[name].usage}\n\n${files.join('\n')}`);
+});
+
+server.registerTool('list_pro', {
+  description: 'The parts of Flourishes Pro: Glass, a pack of icons and sounds that gives a whole app one feel, big React components like a checkout, and a skill. They need a Pro account.',
+  annotations: reads,
+}, () => say({ parts: PRO, add: 'npx flourishes add glass checkout', connect: 'npx flourishes login' }));
+
+server.registerTool('get_pro', {
+  description: 'The files of one part of Flourishes Pro, to read before using or changing it. To put them in the project run `npx flourishes add <name>` instead, that is faster.',
+  inputSchema: { name: z.enum(Object.keys(PRO)), file: z.string().optional().describe('Only this file, like flourishes/pro/Checkout.jsx. Without it you get the list of files') },
+  annotations: { ...reads, openWorldHint: true },
+}, async ({ name, file }) => {
+  try {
+    const files = await getProFiles([name], { canConnect: false });
+    if (!file) return say(files.map(({ path }) => path));
+    return say(files.find(({ path }) => path === file)?.text ?? `There is no ${file}. There is: ${files.map(({ path }) => path).join(', ')}`);
+  } catch (error) {
+    return { ...say(error.message), isError: true };
+  }
 });
 
 server.registerTool('find_dead_spots', {

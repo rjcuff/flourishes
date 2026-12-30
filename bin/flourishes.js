@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { cp, mkdir, readdir, readFile, stat, writeFile } from 'node:fs/promises';
-import { join, resolve } from 'node:path';
+import { dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { connect, disconnect, getProFiles, PRO } from '../agent/account.js';
 import { checkFlourish } from '../agent/check.js';
 import { checkShared, getShareLink, sharedStarter } from '../agent/community.js';
 import { COMPONENTS, getFiles } from '../agent/components.js';
@@ -16,8 +17,11 @@ const HELP = `
   npx flourishes list               every flourish and component there is
   npx flourishes add saved liked    copy flourishes into your project, to change as you like
   npx flourishes add undo-row       the same for a component: a jsx and a css file
+  npx flourishes add glass          the same for Flourishes Pro. Opens your browser the first time
   npx flourishes skill              teach your coding agent to use, fix and make flourishes
   npx flourishes mcp                the same, as an MCP server
+
+  npx flourishes login              connect this computer to your Pro account, and logout to undo it
 
   npx flourishes new cart-added     start one of your own
   npx flourishes check <file>       find mistakes in it
@@ -85,7 +89,28 @@ async function open(file) {
   return Object.entries(await import(pathToFileURL(resolve(file))));
 }
 
+async function addPro(names, folder) {
+  const root = resolve('.');
+  for (const { path, text } of await getProFiles(names).catch((error) => fail(error.message))) {
+    // They come from our server, and still nothing may ever land outside of the project.
+    const place = resolve(path.startsWith('flourishes/') ? join(folder, path.slice('flourishes/'.length)) : path);
+    const home = path.startsWith('flourishes/') ? resolve(folder) : join(root, '.claude', 'skills', 'flourishes-pro');
+    if (!place.startsWith(home + sep)) fail(`${path} is not a place in this project.`);
+    await mkdir(dirname(place), { recursive: true });
+    await save(relative(root, place), text);
+  }
+  if (names.some((name) => name !== 'pro-skill')) console.log(`\nImport from ${folder}/glass instead of 'flourishes', and everything sounds and looks like Glass.`);
+}
+
 const commands = {
+  async login() {
+    await connect().catch((error) => fail(error.message));
+    console.log('Now try: npx flourishes add glass');
+  },
+  async logout() {
+    await disconnect();
+    console.log('This computer is no longer connected.');
+  },
   async scan(words) {
     const isFull = takeOption(words, 'all');
     const isJson = takeOption(words, 'json');
@@ -101,17 +126,22 @@ const commands = {
     for (const { name } of flourishes) console.log(`  ${name.padEnd(15)} ${USES[name]}`);
     console.log('\nComponents\n');
     for (const [name, { use }] of Object.entries(COMPONENTS)) console.log(`  ${name.padEnd(15)} ${use}`);
+    console.log('\nPro\n');
+    for (const [name, use] of Object.entries(PRO)) console.log(`  ${name.padEnd(15)} ${use}`);
   },
   async add(words) {
     const folder = takeOption(words, 'dir', true) ?? 'flourishes';
     const shared = (await readdir(new URL('../community/', import.meta.url))).map((file) => file.replace('.json', ''));
-    const all = [...names, ...Object.keys(COMPONENTS), ...shared];
+    const all = [...names, ...Object.keys(COMPONENTS), ...shared, ...Object.keys(PRO)];
     if (words.length === 0) fail(`Which one? There is: ${all.join(', ')}.`);
     const unknown = words.filter((name) => !all.includes(name));
     if (unknown.length > 0) fail(`There is no ${unknown.join(', ')}. There is: ${all.join(', ')}.`);
+    const pro = words.filter((name) => Object.hasOwn(PRO, name));
+    if (pro.length > 0) await addPro(pro, folder);
+    if (pro.length === words.length) return;
     const hasTypes = Boolean(await stat('tsconfig.json').catch(() => null));
     await mkdir(folder, { recursive: true });
-    for (const name of words) {
+    for (const name of words.filter((one) => !pro.includes(one))) {
       const files = COMPONENTS[name] ? await getFiles(name, { hasTypes }) : [{ name: `${name}.js`, text: names.includes(name) ? await getSource(name) : await getCommunity(name) }];
       if (hasTypes && !COMPONENTS[name]) files.push({ name: `${name}.d.ts`, text: `import type { FlourishData } from 'flourishes';\n\nexport const ${getVariable(name)}: FlourishData;\n` });
       for (const file of files) await save(join(folder, file.name), file.text);

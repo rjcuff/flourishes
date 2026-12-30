@@ -23,6 +23,8 @@ Press it. You see it, you hear it, and on a phone you feel it.
 - **Feel Agent** finds the buttons, waits and errors that nothing answers: `npx flourishes scan`
 - **A skill and an MCP server** for coding agents, below
 
+**Pro** adds matching packs, starting with Glass. `npx flourishes add glass` puts it in your project, and the first time it asks you to connect your account. See [pricing](https://flourishes.dev/pricing).
+
 `npx flourishes list` shows every flourish and component, and when to use it.
 
 For React 18 and 19, Next.js, or plain JavaScript with `flourishes/vanilla`. Types are included, and it brings no other packages along.
