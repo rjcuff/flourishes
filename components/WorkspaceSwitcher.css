@@ -1,45 +1,46 @@
-.workspace-switcher { --out: cubic-bezier(0.23, 1, 0.32, 1); position: relative; width: 100%; font-size: 15px; line-height: 20px; }
+.workspace-switcher { --out: cubic-bezier(0.23, 1, 0.32, 1); position: relative; width: 100%; height: 60px; font-size: 15px; line-height: 20px; }
+.workspace-switcher[data-open] { z-index: 10; filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.28)); }
 
-.workspace-button, .workspace-option { display: flex; align-items: center; gap: 12px; width: 100%; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
-.workspace-button { justify-content: space-between; height: 60px; padding: 0 18px 0 12px; border-radius: 16px; background: color-mix(in srgb, currentColor 9%, transparent); transition: transform 160ms var(--out); }
-.workspace-button:active { transform: scale(0.98); }
-.workspace-current { display: flex; align-items: center; gap: 12px; min-width: 0; animation: workspace-in 240ms var(--out); }
-
-.workspace-tile { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--tile); color: #fff; font-weight: 600; text-transform: uppercase; }
-.workspace-text { display: grid; flex: 1; min-width: 0; }
-.workspace-name { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
-.workspace-note { font-size: 13px; line-height: 18px; opacity: 0.6; }
-
-/* The list opens over the button, from the row that you pressed. */
-.workspace-list {
+/* One surface. Shut you only see the top of it, and it opens over what is below without moving it. */
+.workspace-panel {
   position: absolute;
   inset: 0 0 auto;
-  z-index: 10;
-  max-height: 320px;
-  overflow-y: auto;
-  border-radius: 16px;
-  background: color-mix(in srgb, currentColor 14%, Canvas);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 0.3);
-  animation: workspace-open 220ms var(--out);
+  border-radius: 18px;
+  background: color-mix(in srgb, currentColor 13%, Canvas);
+  clip-path: inset(0 0 calc(100% - 60px) round 18px);
+  transition: clip-path 260ms var(--out), transform 160ms var(--out);
 }
-.workspace-list[data-leaving] { opacity: 0; transition: opacity 140ms ease; }
-@keyframes workspace-open { from { opacity: 0; clip-path: inset(0 0 calc(100% - 60px) round 16px); } to { clip-path: inset(0 round 16px); } }
-@keyframes workspace-in { from { opacity: 0; transform: translateY(4px); } }
-
-.workspace-option { height: 56px; padding: 0 18px 0 12px; background: none; }
-.workspace-option:first-child { height: 60px; }
-.workspace-option:is(:hover, :focus) { background: color-mix(in srgb, currentColor 9%, transparent); outline: none; }
-.workspace-button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
-.workspace-option:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; border-radius: 16px; }
-.workspace-check { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-
-@media (prefers-reduced-motion: reduce) {
-  .workspace-button:active { transform: none; }
-  .workspace-current, .workspace-list { animation-name: workspace-fade; }
-}
-@keyframes workspace-fade { from { opacity: 0; } }
+.workspace-switcher[data-open] .workspace-panel { clip-path: inset(0 0 0 round 18px); transition-duration: 320ms, 160ms; }
+.workspace-panel:has(.workspace-button:active:enabled) { transform: scale(0.98); }
 
 /* Dark under light text and light under dark text, whatever the page says about itself. */
 @supports (color: oklch(from currentColor l c h)) {
-  .workspace-list { background: oklch(from currentColor clamp(0.31, (0.6 - l) * 100, 0.985) 0 h); }
+  .workspace-panel { background: oklch(from currentColor clamp(0.255, (0.6 - l) * 100, 0.955) 0 h); }
+}
+
+.workspace-button, .workspace-option { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+.workspace-button { position: relative; z-index: 1; height: 60px; padding: 0 18px 0 12px; border-radius: 18px; }
+.workspace-button:disabled { cursor: default; }
+
+.workspace-face { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.workspace-tile { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 11px; background: var(--tile); color: #fff; font-weight: 600; text-transform: uppercase; }
+.workspace-text { display: grid; min-width: 0; }
+.workspace-name { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-note { font-size: 13px; line-height: 18px; opacity: 0.6; }
+
+.workspace-list { max-height: 280px; padding: 0 6px 6px; overflow-y: auto; visibility: hidden; transition: visibility 0ms 260ms; }
+.workspace-switcher[data-open] .workspace-list { visibility: visible; transition-delay: 0ms; }
+.workspace-option { height: 52px; padding: 0 12px 0 6px; border-radius: 12px; opacity: 0; transform: translateY(-8px); transition: opacity 120ms ease, transform 260ms var(--out), background-color 120ms ease; }
+.workspace-switcher[data-open] .workspace-option { opacity: 1; transform: none; transition: opacity 200ms ease 40ms, transform 320ms var(--out), background-color 120ms ease; }
+.workspace-option:active { background: color-mix(in srgb, currentColor 12%, transparent); }
+
+.workspace-button:focus-visible, .workspace-option:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+@media (hover: hover) {
+  .workspace-option:hover { background: color-mix(in srgb, currentColor 9%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workspace-panel, .workspace-switcher[data-open] .workspace-panel { transform: none !important; transition: none; }
+  .workspace-option { transform: none !important; }
 }

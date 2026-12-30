@@ -9,7 +9,7 @@ export const PIECES = [
   { name: 'cart-button', title: 'Add to cart', about: 'Opens up, and asks how many' },
   { name: 'message-box', title: 'Message box', about: 'The text leaves with the plane' },
   { name: 'upload-row', title: 'Upload', about: 'The row fills up as it goes' },
-  { name: 'workspace-switcher', title: 'Workspace switcher', about: 'Opens in place, and trades rooms' },
+  { name: 'workspace-switcher', title: 'Workspace switcher', about: 'The one you pick takes the top place' },
   { name: 'call-bar', title: 'Video call', about: 'Joins, counts, and hangs up' },
   { name: 'translate-text', title: 'Translate', about: 'Turns over, and back again' },
   { name: 'feedback-row', title: 'Feedback', about: 'Asks once, and says thanks' },

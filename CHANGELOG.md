@@ -1,5 +1,9 @@
 # Changes
 
+## 0.2.1
+
+- A better `workspace-switcher`: it opens as one surface, and the one you pick moves to the top
+
 ## 0.2.0
 
 - 27 new flourishes: commented, reacted, voted, searched, recorded, connected, reminded, filtered, lit, won, published, mailed, translated, generated, joined, called, captured, granted, switched, launched, located, gifted, adjusted, approved, silenced, warned and celebrated

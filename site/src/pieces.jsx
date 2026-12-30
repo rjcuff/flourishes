@@ -78,7 +78,6 @@ const Settings = () => <ul className="files switches">{SETTINGS.map((name) => <l
 const WORKSPACES = [
   { id: 'home', name: 'Home', note: 'Just you' },
   { id: 'studio', name: 'Lamp studio', note: '4 people' },
-  { id: 'club', name: 'Book club', note: '12 people' },
 ];
 
 async function translate() {
