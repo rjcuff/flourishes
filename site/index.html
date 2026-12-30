@@ -22,6 +22,20 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   </head>
   <body>
+    <script>
+      // A page from an older version of the site asks for files that are gone, and then nothing on it works. Get the new one, once.
+      (() => {
+        const reload = () => {
+          try {
+            if (Date.now() - (Number(sessionStorage.getItem('reloaded')) || 0) < 20000) return;
+            sessionStorage.setItem('reloaded', Date.now());
+          } catch { return; }
+          location.reload();
+        };
+        addEventListener('error', ({ target }) => { if (target?.src?.includes('/assets/') && target.tagName === 'SCRIPT') reload(); }, true);
+        addEventListener('vite:preloadError', () => { if (!document.documentElement.dataset.ready) reload(); });
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
