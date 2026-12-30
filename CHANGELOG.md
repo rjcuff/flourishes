@@ -1,5 +1,12 @@
 # Changes
 
+## 0.4.0
+
+- `npx flourishes add` also adds parts of Flourishes Pro, like `add glass`. The first time, your browser opens to connect your account
+- `npx flourishes logout` takes your account off this computer
+- The MCP server knows the Pro parts too
+- Everything that was free stays free
+
 ## 0.3.0
 
 - `addSounds` adds sounds of your own, or puts them in the place of ours

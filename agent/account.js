@@ -6,7 +6,7 @@ import { chmod, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { homedir, hostname, platform } from 'node:os';
 import { join } from 'node:path';
 
-const SITE = process.env.FLOURISHES_SITE ?? 'https://flourishes.dev';
+const SITE = process.env.FLOURISHES_SITE ?? 'https://pro.flourishes.dev';
 const FOLDER = join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'flourishes');
 const FILE = join(FOLDER, 'account.json');
 const LINK_LIFE = 15 * 60_000; // ms
