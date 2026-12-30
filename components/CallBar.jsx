@@ -1,11 +1,11 @@
 'use client';
 
-import { called, Flourish, joined, playSound, silenced, useFlourish, useTapBuzz } from 'flourishes';
+import { Flourish, joined, playSound, silenced, useFlourish, useTapBuzz } from 'flourishes';
 import { useEffect, useRef, useState } from 'react';
 import './CallBar.css';
 
 const LABELS = { join: 'Join call', mute: 'Mute microphone', leave: 'Leave call' };
-const quietPhone = { ...called, sounds: [] }; // hanging up has a sound of its own
+const HANG_UP = 'M8 36.5C8 26 19 20.5 32 20.5S56 26 56 36.5v2.2a4.6 4.6 0 0 1-5.7 4.5l-7-1.7A4.6 4.6 0 0 1 39.8 37v-4.2C35 31.2 29 31.2 24.2 32.8V37a4.6 4.6 0 0 1-3.5 4.5l-7 1.7A4.6 4.6 0 0 1 8 38.7z';
 
 const two = (number) => String(number).padStart(2, '0');
 function getTime(seconds) {
@@ -34,7 +34,6 @@ export function CallBar({ isIn, onChange, isMuted, onMute, labels }) {
   const isOn = isIn ?? isOwnIn;
   const isQuiet = isMuted ?? isOwnMuted;
   const [camera, cameraPlayer] = useFlourish(joined, { size: 26 });
-  const [phone] = useFlourish(quietPhone, { size: 24 });
   const join = useRef(null);
   const leave = useRef(null);
   const wasOn = useRef(isOn);
@@ -71,7 +70,7 @@ export function CallBar({ isIn, onChange, isMuted, onMute, labels }) {
       </span>
       <span className="call-tools" inert={!isOn}>
         <Flourish of={silenced} isOn={isQuiet} onChange={mute} label={words.mute} size={24} className="call-tool" />
-        <button ref={leave} type="button" className="call-tool call-leave" aria-label={words.leave} onClick={() => change(false)}>{phone}</button>
+        <button ref={leave} type="button" className="call-tool call-leave" aria-label={words.leave} onClick={() => change(false)}><svg viewBox="0 0 64 64" aria-hidden="true"><path d={HANG_UP} /></svg></button>
       </span>
     </div>
   );

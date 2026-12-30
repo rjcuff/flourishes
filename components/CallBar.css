@@ -29,7 +29,7 @@
 .call-tools { position: absolute; inset: 0 6px 0 auto; display: flex; align-items: center; gap: 4px; }
 .call-tool { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 13px; background: none; color: inherit; cursor: pointer; touch-action: manipulation; opacity: 0; transform: scale(0.9); transition: opacity 120ms ease, transform var(--ease), background-color 150ms ease; }
 .call-leave { background: #f04438; color: #fff; }
-.call-leave svg { rotate: 135deg; }
+.call-leave svg { width: 26px; height: 26px; fill: currentColor; }
 .call-bar[data-in] .call-tool { opacity: 1; transform: none; transition: opacity 200ms ease 60ms, transform 160ms var(--out), background-color 150ms ease; }
 .call-bar[data-in] .call-tool:active { transform: scale(0.93); }
 .call-join:focus-visible, .call-tool:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
