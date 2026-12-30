@@ -292,15 +292,9 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .both[data-glass] > svg { opacity: 0; }
 .both[data-glass] > canvas { opacity: 1; }
 .both:active > svg, .both:active > canvas { transform: scale(0.93); }
-.flows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; width: min(1120px, 100%); margin-top: 28px; text-align: left; }
-.flows button { display: block; width: 100%; padding: 0; border: 0; border-radius: 24px; background: var(--card); overflow: clip; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.flows video { display: block; width: 100%; height: auto; }
-.flows p { margin-top: 12px; padding: 0 6px; }
-.flows b { display: block; font-weight: 500; }
-.flows span { color: var(--quiet); }
 .compare { width: min(800px, 100%); margin-top: 28px; border-collapse: separate; border-spacing: 0; text-align: left; table-layout: fixed; }
 .compare :is(th, td) { padding: 13px 20px; font-weight: 400; vertical-align: top; color: var(--quiet); text-wrap: balance; }
-.compare thead th { font-weight: 500; color: var(--ink); }
+.compare thead th { padding-top: 20px; font-weight: 500; color: var(--ink); }
 .compare tbody th { padding-left: 4px; color: var(--ink); }
 .compare tr > :last-child { background: var(--card); }
 .compare b { font-weight: 500; color: #a9e1ff; }
@@ -309,11 +303,17 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .pricing > form { width: min(260px, 100%); }
 @media (max-width: 760px) {
   .boths { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .flows { grid-template-columns: repeat(3, min(78vw, 320px)); gap: 12px; width: 100vw; padding: 0 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 16px; scrollbar-width: none; }
-  .flows::-webkit-scrollbar { display: none; }
-  .flows li { scroll-snap-align: start; }
-  .compare :is(th, td) { padding: 11px 12px; font-size: 13px; }
-  .compare tbody th { padding-left: 0; }
+  /* What it is stands above what Free has. So both plans get half of the screen, and Pro stays one card. */
+  .compare, .compare :is(thead, tbody) { display: block; }
+  .compare tr { display: grid; grid-template: auto 1fr / 1fr 1fr; }
+  .compare thead td { display: none; }
+  .compare thead tr { grid-template-rows: auto; }
+  .compare thead th { padding: 20px 16px 6px; font-size: 16px; }
+  .compare thead th:first-of-type { padding-left: 4px; }
+  .compare tbody th { padding: 14px 12px 0 4px; font-size: 13px; color: var(--quiet); }
+  .compare tbody td { padding: 2px 12px 0 4px; font-size: 15px; line-height: 1.4; color: var(--ink); }
+  .compare tbody td:last-child { grid-area: 1 / 2 / 3 / 3; padding: 35.5px 12px 0 16px; }
+  .compare tbody tr:last-child td { padding-bottom: 20px; }
 }
 
 /* Account */

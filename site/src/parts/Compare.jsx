@@ -1,5 +1,5 @@
 // What you get with Pro: hear it, see it, and next to Free.
-// Nothing in here is code from Pro. The icons and the components are pictures of the real ones, made by the private repo.
+// Nothing in here is code from Pro. The icons are pictures of the real ones, made by the private repo.
 import { addSounds, addTapBuzz, createPlayer, drawFlourish, playSound } from 'flourishes/vanilla';
 import { useEffect, useId, useRef, useState } from 'react';
 import { LIBRARY } from '../library.js';
@@ -150,40 +150,6 @@ export function TwoFeels() {
   );
 }
 
-const FLOWS = [
-  { name: 'checkout', title: 'Checkout', about: 'The order folds up and becomes the receipt' },
-  { name: 'onboarding', title: 'Onboarding', about: 'One question at a time, then all of them come back' },
-  { name: 'upload-flow', title: 'Upload flow', about: 'Many files, each one fills up as it goes' },
-];
-
-function Film({ name, title, about }) {
-  const video = useRef(null);
-  const [isStopped, setIsStopped] = useState(false);
-  const play = () => video.current.play().catch(() => {}); // a phone that saves power says no
-  useInView(video, (isVisible) => { if (isVisible && !isStopped && !wantsLessMotion()) play(); else video.current.pause(); }, { threshold: 0.35 });
-  const toggle = () => {
-    const { paused } = video.current;
-    if (paused) play(); else video.current.pause();
-    setIsStopped(!paused);
-  };
-  return (
-    <li>
-      <button type="button" onClick={toggle} aria-label={`${title}: play or stop the video`}>
-        <video ref={video} src={`${PRO_FILES}${name}.mp4`} poster={`${PRO_FILES}${name}.jpg`} width="720" height="960" preload="none" muted loop playsInline />
-      </button>
-      <p><b>{title}</b><span>{about}</span></p>
-    </li>
-  );
-}
-
-export const Flows = () => (
-  <section className="more">
-    <h2>Whole flows, already alive</h2>
-    <p className="lead">Three big components with every step, sound and haptic in place.</p>
-    <ul className="flows">{FLOWS.map((flow) => <Film key={flow.name} {...flow} />)}</ul>
-  </section>
-);
-
 const ROWS = [
   ['Icons', `${LIBRARY.length}`, <>{LIBRARY.length} <b>+ 57 in Glass</b></>],
   ['Sounds', '28', <>28 <b>+ 25 in Glass</b></>],
@@ -197,9 +163,10 @@ const ROWS = [
 export const Compare = () => (
   <section className="more">
     <h2>Free next to Pro</h2>
-    <table className="compare">
-      <thead><tr><td /><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
-      <tbody>{ROWS.map(([what, free, pro]) => <tr key={what}><th scope="row">{what}</th><td>{free}</td><td>{pro}</td></tr>)}</tbody>
+    {/* On a phone the rows are a grid, and then a browser forgets that it is a table. So it says so. */}
+    <table className="compare" role="table">
+      <thead role="rowgroup"><tr role="row"><td role="cell" /><th role="columnheader">Free</th><th role="columnheader">Pro</th></tr></thead>
+      <tbody role="rowgroup">{ROWS.map(([what, free, pro]) => <tr key={what} role="row"><th role="rowheader">{what}</th><td role="cell">{free}</td><td role="cell"><span>{pro}</span></td></tr>)}</tbody>
     </table>
   </section>
 );
