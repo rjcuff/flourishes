@@ -1,5 +1,5 @@
 import { playSound } from 'flourishes';
-import { useId } from 'react';
+import { useId, useLayoutEffect, useRef, useState } from 'react';
 import { PLANS } from './plans.js';
 
 // Monthly, yearly or lifetime. The light part slides to the one you pick.
@@ -18,12 +18,42 @@ export function PlanPicker({ plan, onChange }) {
   );
 }
 
+// One piece of text that turns into the next. The old one leaves while the new one comes in from the
+// other side, and the width glides along, so what stands next to it never jumps.
+function Swap({ children: text, way, wait = 0 }) {
+  const box = useRef(null);
+  const width = useRef(null);
+  const [{ now, old, turn }, setPair] = useState({ now: text, old: null, turn: 0 });
+  if (now !== text) setPair({ now: text, old: now, turn: turn + 1 });
+  useLayoutEffect(() => {
+    // Pressed again before it was there? Then it goes on from where it is.
+    const running = box.current.getAnimations();
+    const start = running.length > 0 ? box.current.getBoundingClientRect().width : width.current;
+    for (const animation of running) animation.cancel();
+    const end = box.current.getBoundingClientRect().width;
+    width.current = end;
+    if (start === null || Math.abs(start - end) < 0.5 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    box.current.animate([{ width: `${start}px` }, { width: `${end}px` }], { duration: 320, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+  }, [turn]);
+  return (
+    <span ref={box} className="swap" style={{ '--way': way, '--wait': `${wait}ms` }}>
+      {turn > 0 && old && <span key={`old ${turn}`} className="swap-old">{old}</span>}
+      <span key={turn} className={turn > 0 ? 'swap-new' : undefined}>{now}</span>
+    </span>
+  );
+}
+
 export function Price({ plan }) {
-  const { price, per, note } = PLANS.find(({ id }) => id === plan);
+  const at = PLANS.findIndex(({ id }) => id === plan);
+  const [{ last, way }, setMove] = useState({ last: at, way: 1 });
+  if (last !== at) setMove({ last: at, way: at > last ? 1 : -1 });
+  const { price, per, note } = PLANS[at];
+  const [tens, ones] = price.slice(1).padStart(2, ' ').trimEnd();
   return (
     <div className="price">
-      <p aria-live="polite"><b key={price}>{price}</b> <span key={per}>{per}</span></p>
-      <p className="note" key={note}>{note}</p>
+      <p className="hidden-text" aria-live="polite">{price} {per}. {note}</p>
+      <p aria-hidden="true"><b>$<Swap way={way}>{tens.trim()}</Swap><Swap way={way} wait={35}>{ones}</Swap></b><Swap way={way} wait={60}>{per}</Swap></p>
+      <p className="note" aria-hidden="true"><Swap way={way} wait={85}>{note}</Swap></p>
     </div>
   );
 }

@@ -239,9 +239,18 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .offer h2 { font-size: 16px; }
 .offer .pill { background: var(--raised); }
 .big-button { width: 100%; height: 46px; justify-content: center; border-radius: 23px; font-size: 14px; }
-.price p:first-child { display: flex; align-items: baseline; gap: 8px; height: 46px; color: var(--quiet); }
+.price p:nth-child(2) { display: flex; align-items: baseline; gap: 8px; height: 46px; color: var(--quiet); }
 .price b { color: var(--ink); font-size: 40px; font-weight: 500; line-height: 46px; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.price :is(b, span, .note) { animation: price 240ms var(--out); }
+.price { position: relative; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.price b { display: flex; }
+.swap { position: relative; display: inline-block; white-space: pre; }
+.swap > span { display: inline-block; white-space: pre; }
+.swap-old { position: absolute; left: 0; top: 0; animation: swap-old 200ms ease var(--wait) both; }
+.swap-new { animation: swap-new 340ms var(--out) calc(var(--wait) + 40ms) both; }
+@keyframes swap-old { to { opacity: 0; filter: blur(3px); transform: translateY(calc(var(--way) * -0.42em)); } }
+@keyframes swap-new { from { opacity: 0; filter: blur(3px); transform: translateY(calc(var(--way) * 0.42em)); } }
+@keyframes fade { from { opacity: 0; } }
 @keyframes price { from { opacity: 0; transform: translateY(6px); } }
 .gets { display: grid; gap: 12px; }
 .gets li { display: flex; gap: 10px; }
@@ -261,7 +270,7 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .panel .lead b { color: var(--ink); font-weight: 500; }
 .panel .pill { background: var(--raised); }
 .panel .plan-picker { background: var(--stage); }
-.panel .price p:first-child { justify-content: center; }
+.panel .price p:nth-child(2) { justify-content: center; }
 .panel .pills { justify-content: center; }
 .field { width: 100%; height: 50px; padding: 0 16px; border: 0; border-radius: 14px; background: var(--raised); color: inherit; font: inherit; font-size: 16px; }
 .field::placeholder { color: #6d6d6d; }
@@ -331,7 +340,9 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 @media (prefers-reduced-motion: reduce) {
   .plan-picker::before { transition: none; }
   .pro-badge polygon { animation: none; }
-  .price :is(b, span, .note), .panel { animation: none; }
+  .panel { animation: none; }
+  .swap-new { animation: fade 160ms ease; }
+  .swap-old { display: none; }
   html { scroll-behavior: auto; }
   .menu a, .menu[data-open] a { transform: none; transition: opacity 140ms ease; transition-delay: 0ms !important; }
   .check svg, .check rect, .check path, .speaker * { transform: none !important; transition: opacity 160ms ease !important; }
