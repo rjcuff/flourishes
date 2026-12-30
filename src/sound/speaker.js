@@ -1,5 +1,6 @@
 import { getCue, onSoundAdded } from './ownSounds.js';
 import { renderSound } from './renderSound.js';
+import { getTired } from './tired.js';
 
 const TAKES = 4; // versions of every sound, so the same one never plays twice in a row
 const PITCH_CHANGE = 0.03; // up to 3% higher or lower
@@ -13,7 +14,7 @@ const BRIGHTEST = 15000;
 let context = null;
 let waiting = null;
 let isMuted = false;
-const sounds = new Map(); // name -> { takes, next, lastPlayed }
+const sounds = new Map(); // name -> { takes, next, lastPlayed, heat }
 const muteListeners = new Set();
 
 // Browsers only allow sound after a press, and an iPhone only once the finger lets go. So every
@@ -60,7 +61,7 @@ onSoundAdded((name) => sounds.delete(name));
 function getSound(name) {
   let sound = sounds.get(name);
   if (!sound) {
-    sound = { takes: [], next: 0, lastPlayed: -Infinity };
+    sound = { takes: [], next: 0, lastPlayed: -Infinity, heat: 0 };
     sounds.set(name, sound);
     addTake(name, sound.takes);
   }
@@ -95,6 +96,8 @@ export function playSound(name, force) {
   const cue = getCue(name);
   const sound = getSound(name);
   if (now - sound.lastPlayed < SHORTEST_GAP) return;
+  const { heat, share } = getTired(sound.heat, now - sound.lastPlayed);
+  sound.heat = heat;
   sound.lastPlayed = now;
   makeMoreLater();
 
@@ -109,7 +112,7 @@ export function playSound(name, force) {
   filter.Q.value = 0.5;
 
   const volume = context.createGain();
-  volume.gain.value = (cue.loudness ?? 0.3) * (0.35 + 0.65 * force) * vary(LOUDNESS_CHANGE);
+  volume.gain.value = (cue.loudness ?? 0.3) * (0.35 + 0.65 * force) * vary(LOUDNESS_CHANGE) * share;
 
   source.connect(filter).connect(volume).connect(context.destination);
   source.start();

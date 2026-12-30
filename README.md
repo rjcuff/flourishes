@@ -24,7 +24,7 @@ Press it. You see it, you hear it, and on a phone you feel it.
 - **Feel Agent** finds the buttons, waits and errors that nothing answers: `npx flourishes scan`
 - **A skill and an MCP server** for coding agents, below
 
-**Pro** adds matching packs, starting with Glass. `npx flourishes add glass` puts it in your project, and the first time it asks you to connect your account. See [pricing](https://flourishes.dev/pricing).
+**Pro** adds matching packs: Glass, and Arcade, made of pixels. `npx flourishes add arcade` puts one in your project, and the first time it asks you to connect your account. See [pricing](https://flourishes.dev/pricing).
 
 `npx flourishes list` shows every flourish and component, and when to use it.
 
@@ -56,6 +56,7 @@ Then ask: "Add a like button that feels good", or "Use flourishes to fix the dea
 ## Good to know
 
 - `setMuted(true)` turns all sound off. Haptics stay.
+- The same sound many times in a row gets softer by itself, and comes back after a pause.
 - `addSounds({ tap: { samples: [left, right], sampleRate: 48000 } })` puts a sound of your own in the place of ours.
 - People who ask their device for less motion get a short fade and the sound.
 - On Android, every flourish has its own buzz in Chrome, Edge and Samsung Internet. On an iPhone there is one small tick for every tap, because Apple does not let websites do more. Everywhere else it is motion and sound.

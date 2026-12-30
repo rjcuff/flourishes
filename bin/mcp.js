@@ -53,7 +53,7 @@ server.registerTool('list_logos', {
 }));
 
 server.registerTool('list_pro', {
-  description: 'The parts of Flourishes Pro: Glass, a pack of icons and sounds that gives a whole app one feel, big React components like a checkout, and a skill. They need a Pro account.',
+  description: 'The parts of Flourishes Pro: Glass and Arcade, two packs of icons and sounds that give a whole app one feel, big React components like a checkout or a streak counter, and a skill. They need a Pro account.',
   annotations: reads,
 }, () => say({ parts: PRO, add: 'npx flourishes add glass checkout', connect: 'npx flourishes login' }));
 

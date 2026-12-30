@@ -1,5 +1,11 @@
 # Changes
 
+## 0.6.0
+
+- The same sound many times in a row gets softer, and comes back after a short pause
+- Pro: a second pack, Arcade, with 57 pixel icons and 25 sounds. `npx flourishes add arcade`
+- Pro: `streak-counter`, `level-up` and `reward-reveal`
+
 ## 0.5.0
 
 - 15 company logos with motion, sound and haptics, from `flourishes/logos`: Google, Apple, GitHub, X, Discord, Figma, Notion, Linear, Stripe, PayPal, Spotify, YouTube, Instagram, ChatGPT and Claude

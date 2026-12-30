@@ -20,7 +20,7 @@ test('an agent can list, read and scan', async () => {
   assert.equal(JSON.parse(await call('list_components')).length, 16);
   assert.equal(JSON.parse(await call('list_logos')).logos.length, Object.keys(LOGOS).length);
   assert.match(await call('get_component', { name: 'undo-row' }), /UndoRow\.jsx[\s\S]*UndoRow\.css/);
-  assert.deepEqual(Object.keys(JSON.parse(await call('list_pro')).parts), ['glass', 'checkout', 'onboarding', 'upload-flow', 'pro-skill']);
+  assert.deepEqual(Object.keys(JSON.parse(await call('list_pro')).parts), ['glass', 'arcade', 'checkout', 'onboarding', 'upload-flow', 'streak-counter', 'level-up', 'reward-reveal', 'pro-skill']);
   assert.match(await call('get_pro', { name: 'glass' }), /npx flourishes login/);
   assert.ok(JSON.parse(await call('find_dead_spots', { folder: 'src' })).files > 10);
 });

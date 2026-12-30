@@ -100,7 +100,8 @@ async function addPro(names, folder) {
     await mkdir(dirname(place), { recursive: true });
     await save(relative(root, place), text);
   }
-  if (names.some((name) => name !== 'pro-skill')) console.log(`\nImport from ${folder}/glass instead of 'flourishes', and everything sounds and looks like Glass.`);
+  const pack = names.findLast((name) => name === 'glass' || name === 'arcade') ?? 'glass';
+  if (names.some((name) => name !== 'pro-skill')) console.log(`\nImport from ${folder}/${pack} instead of 'flourishes', and everything sounds and looks like ${pack === 'glass' ? 'Glass' : 'Arcade'}.`);
 }
 
 const commands = {

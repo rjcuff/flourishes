@@ -90,3 +90,13 @@ test('a logo can do without the effect around it', () => {
   const [first] = flourishes;
   assert.equal(withEffect(first, false), first);
 });
+
+test('the same sound many times in a row gets softer, and comes back', async () => {
+  const { getTired } = await import('../src/sound/tired.js');
+  const tap = (count, every, from = { heat: 0 }) => Array.from({ length: count }).reduce((now) => getTired(now.heat, every), from);
+  assert.equal(tap(3, 200).share, 1, 'the first few are as loud as ever');
+  assert.ok(tap(10, 200).share < 0.7, 'the tenth quick one is softer');
+  assert.ok(tap(200, 100).share >= 0.35, 'it never goes away');
+  assert.equal(tap(50, 700).share, 1, 'a calm pace changes nothing');
+  assert.equal(getTired(tap(200, 100).heat, 6000).share, 1, 'back after a pause');
+});

@@ -4,9 +4,12 @@ import { addSounds, addTapBuzz, createPlayer, drawFlourish, playSound } from 'fl
 import { useEffect, useId, useRef, useState } from 'react';
 import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
+import ARCADE from './arcadeIcons.json';
 import GLASS from './glassIcons.json';
 
-const PRO_FILES = '/pro/';
+// The packs, and where their pictures and sounds are.
+const PACKS = { glass: { ...GLASS, title: 'Glass', files: '/pro/' }, arcade: { ...ARCADE, title: 'Arcade', files: '/pro/arcade/' } };
+const FEELS = [['free', 'Free'], ...Object.entries(PACKS).map(([pack, { title }]) => [pack, title])];
 const ICONS = Object.keys(GLASS.icons).map((name) => LIBRARY.find((entry) => entry.name === name));
 const MIX_TIME = 110; // ms. From where it stands to the start
 const STEP = 60; // ms between two icons when all of them change
@@ -24,9 +27,9 @@ function useInView(ref, onChange, options) {
 }
 
 // The sound of one icon from Pro, ready for playSound(`glass-${name}`).
-async function loadSound(name) {
-  const { loudness, buzz, starts } = GLASS.icons[name];
-  const file = await fetch(`${PRO_FILES}${name}.mp3`).then((answer) => answer.arrayBuffer());
+async function loadSound(pack, name) {
+  const { loudness, buzz, starts } = PACKS[pack].icons[name];
+  const file = await fetch(`${PACKS[pack].files}${name}.mp3`).then((answer) => answer.arrayBuffer());
   const Context = window.OfflineAudioContext ?? window.webkitOfflineAudioContext;
   const sound = await new Context(2, 1, 48000).decodeAudioData(file);
   const sides = [0, 1].map((i) => sound.getChannelData(i));
@@ -38,22 +41,23 @@ async function loadSound(name) {
     together.set(side.subarray(first), wait);
     return together;
   });
-  addSounds({ [`glass-${name}`]: { samples, sampleRate: sound.sampleRate, loudness, buzz, vary: 0 } });
+  addSounds({ [`${pack}-${name}`]: { samples, sampleRate: sound.sampleRate, loudness, buzz, vary: 0 } });
 }
 
-const strips = new Map(); // name -> promise of an image
-function loadStrip(name) {
-  if (!strips.has(name)) {
+const strips = new Map(); // glass-liked -> promise of an image
+function loadStrip(pack, name) {
+  const key = `${pack}-${name}`;
+  if (!strips.has(key)) {
     const image = new Image();
-    image.src = `${PRO_FILES}${name}.webp`;
-    strips.set(name, image.decode().then(() => { loadSound(name).catch(() => {}); return image; }));
+    image.src = `${PACKS[pack].files}${name}.webp`;
+    strips.set(key, image.decode().then(() => { loadSound(pack, name).catch(() => {}); return image; }));
   }
-  return strips.get(name);
+  return strips.get(key);
 }
 
 // Plays the strip of pictures of an icon in a canvas.
-function createStrip(canvas, name) {
-  const { size, perRow, fps, icons: { [name]: { frames } } } = GLASS;
+function createStrip(canvas, pack, name) {
+  const { size, perRow, fps, icons: { [name]: { frames } } } = PACKS[pack];
   const pen = canvas.getContext('2d');
   let frame = 0;
   let shown = frames - 1;
@@ -70,13 +74,13 @@ function createStrip(canvas, name) {
     pen.globalCompositeOperation = 'source-over';
     shown = at;
   };
-  loadStrip(name).then((image) => { sheet = image; if (!frame) show(shown); }, () => {});
+  loadStrip(pack, name).then((image) => { sheet = image; if (!frame) show(shown); }, () => {});
   return {
     stop: () => cancelAnimationFrame(frame),
     async play({ isQuiet = false } = {}) {
-      await loadStrip(name);
+      await loadStrip(pack, name);
       cancelAnimationFrame(frame);
-      if (!isQuiet) { try { playSound(`glass-${name}`, { force: 1 }); } catch { /* it is still on its way */ } }
+      if (!isQuiet) { try { playSound(`${pack}-${name}`, { force: 1 }); } catch { /* it is still on its way */ } }
       if (wantsLessMotion()) { show(frames - 1); return; }
       const from = shown;
       const start = performance.now();
@@ -91,41 +95,45 @@ function createStrip(canvas, name) {
   };
 }
 
-function Both({ entry, isGlass, turn, isNear }) {
+function Both({ entry, feel, turn, isNear }) {
   const { name, title, flourish } = entry;
   const button = useRef(null);
   const svg = useRef(null);
-  const canvas = useRef(null);
-  const free = useRef(null);
-  const glass = useRef(null);
+  const canvases = useRef({});
+  const players = useRef({}); // free, glass and arcade
+  const last = useRef(feel);
   const id = `both${useId().replace(/\W/g, '')}`;
 
   useEffect(() => {
-    free.current = createPlayer(svg.current, flourish, { id });
+    const all = players.current;
+    all.free = createPlayer(svg.current, flourish, { id });
     const removeBuzz = addTapBuzz(button.current);
-    return () => { free.current.stop(); removeBuzz(); };
+    return () => { all.free.stop(); removeBuzz(); };
   }, [flourish, id]);
   useEffect(() => {
     if (!isNear) return undefined;
-    glass.current = createStrip(canvas.current, name);
-    return () => glass.current.stop();
+    const all = players.current;
+    const load = (packs) => packs.forEach((pack) => { all[pack] = createStrip(canvases.current[pack], pack, name); });
+    // The one you see comes first, the others when that is done.
+    const others = Object.keys(PACKS).filter((pack) => pack !== last.current);
+    load(Object.keys(PACKS).filter((pack) => pack === last.current));
+    const timer = setTimeout(() => load(others), 900);
+    return () => { clearTimeout(timer); for (const pack of Object.keys(PACKS)) all[pack]?.stop(); };
   }, [isNear, name]);
 
   // After a switch the new ones show themselves, one after the other, without a sound.
-  const wasGlass = useRef(isGlass);
   useEffect(() => {
-    if (wasGlass.current === isGlass) return undefined;
-    wasGlass.current = isGlass;
+    if (last.current === feel) return undefined;
+    last.current = feel;
     if (wantsLessMotion()) return undefined;
-    const timer = setTimeout(() => (isGlass ? glass : free).current?.play({ isQuiet: true }), turn * STEP);
+    const timer = setTimeout(() => players.current[feel]?.play({ isQuiet: true }), turn * STEP);
     return () => clearTimeout(timer);
-  }, [isGlass, turn]);
+  }, [feel, turn]);
 
-  const play = () => (isGlass ? glass : free).current?.play();
   return (
-    <button ref={button} type="button" className="both" data-glass={isGlass || undefined} style={{ '--turn': turn }} aria-label={`Play ${title}, ${isGlass ? 'Glass' : 'free'}`} onClick={play}>
-      <svg ref={svg} viewBox="0 0 64 64" aria-hidden="true" dangerouslySetInnerHTML={useFirst(() => ({ __html: drawFlourish(flourish, 0, id) }))} />
-      <canvas ref={canvas} width={GLASS.size} height={GLASS.size} />
+    <button ref={button} type="button" className="both" style={{ '--turn': turn }} aria-label={`Play ${title}, ${PACKS[feel]?.title ?? 'free'}`} onClick={() => players.current[feel]?.play()}>
+      <svg ref={svg} data-on={feel === 'free' || undefined} viewBox="0 0 64 64" aria-hidden="true" dangerouslySetInnerHTML={useFirst(() => ({ __html: drawFlourish(flourish, 0, id) }))} />
+      {Object.entries(PACKS).map(([pack, { size }]) => <canvas key={pack} ref={(canvas) => { canvases.current[pack] = canvas; }} data-on={feel === pack || undefined} width={size} height={size} />)}
     </button>
   );
 }
@@ -133,7 +141,7 @@ function Both({ entry, isGlass, turn, isNear }) {
 const useFirst = (make) => useState(make)[0];
 
 export function TwoFeels() {
-  const [isGlass, setIsGlass] = useState(true);
+  const [feel, setFeel] = useState('arcade');
   const [isNear, setIsNear] = useState(false);
   const section = useRef(null);
   useInView(section, (isVisible) => { if (isVisible) setIsNear(true); }, { rootMargin: '300px' });
@@ -141,19 +149,20 @@ export function TwoFeels() {
     <section ref={section} className="more">
       <h2>Same press, better feel</h2>
       <p className="lead">Press one. Then switch, and press it again.</p>
-      <fieldset className="plan-picker feel-picker" style={{ '--at': isGlass ? 1 : 0 }}>
+      <fieldset className="plan-picker feel-picker" style={{ '--at': FEELS.findIndex(([key]) => key === feel) }}>
         <legend>Which icons</legend>
-        {['Free', 'Glass'].map((name, i) => <label key={name}><input type="radio" name="feel" checked={isGlass === Boolean(i)} onChange={() => { playSound('tick', { force: 0.4 }); setIsGlass(Boolean(i)); }} />{name}</label>)}
+        {FEELS.map(([key, title]) => <label key={key}><input type="radio" name="feel" checked={feel === key} onChange={() => { playSound('tick', { force: 0.4 }); setFeel(key); }} />{title}</label>)}
       </fieldset>
-      <div className="boths">{ICONS.map((entry, i) => <Both key={entry.name} entry={entry} isGlass={isGlass} turn={i} isNear={isNear} />)}</div>
+      <div className="boths">{ICONS.map((entry, i) => <Both key={entry.name} entry={entry} feel={feel} turn={i} isNear={isNear} />)}</div>
     </section>
   );
 }
 
 const ROWS = [
-  ['Icons', `${LIBRARY.length}`, <>{LIBRARY.length} <b>+ 57 in Glass</b></>],
-  ['Sounds', '28', <>28 <b>+ 25 in Glass</b></>],
-  ['Components', `${PIECES.length} small ones`, <>{PIECES.length} <b>+ 3 whole flows</b></>],
+  ['Icons', `${LIBRARY.length}`, <>{LIBRARY.length} <b>+ 57 in each pack</b></>],
+  ['Sounds', '28', <>28 <b>+ 25 in each pack</b></>],
+  ['Components', `${PIECES.length} small ones`, <>{PIECES.length} <b>+ 6 big ones</b></>],
+  ['Packs', 'No', <b>Glass and Arcade</b>],
   ['Haptics', 'Made for each icon', 'Made for each icon'],
   ['Skill for your agent', 'Fixes what feels dead', <b>Gives the whole app one feel</b>],
   ['MCP server', 'Free parts', <b>Free and Pro parts</b>],

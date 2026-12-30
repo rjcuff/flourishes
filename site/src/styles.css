@@ -287,15 +287,14 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .more { display: grid; justify-items: center; width: 100%; margin-top: clamp(48px, 7vw, 88px); text-align: center; }
 .more h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
 .more .lead { margin-top: 10px; }
-.feel-picker { grid-template-columns: 1fr 1fr; width: 200px; margin-top: 24px; }
-.feel-picker::before { width: calc((100% - 8px) / 2); }
+.feel-picker { width: 270px; margin-top: 24px; }
 .boths { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; width: min(800px, 100%); margin-top: 20px; }
 .both { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 24px; background: var(--card); color: var(--ink); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
 .both > svg, .both > canvas { grid-area: 1 / 1; transition: opacity 200ms ease calc(var(--turn) * 60ms), transform 160ms var(--out); }
 .both > svg { width: 64px; height: 64px; overflow: visible; }
 .both > canvas { width: 80px; height: 80px; opacity: 0; }
-.both[data-glass] > svg { opacity: 0; }
-.both[data-glass] > canvas { opacity: 1; }
+.both > svg:not([data-on]) { opacity: 0; }
+.both > canvas[data-on] { opacity: 1; }
 .both:active > svg, .both:active > canvas { transform: scale(0.93); }
 .compare { width: min(800px, 100%); margin-top: 28px; border-collapse: separate; border-spacing: 0; text-align: left; table-layout: fixed; }
 .compare :is(th, td) { padding: 13px 20px; font-weight: 400; vertical-align: top; color: var(--quiet); text-wrap: balance; }

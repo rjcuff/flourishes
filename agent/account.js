@@ -15,9 +15,13 @@ const EVERY = 1500; // ms
 
 export const PRO = {
   glass: '57 icons and 25 sounds, cut like a gem and tuned to one chord',
+  arcade: '57 pixel icons and 25 sounds from an old game, tuned to one chord',
   checkout: 'From the order to the receipt, in one card',
   onboarding: 'A few questions, one at a time, and a warm welcome',
   'upload-flow': 'Many files at once, with stop and try again',
+  'streak-counter': 'The days in a row, and the button that adds one',
+  'level-up': 'Points that fill a bar, and a card for the new level',
+  'reward-reveal': 'A gift that shakes, opens, and shows what is in it',
   'pro-skill': 'Teaches your coding agent to give a whole app one feel',
 };
 

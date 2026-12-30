@@ -5,9 +5,10 @@ import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
 
 const FREE = [`${LIBRARY.length} icons with motion, sound and haptics`, `${PIECES.length} small React components`, 'Feel Agent, to find where nothing answers', 'The skill and the MCP server'];
-const PRO = ['Everything in Free', 'Glass: 57 icons and 25 sounds that belong together', 'Checkout, onboarding and upload flow', 'Pro skill, so your agent gives a whole app one feel', 'Pro parts in the MCP server'];
+const PRO = ['Everything in Free', 'Two packs, Glass and Arcade, each with 57 icons and 25 sounds that belong together', 'Checkout, onboarding, upload flow, streak counter, level up and reward reveal', 'Pro skill, so your agent gives a whole app one feel', 'Pro parts in the MCP server'];
 const QUESTIONS = [
-  ['How do I get it into my app?', <>Run <code>npx flourishes add glass</code>. The first time, your browser opens and you press Connect. The code goes into your project, and you can change all of it.</>],
+  ['How do I get it into my app?', <>Run <code>npx flourishes add glass</code> or <code>add arcade</code>. The first time, your browser opens and you press Connect. The code goes into your project, and you can change all of it.</>],
+  ['Can I change the pack later?', 'Yes. Both have the same names, so only the import changes.'],
   ['What if I stop paying?', 'What you added stays in your project and keeps working. You get no new packs and no updates.'],
   ['Can I change my plan later?', 'Yes, on your account page. If you go from monthly or yearly to lifetime, the old plan stops by itself.'],
   ['Does free stay free?', 'Yes. Everything that is free today stays free.'],
