@@ -9,6 +9,8 @@ export interface FlourishProps extends Omit<ButtonHTMLAttributes<HTMLButtonEleme
   label?: string;
   size?: number | string;
   sound?: boolean;
+  /** false leaves out what happens around a logo. It still moves and sounds. */
+  effect?: boolean;
   /** For a flourish that toggles, like liked. */
   isOn?: boolean;
   defaultOn?: boolean;
@@ -23,5 +25,5 @@ export function useTapBuzz(ref: RefObject<HTMLElement | null>): void;
 export function Flourish(props: FlourishProps): ReactElement;
 
 export function useFlourish(flourish: FlourishData, options?: {
-  size?: number | string; sound?: boolean; /** Whether it starts in its own color. */ isOn?: boolean; onFrame?: (time: number) => void; onEnd?: () => void;
+  size?: number | string; sound?: boolean; /** false leaves out what happens around a logo. */ effect?: boolean; /** Whether it starts in its own color. */ isOn?: boolean; onFrame?: (time: number) => void; onEnd?: () => void;
 }): [icon: ReactElement, player: RefObject<Player>];

@@ -1,6 +1,6 @@
 import { code, pieces } from 'virtual:facts';
 import { DOCS } from './docs.jsx';
-import { LIBRARY } from './library.js';
+import { LIBRARY, LOGOS } from './library.js';
 import { PIECES } from './pieceList.js';
 import { ABOUT, LINE, NAME } from './project.js';
 
@@ -29,6 +29,9 @@ export const ROUTES = [
   { path: 'account', title: `Your account, ${NAME}`, about: 'Sign in to Flourishes Pro.', page: ACCOUNT, isPrivate: true },
   ...LIBRARY.map((entry) => ({
     path: entry.name, title: `${entry.title}, an animated icon with sound and haptics, ${NAME}`, about: `${entry.about}. ${code[entry.name].use}`, page: DETAIL, props: { entry },
+  })),
+  ...LOGOS.map((entry) => ({
+    path: entry.name, title: `${entry.title} logo with motion, sound and haptics, ${NAME}`, about: `${entry.about}. ${code[entry.name].use}`, page: DETAIL, props: { entry },
   })),
   ...PIECES.map((piece) => ({
     path: piece.name, title: `${piece.title} for React, with motion and sound, ${NAME}`, about: `${piece.about}. ${pieces[piece.name].use}`, page: PIECE, props: { piece },

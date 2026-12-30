@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { McpServer, StdioServerTransport, z } from '../vendor/mcp.js';
 import { getProFiles, PRO } from '../agent/account.js';
 import { COMPONENTS, getFiles } from '../agent/components.js';
+import { getLogoUsage, LOGO_RULES, LOGOS } from '../agent/logos.js';
 import { flourishes, getSource, getUsage, names, USES } from '../agent/library.js';
 import { scan } from '../agent/scan.js';
 import { RULES } from '../agent/words.js';
@@ -40,6 +41,16 @@ server.registerTool('get_component', {
   const files = (await getFiles(name)).map((file) => `flourishes/${file.name}:\n\n${file.text}`);
   return say(`${COMPONENTS[name].use}\n\nUse it (npm install flourishes):\n\n${COMPONENTS[name].usage}\n\n${files.join('\n')}`);
 });
+
+server.registerTool('list_logos', {
+  description: 'Company logos with motion, sound and haptics, like Google, Apple, GitHub and Stripe, for sign in, connect, pay and follow buttons, and how to use them.',
+  annotations: reads,
+}, () => say({
+  logos: Object.entries(LOGOS).map(([name, { title, use }]) => ({ name, title, use })),
+  use: getLogoUsage('google'),
+  withoutTheEffectAroundIt: getLogoUsage('google', { effect: false }),
+  rules: LOGO_RULES,
+}));
 
 server.registerTool('list_pro', {
   description: 'The parts of Flourishes Pro: Glass, a pack of icons and sounds that gives a whole app one feel, big React components like a checkout, and a skill. They need a Pro account.',

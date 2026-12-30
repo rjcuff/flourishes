@@ -6,6 +6,7 @@ import { connect, disconnect, getProFiles, PRO } from '../agent/account.js';
 import { checkFlourish } from '../agent/check.js';
 import { checkShared, getShareLink, sharedStarter } from '../agent/community.js';
 import { COMPONENTS, getFiles } from '../agent/components.js';
+import { LOGO_RULES, LOGOS } from '../agent/logos.js';
 import { flourishes, getSource, names, USES } from '../agent/library.js';
 import { report } from '../agent/report.js';
 import { scan } from '../agent/scan.js';
@@ -14,7 +15,7 @@ import { fromData } from '../src/engine/fromData.js';
 
 const HELP = `
   npx flourishes scan [folder]      find the dead spots in a React app. Changes nothing
-  npx flourishes list               every flourish and component there is
+  npx flourishes list               every flourish, component and logo there is
   npx flourishes add saved liked    copy flourishes into your project, to change as you like
   npx flourishes add undo-row       the same for a component: a jsx and a css file
   npx flourishes add glass          the same for Flourishes Pro. Opens your browser the first time
@@ -126,6 +127,9 @@ const commands = {
     for (const { name } of flourishes) console.log(`  ${name.padEnd(15)} ${USES[name]}`);
     console.log('\nComponents\n');
     for (const [name, { use }] of Object.entries(COMPONENTS)) console.log(`  ${name.padEnd(15)} ${use}`);
+    console.log("\nLogos, from 'flourishes/logos'\n");
+    for (const [name, { use }] of Object.entries(LOGOS)) console.log(`  ${name.padEnd(15)} ${use}`);
+    console.log(`\n  ${LOGO_RULES}`);
     console.log('\nPro\n');
     for (const [name, use] of Object.entries(PRO)) console.log(`  ${name.padEnd(15)} ${use}`);
   },
@@ -134,6 +138,8 @@ const commands = {
     const shared = (await readdir(new URL('../community/', import.meta.url))).map((file) => file.replace('.json', ''));
     const all = [...names, ...Object.keys(COMPONENTS), ...shared, ...Object.keys(PRO)];
     if (words.length === 0) fail(`Which one? There is: ${all.join(', ')}.`);
+    const logos = words.filter((name) => Object.hasOwn(LOGOS, name));
+    if (logos.length > 0) fail(`A logo stays in the package, so there is nothing to add. Use it like this:\n\nimport { ${logos.join(', ')} } from 'flourishes/logos';`);
     const unknown = words.filter((name) => !all.includes(name));
     if (unknown.length > 0) fail(`There is no ${unknown.join(', ')}. There is: ${all.join(', ')}.`);
     const pro = words.filter((name) => Object.hasOwn(PRO, name));

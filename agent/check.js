@@ -28,11 +28,11 @@ function checkSounds(sounds, length) {
 
 // What is wrong with a flourish, in plain words. Empty if it is fine.
 export function checkFlourish(flourish) {
-  const { name, color, length, impact, loop, sounds, draw } = flourish ?? {};
+  const { name, color, length, impact, loop, sounds, draw, isLogo } = flourish ?? {};
   if (typeof draw !== 'function') return ['It needs a draw(time, id, colors) that returns svg as text.'];
   const problems = [];
   if (!/^[a-z][a-z0-9-]*$/.test(name ?? '')) problems.push('Its name needs to be in small letters, like cart-added.');
-  if (!HEX.test(color)) problems.push('color needs to look like #ff4469.');
+  if (!HEX.test(color) && !(isLogo && color === 'currentColor')) problems.push('color needs to look like #ff4469.');
   if (!(length > 0)) return [...problems, 'length needs to be a number of ms.'];
   if (!(impact >= 0 && impact <= length)) problems.push('impact needs to be the moment of the hit in ms, inside the length.');
   problems.push(...checkSounds(sounds, length));

@@ -12,11 +12,28 @@ const CATCH_UP = 2.4; // once the answer is in, nobody should wait for the loop 
 const easeOut = (share) => 1 - (1 - share) ** 3;
 const wantsLessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// A logo has something small around it when it plays. With effect false it does not.
+export const withEffect = (flourish, effect) => (effect ? flourish : flourish.plain ?? flourish);
+
 // One moment of a flourish. fill goes from 0, in the color of the text, to 1, in its own.
-export function drawFlourish({ draw, color }, time, id, fill = 0) {
+// A logo is always in its own colors.
+export function drawFlourish({ draw, color, isLogo }, time, id, fill = 0) {
+  if (isLogo) return draw(time, id, 1);
   const share = Math.round(easeOut(fill) * 100);
   const paint = { 0: 'currentColor', 100: color }[share] ?? `color-mix(in srgb, ${color} ${share}%, currentColor)`;
   return `<g style="color:${paint}">${draw(time, id, easeOut(fill))}</g>`;
+}
+
+// When only places and strengths are new, the browser can keep the rest. That matters for a drawing with a lot in it.
+const NAMES = ['transform', 'opacity', 'stroke-width'];
+const CHANGES = / (?:transform|opacity|stroke-width)="([^"]*)"/g;
+function putDrawing(svg, old, drawing) {
+  const attributes = old && old.replace(CHANGES, '') === drawing.replace(CHANGES, '')
+    ? [...svg.querySelectorAll(NAMES.map((name) => `[${name}]`).join())].flatMap((part) => [...part.attributes].filter(({ name }) => NAMES.includes(name)))
+    : [];
+  const values = [...drawing.matchAll(CHANGES)];
+  if (attributes.length === 0 || attributes.length !== values.length) { svg.innerHTML = drawing; return; }
+  attributes.forEach((attribute, i) => { if (attribute.value !== values[i][1]) attribute.value = values[i][1]; });
 }
 
 // Plays a flourish in an svg with viewBox="0 0 64 64".
@@ -42,9 +59,9 @@ export function createPlayer(svg, flourish, { id, isOn = false, hasSound = true,
   function show() {
     const now = drawFlourish(act, time, id, fill);
     drawing = run?.from && run.age < MIX_TIME ? mixDrawings(run.from, now, run.age / MIX_TIME) : now;
-    const squash = Math.abs(press) < 0.002 ? '' : move({ wide: 1 - 0.07 * press });
+    const squash = move({ wide: 1 - 0.07 * press });
     const picture = `<g ${squash}>${drawing}</g>`;
-    if (picture !== shown) svg.innerHTML = picture;
+    if (picture !== shown) putDrawing(svg, shown, picture);
     shown = picture;
     onFrame?.(time);
   }

@@ -1,4 +1,5 @@
 import { pieces } from 'virtual:facts';
+import { getLogoUsage, LOGOS } from '../../agent/logos.js';
 import { RULES } from '../../agent/words.js';
 import { PIECES } from './pieceList.js';
 import { NAME, PACKAGE } from './project.js';
@@ -32,6 +33,7 @@ export const DOCS = [
           ['isOn, defaultOn, onChange', 'For the ones that switch on and off'],
           ['until', 'Returns the promise that loading waits for'],
           ['sound', 'false plays it without sound and haptics'],
+          ['effect', 'false leaves out what happens around a logo'],
           ['onFrame', 'Gets the time in ms on every frame, to move something else along'],
           ['Anything else', 'Goes to the button'],
         ],
@@ -58,6 +60,16 @@ export const DOCS = [
     ],
   },
   {
+    path: 'docs/logos', title: 'Logos', about: 'Company logos for sign in, connect and share buttons.',
+    parts: [
+      { title: 'Use one', text: 'They have their own place in the package, so they only load when you use them.', code: getLogoUsage('google') },
+      { title: 'Without the effect', text: 'Leaves out what happens around the logo. It still moves, sounds and buzzes.', code: getLogoUsage('google', { effect: false }) },
+      { title: 'Without React', code: `import { addFlourish } from '${PACKAGE}/vanilla';\nimport { github } from '${PACKAGE}/logos';\n\naddFlourish(button, github, { effect: false });` },
+      { title: 'Good to know', list: [['Colors', 'A logo is always in its own colors. Black ones take the color of your text'], ['Shape', 'Never redrawn, turned or stretched. Only moved, and made a bit bigger or smaller'], ['Rules', 'A logo belongs to its company. Use it only for that company, and follow its rules'], ['Slack', 'Not here, because it does not allow its logo to be animated']] },
+      { title: 'All of them', list: Object.entries(LOGOS).map(([name, { title, use }]) => [<a href={`/${name}`}>{title}</a>, use]) },
+    ],
+  },
+  {
     path: 'docs/agents', title: 'Skill and MCP', about: 'Your coding agent learns the whole library.',
     parts: [
       { title: 'Skill for Claude Code and Cursor', text: 'Goes in .claude/skills. Run it again after an update.', code: `npx ${PACKAGE} skill` },
@@ -68,7 +80,7 @@ export const DOCS = [
       { title: 'Then ask', list: [['"Add a like button that feels good"'], ['"Use flourishes to fix the dead spots"'], ['"Make a flourish for when someone checks in"']] },
       {
         title: 'What the MCP server can do', text: 'It only reads.',
-        list: [['list_flourishes, get_flourish', 'The icons, when to use them, and their code'], ['list_components, get_component', 'The same for components'], ['find_dead_spots', 'Runs Feel Agent on a folder']],
+        list: [['list_flourishes, get_flourish', 'The icons, when to use them, and their code'], ['list_components, get_component', 'The same for components'], ['list_logos', 'The company logos, and how to use them'], ['find_dead_spots', 'Runs Feel Agent on a folder']],
       },
     ],
   },
@@ -119,6 +131,7 @@ export const DOCS = [
         list: [
           ['Sounds', <><a href="https://github.com/rjcuff/clonk">Clonk</a>, by Ryan Cuff. MIT</>],
           ['The tick on iPhone', <>An idea from <a href="https://github.com/lochie/web-haptics">web-haptics</a> and <a href="https://github.com/tijnjh/ios-haptics">ios-haptics</a></>],
+          ['Logos', <>They belong to their companies. The files are from <a href="https://simpleicons.org">Simple Icons</a> (CC0), <a href="https://thesvg.org">theSVG</a>, <a href="https://lobehub.com/icons">Lobe Icons</a> and <a href="https://github.com/gilbarbara/logos">SVG Logos</a>. The MIT license is not for them</>],
           ['Type on this site', <><a href="https://vercel.com/font">Geist</a>, by Vercel. SIL Open Font License</>],
           ['Motion', <>Checked against the <a href="https://github.com/emilkowalski/skills">design skills</a> of Emil Kowalski and the motion skill of LottieFiles</>],
         ],

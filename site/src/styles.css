@@ -43,6 +43,11 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .command { padding-right: 10px; color: var(--quiet); }
 .pill span { color: var(--quiet); font-size: 12px; font-variant-numeric: tabular-nums; }
 .pill[aria-pressed='true'], .pill[aria-selected='true'] { background: #2c2c2c; }
+.effect-pill i { width: 22px; height: 14px; margin-left: -2px; border-radius: 7px; background: #3a3a3a; transition: background-color 150ms ease; }
+.effect-pill i::before { content: ''; display: block; width: 10px; height: 10px; margin: 2px; border-radius: 5px; background: var(--quiet); transition: transform 180ms var(--out), background-color 150ms ease; }
+.effect-pill[aria-checked='true'] i { background: var(--ink); }
+.effect-pill[aria-checked='true'] i::before { transform: translateX(8px); background: #111; }
+.cards + .note { margin-top: 18px; }
 .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .icon-button { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; flex: none; background: var(--raised); color: #bdbdbd; }
 .icon-button::after { content: ''; position: absolute; inset: -4px; }

@@ -43,6 +43,10 @@ export interface FlourishData {
   impact: number;
   sounds: Sound[];
   draw: Draw;
+  /** It is a company logo: always in its own colors, and only moved as a whole. */
+  isLogo?: boolean;
+  /** A logo without what happens around it. effect: false shows this one. */
+  plain?: FlourishData;
   /** It stays in color when it is over. */
   keeps?: boolean;
   /** It can be switched on and off, like a heart. */
@@ -118,6 +122,8 @@ export interface ConnectOptions {
   /** For a flourish that toggles: whether it starts filled. */
   isOn?: boolean;
   hasSound?: boolean;
+  /** false leaves out what happens around a logo. It still moves and sounds. */
+  effect?: boolean;
   /** Called on every press. Return a promise and loading waits for it. */
   until?: () => Promise<unknown> | void;
   onChange?: (isOn: boolean) => void;

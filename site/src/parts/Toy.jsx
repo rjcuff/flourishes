@@ -9,13 +9,15 @@ const wait = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
 // A flourish on show: press it to play.
 // controls gets { play, seek, setSpeed }.
-export function Toy({ entry, controls, onFrame, onPlay, className = '', children }) {
+// effect false leaves out what happens around a logo.
+export function Toy({ entry, effect = true, controls, onFrame, onPlay, className = '', children }) {
   const button = useRef(null);
   const svg = useRef(null);
   const live = useRef(null);
   const newest = useRef({});
   const id = `toy${useId().replace(/\W/g, '')}`;
-  const { flourish, title } = entry;
+  const { title } = entry;
+  const flourish = effect ? entry.flourish : entry.flourish.plain ?? entry.flourish;
   useEffect(() => { newest.current = { onFrame, onPlay }; });
 
   useEffect(() => {

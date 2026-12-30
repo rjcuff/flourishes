@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { LOGOS } from '../agent/logos.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -13,10 +14,11 @@ const call = async (name, args = {}) => (await client.callTool({ name, arguments
 
 test('an agent can list, read and scan', async () => {
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map(({ name }) => name), ['list_flourishes', 'get_flourish', 'list_components', 'get_component', 'list_pro', 'get_pro', 'find_dead_spots']);
+  assert.deepEqual(tools.map(({ name }) => name), ['list_flourishes', 'get_flourish', 'list_components', 'get_component', 'list_logos', 'list_pro', 'get_pro', 'find_dead_spots']);
   assert.equal(JSON.parse(await call('list_flourishes')).length, 57);
   assert.match(await call('get_flourish', { name: 'liked' }), /isOn=\{isOn\}[\s\S]*flourishes\/draw/);
   assert.equal(JSON.parse(await call('list_components')).length, 16);
+  assert.equal(JSON.parse(await call('list_logos')).logos.length, Object.keys(LOGOS).length);
   assert.match(await call('get_component', { name: 'undo-row' }), /UndoRow\.jsx[\s\S]*UndoRow\.css/);
   assert.deepEqual(Object.keys(JSON.parse(await call('list_pro')).parts), ['glass', 'checkout', 'onboarding', 'upload-flow', 'pro-skill']);
   assert.match(await call('get_pro', { name: 'glass' }), /npx flourishes login/);

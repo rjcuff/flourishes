@@ -1,5 +1,5 @@
 import { addTapBuzz } from '../sound/tapBuzz.js';
-import { createPlayer } from './player.js';
+import { createPlayer, withEffect } from './player.js';
 
 const SVG = '<svg viewBox="0 0 64 64" width="100%" height="100%" style="display:block;overflow:visible" aria-hidden="true"></svg>';
 let count = 0;
@@ -8,8 +8,10 @@ let count = 0;
 //   isOn           for a flourish that toggles, like a heart: whether it starts filled
 //   until()        called on every press. Return a promise and loading waits for it
 //   onChange(isOn) called on every press
+//   effect         false leaves out what happens around a logo
 //   onFrame(time)  called for every frame, to move something else along
-export function connectFlourish(button, svg, flourish, { id = `flourish${count++}`, isOn = false, hasSound = true, until, onChange, onFrame } = {}) {
+export function connectFlourish(button, svg, of, { effect = true, id = `flourish${count++}`, isOn = false, hasSound = true, until, onChange, onFrame } = {}) {
+  const flourish = withEffect(of, effect);
   const { toggles = false } = flourish;
   let isFilled = toggles && isOn;
   const player = createPlayer(svg, flourish, { id, isOn: isFilled, hasSound, onFrame });

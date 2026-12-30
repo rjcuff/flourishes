@@ -2,9 +2,11 @@ import { useState } from 'react';
 import { code } from 'virtual:facts';
 import { scans } from 'virtual:scans';
 import { RULES } from '../../../agent/words.js';
+import { LOGO_RULES } from '../../../agent/logos.js';
 import { GROUPS } from '../library.js';
 import { Card } from '../parts/Card.jsx';
 import { Code, Command, CopyButton, Tabs } from '../parts/Code.jsx';
+import { EffectPill } from '../parts/EffectPill.jsx';
 import { Console } from '../parts/Console.jsx';
 import { Heading } from '../parts/Heading.jsx';
 import { Pieces } from '../parts/Pieces.jsx';
@@ -20,6 +22,7 @@ const ASKS = [
 function Library() {
   const [group, setGroup] = useState(GROUPS[0]);
   const [isPicked, setIsPicked] = useState(false);
+  const [hasEffect, setHasEffect] = useState(true);
   return (
     <section id="library" className="section">
       <Heading title="Go on, press one" />
@@ -29,10 +32,12 @@ function Library() {
             {entry.name} <span>{entry.entries.length}</span>
           </button>
         ))}
+        {group.name === 'Logos' && <EffectPill isOn={hasEffect} onChange={setHasEffect} />}
       </div>
       <ul className="cards" data-picked={isPicked || undefined}>
-        {group.entries.map((entry) => <Card key={entry.name} entry={entry} />)}
+        {group.entries.map((entry) => <Card key={entry.name} entry={entry} effect={hasEffect} />)}
       </ul>
+      {group.name === 'Logos' && <p className="note">{LOGO_RULES}</p>}
     </section>
   );
 }

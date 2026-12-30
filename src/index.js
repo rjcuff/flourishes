@@ -3,7 +3,7 @@
 // What people get from 'flourishes': the same as 'flourishes/vanilla', plus the React parts.
 import { createElement, memo, useEffect, useId, useRef } from 'react';
 import { connectFlourish } from './engine/connect.js';
-import { createPlayer, drawFlourish } from './engine/player.js';
+import { createPlayer, drawFlourish, withEffect } from './engine/player.js';
 import { addTapBuzz } from './sound/tapBuzz.js';
 
 export * from './vanilla.js';
@@ -30,8 +30,10 @@ function useNewest(value) {
 
 // A button that plays a flourish when you press it. Other props go to the button.
 //   <Flourish of={liked} label="Like" isOn={isLiked} onChange={setIsLiked} />
+//   <Flourish of={google} effect={false}>Continue with Google</Flourish>
 //   <Flourish of={loading} until={() => save(file)}>Save</Flourish>
-export function Flourish({ of: flourish, label, isOn, defaultOn = false, sound = true, until, onChange, onFrame, size = '1.5em', style, children, ...props }) {
+export function Flourish({ of, label, isOn, defaultOn = false, sound = true, effect = true, until, onChange, onFrame, size = '1.5em', style, children, ...props }) {
+  const flourish = withEffect(of, effect);
   const button = useRef(null);
   const svg = useRef(null);
   const controls = useRef(null);
@@ -70,7 +72,8 @@ export function useTapBuzz(ref) {
 
 // For a flourish that nobody presses, like an error that comes back from a server.
 //   const [icon, player] = useFlourish(failed);   player.current.play();
-export function useFlourish(flourish, { size = '1.5em', sound = true, isOn = false, onFrame, onEnd } = {}) {
+export function useFlourish(of, { size = '1.5em', sound = true, effect = true, isOn = false, onFrame, onEnd } = {}) {
+  const flourish = withEffect(of, effect);
   const svg = useRef(null);
   const player = useRef(null);
   const newest = useNewest({ onFrame, onEnd });

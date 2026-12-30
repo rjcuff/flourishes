@@ -3,9 +3,11 @@ import { test } from 'node:test';
 import { checkFlourish } from '../agent/check.js';
 import { COMPONENTS, getFiles } from '../agent/components.js';
 import { flourishes, getSource, getUsage, names, USES } from '../agent/library.js';
+import { LOGOS } from '../agent/logos.js';
 import { starter } from '../agent/starter.js';
+import * as logos from '../src/logos/index.js';
 import { mixDrawings } from '../src/engine/mix.js';
-import { createPlayer } from '../src/engine/player.js';
+import { createPlayer, drawFlourish, withEffect } from '../src/engine/player.js';
 
 test('every flourish is fine', () => {
   for (const flourish of [...flourishes, starter]) assert.deepEqual(checkFlourish(flourish), [], flourish.name);
@@ -59,4 +61,32 @@ test('a sound of your own takes the place of ours, and an unknown one says so', 
   assert.equal(getCue('tap'), mine);
   assert.equal(getCue('mine'), mine);
   assert.throws(() => getCue('nope'), /There is no sound "nope"/);
+});
+
+test('a logo keeps its shape and its colors, and only moves as a whole', () => {
+  for (const logo of Object.values(logos)) {
+    assert.deepEqual(checkFlourish(logo), [], logo.name);
+    const getArt = (drawing) => drawing.slice(drawing.indexOf('>') + 1);
+    const art = getArt(logo.draw(0, 'a')).split('</g><')[0];
+    for (let time = 0; time <= logo.length; time += 20) {
+      const drawing = drawFlourish(logo, time, 'a', time < logo.impact ? 0 : 1);
+      assert.ok(getArt(drawing).startsWith(art), logo.name);
+      const [, turn, wide, high] = drawing.match(/rotate\((\S+)\) scale\((\S+) (\S+)\)/);
+      assert.equal(turn, '0', logo.name);
+      assert.equal(wide, high, logo.name);
+    }
+  }
+});
+
+test('a logo can do without the effect around it', () => {
+  assert.deepEqual(Object.keys(LOGOS).sort(), Object.keys(logos).sort());
+  for (const logo of Object.values(logos)) {
+    assert.deepEqual(checkFlourish(logo.plain), [], logo.name);
+    const middle = logo.length / 3;
+    assert.ok(logo.draw(middle, 'a').startsWith(logo.plain.draw(middle, 'a')), logo.name);
+    assert.equal(withEffect(logo, false), logo.plain);
+    assert.equal(withEffect(logo, true), logo);
+  }
+  const [first] = flourishes;
+  assert.equal(withEffect(first, false), first);
 });

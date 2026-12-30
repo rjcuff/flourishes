@@ -1,6 +1,6 @@
 {
   "name": "flourishes",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Make your app feel as good as it looks. Icons, sounds and haptics that move together, ready to drop into your app.",
   "license": "MIT",
   "author": "Ryan Cuff",
@@ -34,6 +34,10 @@
     "./vanilla": {
       "types": "./src/vanilla.d.ts",
       "default": "./src/vanilla.js"
+    },
+    "./logos": {
+      "types": "./src/logos/index.d.ts",
+      "default": "./src/logos/index.js"
     },
     "./draw": {
       "types": "./src/draw.d.ts",

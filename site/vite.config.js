@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { scan } from '../agent/scan.js';
 import { COMPONENTS, getFiles } from '../agent/components.js';
 import { getSource, getUsage, names, USES } from '../agent/library.js';
+import { getLogoUsage, LOGOS } from '../agent/logos.js';
 import * as project from './src/project.js';
 
 const getPath = (path) => fileURLToPath(new URL(path, import.meta.url));
@@ -18,6 +19,7 @@ const makers = {
   },
   async 'virtual:facts'() {
     const code = Object.fromEntries(names.map((name) => [name, { use: USES[name], react: getUsage(name) }]));
+    for (const [name, { use }] of Object.entries(LOGOS)) code[name] = { use, react: getLogoUsage(name), plain: getLogoUsage(name, { effect: false }) };
     return { code, pieces: COMPONENTS };
   },
   async 'virtual:sources'() {
@@ -61,6 +63,7 @@ export default {
     // The site imports the package by name, as people will. Here that is the src/ next door.
     alias: [
       { find: /^flourishes\/(vanilla|draw)$/, replacement: getPath('../src/$1.js') },
+      { find: /^flourishes\/logos$/, replacement: getPath('../src/logos/index.js') },
       { find: /^flourishes$/, replacement: getPath('../src/index.js') },
     ],
     dedupe: ['react'], // src/ uses the one that is installed for the site

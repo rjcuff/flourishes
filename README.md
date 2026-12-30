@@ -19,6 +19,7 @@ Press it. You see it, you hear it, and on a phone you feel it.
 ## What is in it
 
 - **57 flourishes**, each one moment in an app: liked, saved, sent, copied, deleted, paid and more
+- **15 company logos** for sign in, connect and share buttons: Google, Apple, GitHub, Stripe and more
 - **16 components** that become your code: `npx flourishes add save-button like-button`
 - **Feel Agent** finds the buttons, waits and errors that nothing answers: `npx flourishes scan`
 - **A skill and an MCP server** for coding agents, below
@@ -28,6 +29,18 @@ Press it. You see it, you hear it, and on a phone you feel it.
 `npx flourishes list` shows every flourish and component, and when to use it.
 
 For React 18 and 19, Next.js, or plain JavaScript with `flourishes/vanilla`. Types are included, and it brings no other packages along.
+
+## Logos
+
+```jsx
+import { Flourish } from 'flourishes';
+import { google } from 'flourishes/logos';
+
+<Flourish of={google} onClick={signIn}>Continue with Google</Flourish>
+<Flourish of={google} effect={false} onClick={signIn}>Continue with Google</Flourish>
+```
+
+Each logo has something small around it when you press it. `effect={false}` leaves that out. The logos belong to their companies, so use each one only for its company and follow its rules. The MIT license is not for them.
 
 ## With your coding agent
 

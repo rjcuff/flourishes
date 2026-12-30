@@ -48,6 +48,19 @@ player.current.play();
 - `playSound('tap')` from `flourishes` plays one of the sounds, and buzzes, for something without an icon.
 - `setMuted(true)` turns all sound off. If an app has a sound setting, connect it.
 
+## Company logos
+
+For sign in, connect, pay and follow buttons. They come from `flourishes/logos`:
+
+```jsx
+import { Flourish } from 'flourishes';
+import { google } from 'flourishes/logos';
+
+<Flourish of={google} onClick={signIn}>Continue with Google</Flourish>
+```
+
+There is `google`, `apple`, `github`, `x`, `discord`, `figma`, `notion`, `linear`, `stripe`, `paypal`, `spotify`, `youtube`, `instagram`, `chatgpt` and `claude`. `effect={false}` leaves out what happens around the logo, for a calmer app. Never recolor, redraw or turn a logo, and use it only for its own company. Never make up a logo that is not in the list.
+
 ## Components
 
 `npx flourishes add save-button` puts `SaveButton.jsx` and `SaveButton.css` in `./flourishes`. The project owns them from then on, so change them to fit.

@@ -1,5 +1,12 @@
 # Changes
 
+## 0.5.0
+
+- 15 company logos with motion, sound and haptics, from `flourishes/logos`: Google, Apple, GitHub, X, Discord, Figma, Notion, Linear, Stripe, PayPal, Spotify, YouTube, Instagram, ChatGPT and Claude
+- `effect={false}` leaves out what happens around a logo
+- The MCP server has `list_logos`, and `npx flourishes list` shows them
+- Icons draw with less work for the browser
+
 ## 0.4.0
 
 - `npx flourishes add` also adds parts of Flourishes Pro, like `add glass`. The first time, your browser opens to connect your account

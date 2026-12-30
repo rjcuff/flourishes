@@ -1,4 +1,6 @@
+import * as logos from 'flourishes/logos';
 import * as flourishes from 'flourishes/vanilla';
+import { LOGOS as FACTS } from '../../agent/logos.js';
 
 // What the page says about each flourish, in the order of the grid.
 export const LIBRARY = [
@@ -65,6 +67,27 @@ export const LIBRARY = [
   return { ...entry, flourish: { ...flourish, toggles: false, keeps: false } };
 });
 
-export const GROUPS = ['All', 'Actions', 'Switches', 'Status'].map((name) => ({
-  name, entries: LIBRARY.filter(({ group }) => name === 'All' || group === name),
+// What the page says about each logo. The names and the order come from agent/logos.js.
+const ABOUT_LOGOS = {
+  google: 'Hops up, and four dots answer',
+  apple: 'One deep click, and a ring',
+  github: 'Two hops, and a week of green',
+  x: 'Pulled tight, and let go',
+  discord: 'Shakes, and somebody is typing',
+  figma: 'A cursor picks it up',
+  notion: 'Drops into place, and kicks up dust',
+  linear: 'Away and back, with a trail',
+  stripe: 'Swiped, and approved',
+  paypal: 'Leans in, and a coin jumps out',
+  spotify: 'Three beats, and each one travels',
+  youtube: 'Presses play, and the bar runs',
+  instagram: 'Takes a picture, and gets a heart',
+  chatgpt: 'Thinks for a moment, and answers',
+  claude: 'Opens up, and gives off sparks',
+};
+export const LOGOS = Object.entries(FACTS).map(([name, { title }]) => ({ name, title, about: ABOUT_LOGOS[name], group: 'Logos', flourish: logos[name] }));
+
+export const EVERYTHING = [...LIBRARY, ...LOGOS];
+export const GROUPS = ['All', 'Actions', 'Switches', 'Status', 'Logos'].map((name) => ({
+  name, entries: EVERYTHING.filter(({ group }) => name === 'All' || group === name),
 }));
