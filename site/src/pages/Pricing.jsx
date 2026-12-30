@@ -4,8 +4,8 @@ import { Compare, TwoFeels } from '../parts/Compare.jsx';
 import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
 
-const FREE = [`${LIBRARY.length} icons with motion, sound and haptics`, `${PIECES.length} small React components`, 'Feel Agent, to find where nothing answers', 'The skill and the MCP server'];
-const PRO = ['Everything in Free', 'Two packs, Glass and Arcade, each with 57 icons and 25 sounds that belong together', 'Checkout, onboarding, upload flow, streak counter, level up and reward reveal', 'Matching motion for menus, dialogs, toasts, tabs and lists', 'A Pro skill, so your agent gives a whole app one feel', 'Pro tools in the MCP server: plan the feel, check the motion and draw new icons'];
+const FREE = [`${LIBRARY.length} icons with sound and haptics`, `${PIECES.length} small components`, 'Skill and MCP for your agent'];
+const PRO = ['Everything in Free', 'Glass and Arcade packs', '114 more icons, 50 more sounds', 'Built components and flows', 'Motion for menus, dialogs and more', 'Better skills and MCP for your agent'];
 const QUESTIONS = [
   ['How do I get it into my app?', <>Run <code>npx flourishes add glass</code> or <code>add arcade</code>. The first time, your browser opens and you press Connect. The code goes into your project, and you can change all of it.</>],
   ['Can I change the pack later?', 'Yes. Both have the same names, so only the import changes.'],
@@ -35,7 +35,7 @@ export default function Pricing() {
           <h2>Pro</h2>
           <Price plan={plan} />
           <BuyButton plan={plan}>Get Pro</BuyButton>
-          <List items={[...PRO, plan === 'lifetime' ? 'Every new pack and update, forever' : 'Every new pack and update while you have it']} />
+          <List items={[...PRO, plan === 'lifetime' ? 'All new packs, forever' : 'All new packs while you have Pro']} />
         </section>
       </div>
       <p className="note have-pro">Already have Pro? <a href="/account">Go to your account</a></p>
