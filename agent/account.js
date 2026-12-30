@@ -8,7 +8,7 @@ import { join } from 'node:path';
 
 const SITE = process.env.FLOURISHES_SITE ?? 'https://flourishes.dev';
 const SERVER = process.env.FLOURISHES_SERVER ?? 'https://pro.flourishes.dev';
-const FOLDER = join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'flourishes');
+export const FOLDER = join(process.env.XDG_CONFIG_HOME ?? join(homedir(), '.config'), 'flourishes');
 const FILE = join(FOLDER, 'account.json');
 const LINK_LIFE = 15 * 60_000; // ms
 const EVERY = 1500; // ms
@@ -22,7 +22,8 @@ export const PRO = {
   'streak-counter': 'The days in a row, and the button that adds one',
   'level-up': 'Points that fill a bar, and a card for the new level',
   'reward-reveal': 'A gift that shakes, opens, and shows what is in it',
-  'pro-skill': 'Teaches your coding agent to give a whole app one feel',
+  motion: 'How menus, dialogs, sheets, toasts, tabs and lists move, for each pack',
+  'pro-skill': 'Teaches your coding agent to give a whole app one feel, to fix its motion and to draw new icons',
 };
 
 const hash = (text) => createHash('sha256').update(text).digest('base64url');

@@ -1,5 +1,14 @@
 # Changes
 
+## 0.7.0
+
+- Pro: four new tools for your agent, in the MCP server and as `npx flourishes pro`. They run on your computer, and your code stays there
+  - `plan_feel` lists every button and what it deserves
+  - `check_motion` finds animations that feel slow, late or cheap, with the line and the fix
+  - `draw_icon` and `look_at_icon` help your agent to draw new icons in the style of Glass or Arcade, and to see every frame of them
+- Pro: `motion`, how menus, dialogs, sheets, toasts, tabs and lists move with each pack. `npx flourishes add motion`
+- The Pro skill knows how to fix motion and draw icons
+
 ## 0.6.0
 
 - The same sound many times in a row gets softer, and comes back after a short pause

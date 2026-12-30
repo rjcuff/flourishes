@@ -86,7 +86,7 @@ function getHandlerCode(prop, functions) {
   return { code, isKnown };
 }
 
-function describeButton(element, handler) {
+export function describeButton(element, handler) {
   const inside = [];
   for (const part of element.children) {
     walk(part, (child) => {

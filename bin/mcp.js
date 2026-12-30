@@ -6,6 +6,7 @@ import { getProFiles, PRO } from '../agent/account.js';
 import { COMPONENTS, getFiles } from '../agent/components.js';
 import { getLogoUsage, LOGO_RULES, LOGOS } from '../agent/logos.js';
 import { flourishes, getSource, getUsage, names, USES } from '../agent/library.js';
+import { runPro } from '../agent/pro.js';
 import { scan } from '../agent/scan.js';
 import { RULES } from '../agent/words.js';
 
@@ -53,7 +54,7 @@ server.registerTool('list_logos', {
 }));
 
 server.registerTool('list_pro', {
-  description: 'The parts of Flourishes Pro: Glass and Arcade, two packs of icons and sounds that give a whole app one feel, big React components like a checkout or a streak counter, and a skill. They need a Pro account.',
+  description: 'The parts of Flourishes Pro: Glass and Arcade, two packs of icons and sounds that give a whole app one feel, big React components like a checkout or a streak counter, and a skill. They need a Pro account. The tools plan_feel, check_motion, draw_icon and look_at_icon come with it.',
   annotations: reads,
 }, () => say({ parts: PRO, add: 'npx flourishes add glass checkout', connect: 'npx flourishes login' }));
 
@@ -70,6 +71,45 @@ server.registerTool('get_pro', {
     return { ...say(error.message), isError: true };
   }
 });
+
+// The Pro tools run here, on this computer. Only their own code comes from the server.
+const usePro = (tool) => async (input) => {
+  try {
+    const { text, image } = await runPro(tool, { ...input, ...(input.folder && { folder: resolve(input.folder) }), ...(input.file && { file: resolve(input.file) }) }, { canConnect: false });
+    return { content: [{ type: 'text', text }, ...(image ? [{ type: 'image', data: image, mimeType: 'image/png' }] : [])] };
+  } catch (error) {
+    return { ...say(error.message), isError: true };
+  }
+};
+const folder = z.string().default('.').describe('The folder of the app');
+
+server.registerTool('plan_feel', {
+  description: 'Pro. Lists every button of a React app with a first guess of what it deserves: the one big moment, a flourish, or only a pressed state. Also finds toasts to replace and icons that do not belong. Use it before adding feedback to a whole app. Changes nothing.',
+  inputSchema: { folder },
+  annotations: { ...reads, openWorldHint: true },
+}, usePro('plan'));
+
+server.registerTool('check_motion', {
+  description: 'Pro. Reads the css, Tailwind classes and Motion props of an app and finds animations that feel wrong: slow, late, janky, stuck on phones, without a version for less motion, or all different. Each with the line and how to fix it. Changes nothing.',
+  inputSchema: { folder },
+  annotations: { ...reads, openWorldHint: true },
+}, usePro('motion'));
+
+server.registerTool('draw_icon', {
+  description: 'Pro. Everything to draw a new animated icon in the style of the Glass or the Arcade pack: the rules, the helpers, a start, and the code of an icon that is close. Then write the file and use look_at_icon.',
+  inputSchema: {
+    pack: z.enum(['glass', 'arcade']),
+    name: z.string().describe('In small letters, like plant-watered'),
+    like: z.string().optional().describe('An icon of the pack that is close to it, like added'),
+  },
+  annotations: { ...reads, openWorldHint: true },
+}, usePro('draw'));
+
+server.registerTool('look_at_icon', {
+  description: 'Pro. Checks an icon made with draw_icon against the rules of its pack, and gives back a picture of every frame, so you can see the motion and make it better.',
+  inputSchema: { file: z.string().describe('Like flourishes/own/plant-watered.js') },
+  annotations: { ...reads, openWorldHint: true },
+}, usePro('look'));
 
 server.registerTool('find_dead_spots', {
   description: 'Reads a React app and finds where someone does something and nothing answers: buttons without a pressed state, silent errors, waits and copies. Changes nothing. Each one comes with how to fix it.',

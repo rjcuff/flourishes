@@ -8,6 +8,7 @@ import { checkShared, getShareLink, sharedStarter } from '../agent/community.js'
 import { COMPONENTS, getFiles } from '../agent/components.js';
 import { LOGO_RULES, LOGOS } from '../agent/logos.js';
 import { flourishes, getSource, names, USES } from '../agent/library.js';
+import { runPro } from '../agent/pro.js';
 import { report } from '../agent/report.js';
 import { scan } from '../agent/scan.js';
 import { drawStrip } from '../agent/strip.js';
@@ -23,6 +24,11 @@ const HELP = `
   npx flourishes mcp                the same, as an MCP server
 
   npx flourishes login              connect this computer to your Pro account, and logout to undo it
+
+  npx flourishes pro motion src     find movement that feels wrong, and how to fix it
+  npx flourishes pro plan src       every button, and what it deserves
+  npx flourishes pro draw arcade my-icon   a start for an icon in the style of a pack
+  npx flourishes pro look <file>    check that icon, and take a picture of every frame
 
   npx flourishes new cart-added     start one of your own
   npx flourishes check <file>       find mistakes in it
@@ -100,8 +106,10 @@ async function addPro(names, folder) {
     await mkdir(dirname(place), { recursive: true });
     await save(relative(root, place), text);
   }
+  if (names.includes('motion')) console.log(`\nImport ${folder}/motion/motion.css once. For Arcade, put data-feel="arcade" on <html>.`);
+  if (names.every((name) => name === 'motion' || name === 'pro-skill')) return;
   const pack = names.findLast((name) => name === 'glass' || name === 'arcade') ?? 'glass';
-  if (names.some((name) => name !== 'pro-skill')) console.log(`\nImport from ${folder}/${pack} instead of 'flourishes', and everything sounds and looks like ${pack === 'glass' ? 'Glass' : 'Arcade'}.`);
+  console.log(`\nImport from ${folder}/${pack} instead of 'flourishes', and everything sounds and looks like ${pack === 'glass' ? 'Glass' : 'Arcade'}.`);
 }
 
 const commands = {
@@ -192,6 +200,24 @@ const commands = {
     const target = join(takeOption(words, 'codex') ? '.agents' : '.claude', 'skills', 'flourishes');
     await cp(fileURLToPath(new URL('../skill', import.meta.url)), target, { recursive: true });
     console.log(`Added ${target}`);
+  },
+  async pro(words) {
+    const like = takeOption(words, 'like', true);
+    const [tool, first, second] = words;
+    const input = {
+      motion: () => ({ folder: resolve(first ?? '.') }),
+      plan: () => ({ folder: resolve(first ?? '.') }),
+      draw: () => ({ pack: first, name: second, like }),
+      look: () => ({ file: resolve(first ?? fail('Which file?')) }),
+    }[tool];
+    if (!input) fail('Which one? There is: motion, plan, draw and look.');
+    const { text, image, isWrong, name } = await runPro(tool, input()).catch((error) => fail(error.message));
+    console.log(text);
+    if (image) {
+      await writeFile(`${name}-look.png`, Buffer.from(image, 'base64'));
+      console.log(`\nThe picture is ${resolve(`${name}-look.png`)}`);
+    }
+    if (isWrong) process.exitCode = 1;
   },
   async mcp() {
     const { start } = await import('./mcp.js');

@@ -165,7 +165,9 @@ const ROWS = [
   ['Packs', 'No', <b>Glass and Arcade</b>],
   ['Haptics', 'Made for each icon', 'Made for each icon'],
   ['Skill for your agent', 'Fixes what feels dead', <b>Gives the whole app one feel</b>],
-  ['MCP server', 'Free parts', <b>Free and Pro parts</b>],
+  ['MCP server', 'Finds what does not answer', <b>+ plans the feel and fixes the motion</b>],
+  ['Your own icons', 'No', <b>Your agent draws them in the style of the pack</b>],
+  ['Menus, dialogs, tabs', 'No', <b>Move like the pack</b>],
   ['New packs', 'No', <b>Every one</b>],
 ];
 

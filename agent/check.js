@@ -1,4 +1,4 @@
-import cues from './cues.js';
+import freeCues from './cues.js';
 
 const NUMBER = /-?\d*\.?\d+/g;
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -16,7 +16,7 @@ const isBuzz = (buzz = 0) => {
   return times.length <= 7 && times.every((time, i) => time >= 0 && time <= (i % 2 === 0 ? LONGEST_BUZZ : 200));
 };
 
-function checkSounds(sounds, length) {
+function checkSounds(sounds, length, cues) {
   if (!Array.isArray(sounds) || sounds.length === 0) return ['It has no sounds. Give it a list like [[0, "tap", 0.4]].'];
   return sounds.flatMap(([at, cue, force = 1, buzz]) => [
     !cues.includes(cue) && `There is no sound "${cue}". There is: ${cues.join(', ')}.`,
@@ -27,7 +27,8 @@ function checkSounds(sounds, length) {
 }
 
 // What is wrong with a flourish, in plain words. Empty if it is fine.
-export function checkFlourish(flourish) {
+// cues are the sounds there are. A pack has its own.
+export function checkFlourish(flourish, { cues = freeCues } = {}) {
   const { name, color, length, impact, loop, sounds, draw, isLogo } = flourish ?? {};
   if (typeof draw !== 'function') return ['It needs a draw(time, id, colors) that returns svg as text.'];
   const problems = [];
@@ -35,7 +36,7 @@ export function checkFlourish(flourish) {
   if (!HEX.test(color) && !(isLogo && color === 'currentColor')) problems.push('color needs to look like #ff4469.');
   if (!(length > 0)) return [...problems, 'length needs to be a number of ms.'];
   if (!(impact >= 0 && impact <= length)) problems.push('impact needs to be the moment of the hit in ms, inside the length.');
-  problems.push(...checkSounds(sounds, length));
+  problems.push(...checkSounds(sounds, length, cues));
 
   const at = (time) => String(draw(time, 'check', time < impact ? 0 : 1));
   try {
