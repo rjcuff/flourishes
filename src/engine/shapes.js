@@ -29,3 +29,11 @@ export const circle = (x, y, radius) => `M${x} ${y - radius}a${radius} ${radius}
 export const box = (x, y, width, height, corner) => (
   `M${x + corner} ${y}h${width - 2 * corner}a${corner} ${corner} 0 0 1 ${corner} ${corner}v${height - 2 * corner}a${corner} ${corner} 0 0 1-${corner} ${corner}h${2 * corner - width}a${corner} ${corner} 0 0 1-${corner}-${corner}v${2 * corner - height}a${corner} ${corner} 0 0 1 ${corner}-${corner}z`
 );
+
+// A second color. It starts as the color of the text, and comes together with the first one.
+export const tint = (color, fill) => (
+  fill <= 0 ? 'currentColor' : fill >= 1 ? color : `color-mix(in srgb, ${color} ${Math.round(fill * 100)}%, currentColor)`
+);
+
+// Lower and wider, or taller and thinner, on its base. It always stays the same size.
+export const squash = (amount, from = [32, 55]) => ({ high: 1 - amount, wide: 1 / (1 - amount), from });

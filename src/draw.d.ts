@@ -12,5 +12,7 @@ export function move(options: { x?: number; y?: number; turn?: number; wide?: nu
 export function solid(path: string, options?: { corner?: number; color?: string }): string;
 export function line(path: string, options?: { width?: number; draw?: number; color?: string }): string;
 export function cut(id: string, shape: string, holes: string): string;
+export function tint(color: string, fill: number): string;
+export function squash(amount: number, from?: [number, number]): { high: number; wide: number; from: [number, number] };
 export function circle(x: number, y: number, radius: number): string;
 export function box(x: number, y: number, width: number, height: number, corner: number): string;
