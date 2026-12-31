@@ -5,12 +5,13 @@ import { useEffect, useRef, useState } from 'react';
 import './HoldButton.css';
 
 const PULLED_IN = 620; // ms. The moment of the icon where the page is gone
+const BACK_TIME = 600; // ms. A bit longer than in the css, so all of it is over
 const isLetGo = (event) => event.type !== 'keyup' || event.key === ' ' || event.key === 'Enter';
 
 // For things that never come back. Holding it feeds the page into the shredder, and letting go pulls it out again.
 //   <HoldButton onDelete={() => removeAccount()}>Hold to delete</HoldButton>
 export function HoldButton({ onDelete, time = 1100, done = 'Deleted', children = 'Hold to delete' }) {
-  const [state, setState] = useState('idle'); // idle, holding or done
+  const [state, setState] = useState('idle'); // idle, holding, done, and back: on its way to idle
   const button = useRef(null);
   const hold = useRef({ share: 0, isDown: false, isDone: false, frame: 0, felt: 0 });
   const newest = useRef({});
@@ -38,12 +39,16 @@ export function HoldButton({ onDelete, time = 1100, done = 'Deleted', children =
     now.frame = requestAnimationFrame(fall);
     // Leaving the page does not stop it: it already said that it is deleted.
     setTimeout(() => {
-      Object.assign(now, { share: 0, felt: 0, isDone: false });
-      button.current?.style.setProperty('--held', 0);
-      player.current?.seek(0);
-      setState('idle');
+      setState('back');
       newest.current.onDelete?.();
-    }, 1100);
+      setTimeout(() => {
+        // The css keeps the red away here, so nobody sees this change.
+        Object.assign(now, { share: 0, felt: 0, isDone: false });
+        button.current?.style.setProperty('--held', 0);
+        player.current?.seek(0);
+        setState('idle');
+      }, BACK_TIME);
+    }, 1200);
   }
 
   function run() {
