@@ -1,9 +1,10 @@
 import { Flourish, getMuted, onMutedChange, opened, setMuted } from 'flourishes';
 import { useEffect, useRef, useState } from 'react';
-import { NAME, REPOSITORY } from '../project.js';
+import { NAME } from '../project.js';
 import { LINKS } from './links.js';
-import { GitHub, Logo, Speaker } from './Logo.jsx';
+import { Logo, Speaker } from './Logo.jsx';
 import { ProBadge } from './ProBadge.jsx';
+import { StarButton } from './StarButton.jsx';
 
 const MENU = { ...opened, color: 'currentColor' };
 
@@ -21,7 +22,7 @@ export function Header({ route }) {
   useEffect(() => {
     if (!isOpen) return undefined;
     const covered = document.querySelectorAll('main, .footer');
-    const isWide = matchMedia('(min-width: 821px)');
+    const isWide = matchMedia('(min-width: 961px)');
     const close = () => setIsOpen(false);
     function press(event) {
       if (event.key !== 'Escape') return;
@@ -50,7 +51,7 @@ export function Header({ route }) {
           <button type="button" className="icon-button" onClick={() => setMuted(!isMuted)} aria-pressed={!isMuted} aria-label="Sound" title={isMuted ? 'Turn sound on' : 'Turn sound off'}>
             <Speaker isOn={!isMuted} />
           </button>
-          <a className="icon-button" href={REPOSITORY} aria-label="GitHub" title="GitHub"><GitHub /></a>
+          <StarButton />
           <span ref={menuButton} className="menu-button">
             <Flourish of={MENU} label="Menu" isOn={isOpen} onChange={setIsOpen} size={26} className="icon-button" aria-expanded={isOpen} aria-controls="menu" />
           </span>

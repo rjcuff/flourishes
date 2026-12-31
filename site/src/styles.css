@@ -32,8 +32,8 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .note { color: var(--quiet); font-size: 13px; }
 
 /* Everything that can be pressed */
-.pill, .button, .command, .icon-button, .ask, .side > *, .turn a { transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--out); }
-.pill:active, .button:active, .command:active, .icon-button:active, .ask:active, .side > *:active, .turn a:active { transform: scale(0.97); }
+.pill, .button, .command, .icon-button, .star-button, .ask, .side > *, .turn a { transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--out); }
+.pill:active, .button:active, .command:active, .icon-button:active, .star-button:active, .ask:active, .side > *:active, .turn a:active { transform: scale(0.97); }
 
 .pill, .button, .command, .ask, .felt { will-change: transform; } /* or their letters jump by a pixel while they shrink */
 
@@ -50,16 +50,20 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .cards + .note { margin-top: 18px; }
 .pills { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .icon-button { position: relative; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; flex: none; background: var(--raised); color: #bdbdbd; }
-.icon-button::after { content: ''; position: absolute; inset: -4px; }
+.icon-button::after, .star-button::after { content: ''; position: absolute; inset: -4px; }
+.star-button { position: relative; display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 13px 0 11px; border-radius: 18px; flex: none; background: var(--raised); color: #bdbdbd; font-size: 13px; text-decoration: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.star-button b { min-width: 8px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.star-button .hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Header */
 .header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 36px; height: 72px; padding: 0 max(24px, calc(50vw - 604px)); background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: blur(14px); }
+.header .logo { flex: none; }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; }
 .mark { display: block; overflow: visible; transform-origin: 50% 51.5%; transition: transform 520ms var(--spring); }
 .petal { transform-origin: 32px 33px; transition: transform 380ms var(--spring); transition-delay: calc(18ms * var(--late)); }
 .header nav { display: flex; gap: 26px; margin-right: auto; }
-.tools { display: flex; gap: 8px; }
-.header nav a { padding: 10px 0; font-size: 13px; font-weight: 500; color: var(--quiet); text-decoration: none; transition: color 150ms ease; }
+.tools { display: flex; flex: none; gap: 8px; }
+.header nav a { white-space: nowrap; padding: 10px 0; font-size: 13px; font-weight: 500; color: var(--quiet); text-decoration: none; transition: color 150ms ease; }
 .header nav a[aria-current] { color: var(--ink); }
 .pro-badge { position: relative; display: grid; place-items: center; width: 62px; height: 36px; margin-right: 6px; border-radius: 18px; color: #04263c; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; text-decoration: none; -webkit-tap-highlight-color: transparent; touch-action: manipulation; transition: transform 160ms var(--out); }
 .pro-badge:active { transform: scale(0.96); }
@@ -80,7 +84,7 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 /* On a phone the links are behind a button */
 .menu-button, .menu { display: none; }
 .menu-button .icon-button { justify-content: center; }
-@media (max-width: 820px) {
+@media (max-width: 960px) {
   .header nav { display: none; }
   .menu-button { display: block; }
   .menu { position: fixed; inset: 64px 0 0; z-index: 5; display: block; padding: 12px 16px 32px; overflow-y: auto; background: var(--page); visibility: hidden; opacity: 0; transition: opacity 140ms ease, visibility 0ms 140ms; }
@@ -394,7 +398,7 @@ code, pre { font-family: var(--mono); font-size: 13px; }
   .logo:hover .mark { transform: rotate(72deg); }
   .logo:hover .petal { transform: translateY(-2.5px) scale(1.1); }
   .pill:hover, .command:hover, .ask:hover { background: var(--raised); }
-  .icon-button:hover { background: #2c2c2c; color: var(--ink); }
+  .icon-button:hover, .star-button:hover { background: #2c2c2c; color: var(--ink); }
   .button:hover { background: #fff; }
   .key:hover { background: #202020; }
   .card-open .stage:hover { color: var(--ink); background: #171717; }
@@ -402,10 +406,23 @@ code, pre { font-family: var(--mono); font-size: 13px; }
   .side > *:hover, .turn a:hover, .header nav a:hover, .footer li a:hover, .command:hover { color: var(--ink); }
 }
 
-@media (max-width: 820px) {
+@media (max-width: 960px) {
   html { scroll-padding-top: 80px; }
   .header { height: 64px; gap: 8px; padding: 0 16px; }
   .header .logo { margin-right: auto; }
+}
+@media (max-width: 480px) {
+  .star-button { gap: 3px; padding: 0 10px 0 7px; }
+  .star-button > svg:first-child { display: none; }
+}
+@media (max-width: 374px) {
+  .tools { gap: 5px; }
+  .pro-badge { margin-right: 0; }
+}
+@media (max-width: 350px) {
+  .pro-badge { width: 48px; }
+  .star-button { padding: 0 7px; }
+  .star-button b { display: none; }
 }
 @media (max-width: 960px) {
   .cards { grid-template-columns: repeat(3, 1fr); }
@@ -451,6 +468,6 @@ code, pre { font-family: var(--mono); font-size: 13px; }
   .check path { stroke-dashoffset: 0; }
   .cards[data-picked] > .card, .files li { transform: none !important; transition: opacity 160ms ease; }
   .logo .mark, .petal { transition: none; transform: none !important; }
-  .pill, .button, .command, .icon-button, .ask, .side > *, .turn a, .felt { transition-property: background-color, color; }
-  :is(.pill, .button, .command, .icon-button, .ask, .side > *, .turn a, .felt):active { transform: none; filter: brightness(0.8); }
+  .pill, .button, .command, .icon-button, .star-button, .ask, .side > *, .turn a, .felt { transition-property: background-color, color; }
+  :is(.pill, .button, .command, .icon-button, .star-button, .ask, .side > *, .turn a, .felt):active { transform: none; filter: brightness(0.8); }
 }
