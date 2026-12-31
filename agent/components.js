@@ -87,11 +87,6 @@ export const COMPONENTS = {
     use: 'Delete something that never comes back, like an account. It has to be held, so it never happens by accident.',
     usage: "import { HoldButton } from './flourishes/HoldButton';\n\n<HoldButton onDelete={() => removeAccount()}>Hold to delete</HoldButton>",
   },
-  'swipe-row': {
-    file: 'SwipeRow',
-    use: 'A row in a list that is thrown away with a finger, a mouse or the keyboard. For mails, messages and notifications.',
-    usage: "import { SwipeRow } from './flourishes/SwipeRow';\n\n<ul>\n  {mails.map((mail) => (\n    <SwipeRow key={mail.id} name={mail.title} onDelete={() => remove(mail.id)}>\n      {mail.title}\n    </SwipeRow>\n  ))}\n</ul>",
-  },
   'clear-list': {
     file: 'ClearList',
     use: 'A list that can be cleared in one go, like recent searches or notifications.',

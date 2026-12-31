@@ -23,7 +23,7 @@
 .clear-top button[aria-disabled='true'] { cursor: default; }
 
 /* The list keeps its height, so nothing under it jumps. */
-.clear-body { position: relative; min-height: var(--clear-height, 132px); overflow: hidden; }
+.clear-body { position: relative; min-height: var(--clear-height, 132px); overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 var(--clear-inset, 0px)); }
 .clear-body ul { margin: 0; padding: 0; list-style: none; }
 
 /* The stroke of the broom goes to the left, and takes one row after the other. */
@@ -33,8 +33,17 @@
   transition: transform 300ms cubic-bezier(0.5, 0, 0.75, 0.4) var(--wait), opacity 200ms ease calc(var(--wait) + 90ms);
   will-change: transform;
 }
-.clear-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; opacity: 0; transform: translateY(6px); pointer-events: none; }
-.clear-empty[data-on] { opacity: 0.55; transform: none; transition: opacity 240ms ease, transform 320ms var(--out); }
+.clear-list[data-back] li {
+  animation: clear-back 460ms cubic-bezier(0.22, 1.25, 0.36, 1) calc(90ms + 65ms * var(--turn)) backwards, clear-show 200ms ease calc(90ms + 65ms * var(--turn)) backwards;
+}
+@keyframes clear-back { from { transform: translateX(-34px) rotate(-1.5deg); } }
+@keyframes clear-show { from { opacity: 0; } }
+
+/* What it says when it is empty makes room first. */
+.clear-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity 120ms ease, transform 160ms ease; }
+.clear-empty[data-on] { opacity: 0.55; transform: none; animation: clear-say 320ms var(--out); }
+@keyframes clear-say { from { opacity: 0; transform: translateY(8px); } }
+.clear-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .clear-top button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
@@ -43,6 +52,8 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .clear-list[data-sweeping] li { transform: none; transition: opacity 200ms ease; }
+  .clear-list[data-back] li { animation: clear-show 200ms ease; }
   .clear-empty { transform: none; }
+  .clear-empty[data-on] { animation-name: clear-show; }
   .clear-top button:active { transform: none; filter: brightness(0.85); }
 }

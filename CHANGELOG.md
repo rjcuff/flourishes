@@ -3,7 +3,7 @@
 ## 0.9.0
 
 - 10 new icons: shredded, erased, cleared, exited, asked, blocked, printed, scanned, coded and painted. That makes 85
-- 4 new ways to delete something: `delete-button` asks once more in the same place, `hold-button` feeds the page into a shredder, `swipe-row` is thrown away with a finger, and `clear-list` sweeps a whole list away. `npx flourishes add delete-button`
+- 3 new ways to delete something: `delete-button` asks once more in the same place, `hold-button` feeds the page into a shredder, and `clear-list` sweeps a whole list away. `npx flourishes add delete-button`
 - `npx flourishes scan` suggests the new icons where they fit
 
 ## 0.8.0

@@ -145,6 +145,7 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .card-line span { color: var(--quiet); }
 
 .pieces { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; }
+.pieces > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .bench { display: grid; place-items: center; align-content: center; gap: 18px; height: 300px; padding: 20px; }
 .show .bench { height: 340px; }
 .files li { transition: opacity 200ms ease, transform 260ms var(--out), grid-template-rows 220ms; transition-delay: calc(40ms * var(--turn, 0)), calc(40ms * var(--turn, 0)), 0ms; }
@@ -161,8 +162,6 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .check :checked + svg path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 260ms var(--out) 70ms, opacity 1ms linear 70ms; }
 .check :focus-visible + svg { outline: 2px solid var(--ink); outline-offset: 2px; }
 .files { --undo-inset: 14px; width: min(340px, 100%); }
-.swipes { --swipe-back: #1e1e1e; }
-.swipes li + li { margin-top: 6px; }
 .clears { --clear-inset: 14px; --clear-height: 128px; font-size: 14px; }
 .clears li p { padding: 11px 14px; }
 .demo-wide { width: min(340px, 100%); }

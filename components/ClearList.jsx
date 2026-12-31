@@ -18,11 +18,15 @@ export function ClearList({ title, items, onClear, renderItem = (item) => item.n
   useTapBuzz(button);
   useEffect(() => { newest.current = { onClear }; });
   const isEmpty = items.length === 0;
+  // After it was empty, new rows come in one by one. At the start they are just there.
+  const [wasEmpty, setWasEmpty] = useState(isEmpty);
+  if (isEmpty && !wasEmpty) setWasEmpty(true);
 
   function sweep() {
     if (isSweeping || isEmpty) return;
     player.current.play();
     setIsSweeping(true);
+    setWasEmpty(false);
     setTimeout(() => {
       setIsSweeping(false);
       newest.current.onClear?.();
@@ -30,16 +34,17 @@ export function ClearList({ title, items, onClear, renderItem = (item) => item.n
   }
 
   return (
-    <div className="clear-list" data-sweeping={isSweeping || undefined}>
+    <div className="clear-list" data-sweeping={isSweeping || undefined} data-back={(wasEmpty && !isEmpty) || undefined}>
       <div className="clear-top">
         <span>{title}</span>
         <button ref={button} type="button" onClick={sweep} aria-disabled={isSweeping || isEmpty} aria-label={`${label} ${title}`}>{broom}{label}</button>
       </div>
       <div className="clear-body">
         <ul inert={isSweeping}>
-          {items.map((item, i) => <li key={item.id} style={{ '--wait': `${cleared.impact + STEP * Math.min(i, 8)}ms` }}>{renderItem(item)}</li>)}
+          {items.map((item, i) => <li key={item.id} style={{ '--turn': Math.min(i, 8), '--wait': `${cleared.impact + STEP * Math.min(i, 8)}ms` }}>{renderItem(item)}</li>)}
         </ul>
-        <p className="clear-empty" role="status" data-on={isEmpty || undefined}>{isEmpty ? empty : ''}</p>
+        <p className="clear-empty" aria-hidden="true" data-on={isEmpty || undefined}>{empty}</p>
+        <span className="clear-status" role="status">{isEmpty ? empty : ''}</span>
       </div>
     </div>
   );

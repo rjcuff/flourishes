@@ -20,7 +20,7 @@ Press it. You see it, you hear it, and on a phone you feel it.
 
 - **85 flourishes**, each one moment in an app: liked, saved, sent, copied, deleted, paid and more
 - **15 company logos** for sign in, connect and share buttons: Google, Apple, GitHub, Stripe and more
-- **20 components** that become your code: `npx flourishes add save-button like-button`
+- **19 components** that become your code: `npx flourishes add save-button like-button`
 - **Feel Agent** finds the buttons, waits and errors that nothing answers: `npx flourishes scan`
 - **A skill and an MCP server** for coding agents, below
 

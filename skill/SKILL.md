@@ -84,7 +84,6 @@ There is `google`, `apple`, `github`, `x`, `discord`, `figma`, `notion`, `linear
 | `copy-field` | A link, a key or a command to copy |
 | `delete-button` | Delete something important. The same button asks once more, without a dialog. `onDelete` is called after the second press |
 | `hold-button` | Delete something that never comes back, like an account. It has to be held. `onDelete` is called at the end |
-| `swipe-row` | A row that is thrown away with a finger, in a list on a phone. `name` and `onDelete` |
 | `clear-list` | A list with one button that clears all of it, like recent searches. `title`, `items` and `onClear` |
 | `undo-row` | A row that can be deleted, with a few seconds to undo it. Better than asking "are you sure?". `onDelete` is called when the time is over |
 

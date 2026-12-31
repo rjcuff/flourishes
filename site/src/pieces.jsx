@@ -12,7 +12,6 @@ import { MessageBox } from '../../components/MessageBox.jsx';
 import { PasswordField } from '../../components/PasswordField.jsx';
 import { SaveButton } from '../../components/SaveButton.jsx';
 import { StarRating } from '../../components/StarRating.jsx';
-import { SwipeRow } from '../../components/SwipeRow.jsx';
 import { Switch } from '../../components/Switch.jsx';
 import { TaskRow } from '../../components/TaskRow.jsx';
 import { TranslateText } from '../../components/TranslateText.jsx';
@@ -46,18 +45,6 @@ function Undo() {
   return (
     <ul className="files">
       {files.map((file) => <UndoRow key={file} name={file} onDelete={() => setFiles((all) => all.filter((other) => other !== file))}><p>{file}</p></UndoRow>)}
-    </ul>
-  );
-}
-
-const MAILS = ['Your lamp is on its way', 'Lunch on Thursday?', 'Photos from the lake'];
-
-function Swipe() {
-  const [mails, setMails] = useState(MAILS);
-  if (mails.length === 0) return <button type="button" className="pill" onClick={() => setMails(MAILS)}>Put the mails back</button>;
-  return (
-    <ul className="files swipes">
-      {mails.map((mail) => <SwipeRow key={mail} name={mail} onDelete={() => setMails((all) => all.filter((other) => other !== mail))}><p>{mail}</p></SwipeRow>)}
     </ul>
   );
 }
@@ -135,6 +122,5 @@ export const SHOWS = {
   'undo-row': Undo,
   'delete-button': () => <DeleteButton onDelete={() => {}} />,
   'hold-button': () => <HoldButton onDelete={() => {}} />,
-  'swipe-row': Swipe,
   'clear-list': Clear,
 };

@@ -17,7 +17,7 @@ test('an agent can list, read and scan', async () => {
   assert.deepEqual(tools.map(({ name }) => name), ['list_flourishes', 'get_flourish', 'list_components', 'get_component', 'list_logos', 'list_pro', 'get_pro', 'plan_feel', 'check_motion', 'draw_icon', 'look_at_icon', 'find_dead_spots']);
   assert.equal(JSON.parse(await call('list_flourishes')).length, 85);
   assert.match(await call('get_flourish', { name: 'liked' }), /isOn=\{isOn\}[\s\S]*flourishes\/draw/);
-  assert.equal(JSON.parse(await call('list_components')).length, 20);
+  assert.equal(JSON.parse(await call('list_components')).length, 19);
   assert.equal(JSON.parse(await call('list_logos')).logos.length, Object.keys(LOGOS).length);
   assert.match(await call('get_component', { name: 'undo-row' }), /UndoRow\.jsx[\s\S]*UndoRow\.css/);
   assert.deepEqual(Object.keys(JSON.parse(await call('list_pro')).parts), ['glass', 'arcade', 'checkout', 'onboarding', 'upload-flow', 'streak-counter', 'level-up', 'reward-reveal', 'motion', 'pro-skill']);
