@@ -2,6 +2,7 @@
   --pro-pay-out: cubic-bezier(0.23, 1, 0.32, 1);
   /* A spring that stops where it should. It is there after half of the time. */
   --pro-pay-settle: linear(0, 0.04 4%, 0.2 10%, 0.42 17%, 0.64 25.5%, 0.8 34.5%, 0.91 44%, 0.965 54%, 0.99 65%, 1);
+  --stage-height: 280px;
   position: relative;
   box-sizing: border-box;
   width: 100%;
@@ -19,7 +20,7 @@
 .pro-pay * { box-sizing: border-box; }
 
 /* The order and the receipt are both always there, in the same place, so the height never changes. */
-.pro-pay-stage { position: relative; height: 240px; container-type: inline-size; }
+.pro-pay-stage { position: relative; height: var(--stage-height); container-type: inline-size; }
 .pro-pay-order,
 .pro-pay-receipt {
   position: absolute;
@@ -38,24 +39,24 @@
 .pro-pay-order[data-off] { transform: translateY(-8px); }
 .pro-pay-receipt[data-off] { transform: translateY(8px); }
 
-.pro-pay-picture { display: grid; place-items: center; height: 140px; border-radius: 14px; background: #242424; }
+.pro-pay-picture { display: grid; place-items: center; height: calc(var(--stage-height) - 100px); border-radius: 14px; background: #242424; }
 .pro-pay-picture svg { display: block; }
 .pro-pay-item { display: flex; justify-content: space-between; margin: 16px 0 12px; padding: 0 2px; font-size: 17px; line-height: 24px; font-weight: 600; }
 .pro-pay-method { display: flex; align-items: center; height: 48px; padding-left: 48px; border-radius: 14px; background: #242424; color: #b8b8b8; font-variant-numeric: tabular-nums; }
 
-.pro-pay-receipt { padding-top: 126px; text-align: center; }
+.pro-pay-receipt { padding-top: calc(var(--stage-height) / 2 + 6px); text-align: center; }
 .pro-pay-title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; }
 .pro-pay-note { margin: 4px 0 0; color: #b8b8b8; font-variant-numeric: tabular-nums; }
 
 /* One icon. It is the card in the row, and the same card comes to the middle when it is paid. */
 .pro-pay-icon {
   position: absolute;
-  top: 36px;
+  top: calc(var(--stage-height) / 2 - 84px);
   left: calc(50% - 48px);
   width: 96px;
   height: 96px;
   pointer-events: none;
-  transform: translate(calc(26px - 50cqi), 132px) scale(0.27);
+  transform: translate(calc(26px - 50cqi), calc(var(--stage-height) / 2 + 12px)) scale(0.27);
   transition: transform 420ms var(--pro-pay-settle);
 }
 .pro-pay-icon[data-big] { transform: none; }
@@ -128,3 +129,9 @@
 
 /* The icon is a strip of pictures here, with some room around it. */
 .pro-pay-icon canvas { display: block; width: 120px; height: 120px; margin: -12px; }
+
+/* On a phone the picture is smaller, so that both cards fit on the screen. */
+@media (max-width: 760px) {
+  .pro-pay { --stage-height: 212px; }
+  .pro-pay-picture svg { width: 88px; height: 88px; }
+}

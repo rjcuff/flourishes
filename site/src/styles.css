@@ -319,7 +319,8 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .pricing > form { width: min(260px, 100%); }
 @media (max-width: 760px) {
   .boths { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .prompts { grid-template-columns: minmax(0, 320px); gap: 36px; }
+  .prompts { grid-template-columns: minmax(0, 320px); gap: 24px; margin-top: 24px; }
+  .prompts figcaption { margin-bottom: 10px; }
   /* What it is stands above what Free has. So both plans get half of the screen, and Pro stays one card. */
   .compare, .compare :is(thead, tbody) { display: block; }
   .compare tr { display: grid; grid-template: auto 1fr / 1fr 1fr; }
