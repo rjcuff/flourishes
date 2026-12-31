@@ -9,12 +9,12 @@ const HALVES = [
 
 // Play comes apart into the two bars of pause.
 export const played = {
-  name: 'played', color: '#1fb978', length: 800, impact: 30, keeps: true, toggles: true,
+  name: 'played', color: '#1fb978', length: 950, impact: 30, keeps: true, toggles: true,
   sounds: [[0, 'tap', 0.4, 0], [35, 'on', 0.7, 18]],
   draw(time, id, fill) {
     const open = during(fill, 0, 1);
-    const give = fill * hit(time - 120, 3.8, 0.34) * (1 - during(time, 500, 750));
+    const give = fill * hit(time - 120, 2.8, 0.26) * (1 - during(time, 550, 900));
     const halves = HALVES.map(([play, pause]) => `M${play.map(([x, y], i) => `${mix(x, pause[i][0], open).toFixed(2)} ${mix(y, pause[i][1], open).toFixed(2)}`).join('L')}z`);
-    return `<g ${move({ wide: 1 + 0.09 * give, high: 1 - 0.07 * give })}>${halves.map((half) => solid(half, { corner: 5 })).join('')}</g>`;
+    return `<g ${move({ wide: 1 + 0.14 * give, high: 1 - 0.12 * give, from: [32, 50] })}>${halves.map((half) => solid(half, { corner: 5 })).join('')}</g>`;
   },
 };

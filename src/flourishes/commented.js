@@ -9,10 +9,10 @@ export const commented = {
   sounds: [[125, 'pop', 0.9, 18], [240, 'key', 0.35, 10], [370, 'key', 0.45, 10]],
   draw(time, id) {
     const duck = during(time, 0, 100, 'out');
-    const size = time < 100 ? 1 - 0.1 * duck : 0.9 + 0.1 * spring(time - 100, 3, 0.45);
+    const size = time < 100 ? 1 - 0.17 * duck : 0.83 + 0.17 * spring(time - 100, 2.3, 0.32);
     const clear = 1 - during(time, 0, 90, 'out');
     const first = time < 130 ? clear : during(time, 230, 400, 'out');
     const second = time < 130 ? clear : during(time, 360, 500, 'out');
-    return `<g ${move({ wide: size, y: -1.5 * hop(time, 100, 190, 380), from: [20, 52] })}>${cut(id, solid(BUBBLE), line('M21.5 23.5h21', { draw: first }) + line('M21.5 33h12', { draw: second }))}</g>`;
+    return `<g ${move({ wide: size, turn: -7 * hop(time, 100, 210, 460), from: [20, 52] })}>${cut(id, solid(BUBBLE), line('M21.5 23.5h21', { draw: first }) + line('M21.5 33h12', { draw: second }))}</g>`;
   },
 };

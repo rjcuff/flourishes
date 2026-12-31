@@ -15,7 +15,7 @@ const call = async (name, args = {}) => (await client.callTool({ name, arguments
 test('an agent can list, read and scan', async () => {
   const { tools } = await client.listTools();
   assert.deepEqual(tools.map(({ name }) => name), ['list_flourishes', 'get_flourish', 'list_components', 'get_component', 'list_logos', 'list_pro', 'get_pro', 'plan_feel', 'check_motion', 'draw_icon', 'look_at_icon', 'find_dead_spots']);
-  assert.equal(JSON.parse(await call('list_flourishes')).length, 57);
+  assert.equal(JSON.parse(await call('list_flourishes')).length, 77);
   assert.match(await call('get_flourish', { name: 'liked' }), /isOn=\{isOn\}[\s\S]*flourishes\/draw/);
   assert.equal(JSON.parse(await call('list_components')).length, 16);
   assert.equal(JSON.parse(await call('list_logos')).logos.length, Object.keys(LOGOS).length);

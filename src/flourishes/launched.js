@@ -9,7 +9,7 @@ export const launched = {
     const crouch = during(time, 0, 120, 'out') - during(time, 120, 170, 'in');
     const isGone = time >= 330;
     const home = clamp(spring(time - 420, 1.9, 0.8));
-    const y = isGone ? mix(26, 0, home) : 4 * crouch - 46 * during(time, 125, 330, 'in');
+    const y = isGone ? mix(26, 0, home) : 7 * crouch - 46 * during(time, 125, 330, 'in');
     const seen = isGone ? during(time, 420, 540, 'out') : 1 - during(time, 230, 320, 'linear');
     const fire = isGone ? home : 1 - 0.4 * crouch + 0.7 * during(time, 120, 200, 'out');
     return `<g opacity="${seen}" ${move({ turn: 45 })}><g ${move({ y, x: time < 130 ? 0.8 * hit(time, 12, 0.02) : 0 })}>

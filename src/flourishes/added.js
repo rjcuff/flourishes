@@ -10,10 +10,10 @@ export const added = {
   draw(time, id) {
     const falling = time > 228 ? 0 : time; // once it is in, it waits above for the next time
     const fall = during(falling, 60, 230, 'in');
-    const dip = hop(time, 220, 280, 480);
-    const late = hop(time, 250, 330, 560);
-    return `<g ${move({ y: 2.5 * late })}>${line('M23 22v-3.5a9 9 0 0 1 18 0V22')}</g>
+    const dip = hop(time, 220, 285, 540);
+    const late = hop(time, 260, 350, 640);
+    return `<g ${move({ y: 5 * late })}>${line('M23 22v-3.5a9 9 0 0 1 18 0V22')}</g>
       <g ${move({ y: mix(-4, 32, fall) })} opacity="${during(falling, 10, 90, 'out')}">${solid(circle(32, 0, 5.5))}</g>
-      <g ${move({ y: 2 * dip, wide: 1 + 0.025 * dip, high: 1 - 0.035 * dip, from: [32, 56] })}>${cut(id, solid(BAG), line(`M24 31c0 ${10 + 3 * dip} 16 ${10 + 3 * dip} 16 0`))}</g>`;
+      <g ${move({ y: dip, wide: 1 + 0.08 * dip, high: 1 - 0.1 * dip, from: [32, 56] })}>${cut(id, solid(BAG), line(`M24 31c0 ${10 + 5 * dip} 16 ${10 + 5 * dip} 16 0`))}</g>`;
   },
 };

@@ -15,6 +15,6 @@ export const published = {
   draw(time, id) {
     const turn = time >= 1150 ? 0 : Math.PI * during(time, 0, 1150, 'out'); // half a turn looks like none
     const lines = [-3, -1, 1, 3].map((quarter) => drawLine((quarter * Math.PI) / 4 + turn)).join('');
-    return `<g ${move({ wide: 1 + 0.04 * hop(time, 0, 180, 460) })}>${cut(id, solid(circle(32, 32, 22)), `${line('M8 32h48', { width: 4 })}${lines}`)}</g>`;
+    return `<g ${move({ wide: 1 + 0.08 * hop(time, 0, 180, 520), turn: 12 * hop(time, 0, 260, 900) })}>${cut(id, solid(circle(32, 32, 22)), `${line('M8 32h48', { width: 4 })}${lines}`)}</g>`;
   },
 };

@@ -11,6 +11,6 @@ export const uploaded = {
     const duck = during(time, 0, 90, 'out') - during(time, 90, 140, 'in');
     const arrow = time < 260 ? 2.5 * duck - 38 * during(time, 95, 255, 'in') : mix(28, 0, spring(time - 270, 2.4, 0.75));
     const lift = during(time, 130, 200, 'out') * (1 - during(time, 200, 460));
-    return `<g ${move({ y: 1.5 * duck - 2.5 * lift })}>${cut(id, solid(CLOUD), `<g transform="translate(0 ${arrow.toFixed(2)})">${line('M32 42V27M25 33.5l7-7 7 7')}</g>`)}</g>`;
+    return `<g ${move({ y: 1.5 * duck - 6 * lift, wide: 1 - 0.04 * lift, high: 1 + 0.06 * lift, from: [32, 50] })}>${cut(id, solid(CLOUD), `<g transform="translate(0 ${arrow.toFixed(2)})">${line('M32 42V27M25 33.5l7-7 7 7')}</g>`)}</g>`;
   },
 };

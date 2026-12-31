@@ -11,9 +11,9 @@ export const archived = {
     const open = during(time, 0, 110, 'out') * (1 - during(time, 235, 330, 'in'));
     const inside = time > 250 ? 0 : during(time, 70, 245, 'in');
     const seen = time > 250 ? 0 : during(time, 40, 100, 'out');
-    const dip = hop(time, 328, 370, 520);
+    const dip = hop(time, 328, 380, 580);
     return `<g opacity="${TONE * seen}" ${move({ y: mix(-10, 16, inside) })}>${solid(box(22, 6, 20, 20, 4))}</g>
-      <g ${move({ y: 1.8 * dip })}>${cut(id, solid(BIN), line('M26.5 39h11'))}
-      <g ${move({ y: -8 * open, turn: -9 * open, from: [14, 20] })}>${solid(box(9, 13, 46, 12, 4.5))}</g></g>`;
+      <g ${move({ y: 0.6 * dip, wide: 1 + 0.06 * dip, high: 1 - 0.1 * dip, from: [32, 54] })}>${cut(id, solid(BIN), line('M26.5 39h11'))}
+      <g ${move({ y: -9 * open, turn: -17 * open, from: [14, 20] })}>${solid(box(9, 13, 46, 12, 4.5))}</g></g>`;
   },
 };

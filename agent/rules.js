@@ -41,6 +41,17 @@ const MOMENTS = [
   ['approved', /\bthumbs up\b|^(approve|helpful)$/i],
   ['called', /^call( |$)/i],
   ['adjusted', /^(open )?settings$/i],
+  ['home', /^(go )?home$/i],
+  ['welcomed', /^(my |view )?(profile|account)$/i],
+  ['entered', /^(sign|log) in$/i],
+  ['shipped', /\btrack (my |your )?(order|package|delivery)\b/i],
+  ['charged', /\b(add|buy) credits\b/i],
+  ['linked', /\b(add|insert) (a )?link\b/i],
+  ['tagged', /\badd (a )?tag\b/i],
+  ['explored', /^(explore|discover)$/i],
+  ['read', /^read (more|the docs)$/i],
+  ['grown', /^(analytics|statistics|stats)$/i],
+  ['flagged', /^report( |$)/i],
 ];
 const TELLS = /toast|notify|notif|snackbar|alert|message\.|enqueue|^on(Error|Success|Copy|Copied)|captureException|dispatch|navigate|push$|replace$|redirect|play$|haptic|vibrate/i;
 const SETS = /(^|\.)(set[A-Z]\w*|setState)$/;

@@ -9,10 +9,10 @@ export const hidden = {
   name: 'hidden', color: '#93a0b8', length: 900, impact: 110, keeps: true, toggles: true,
   sounds: [[0, 'tap', 0.4, 10], [105, 'close', 0.8, 14]],
   draw(time, id, fill) {
-    const blink = hop(time, 0, 110, 300);
+    const blink = hop(time, 0, 110, 280);
     const draw = during(fill, 0.1, 1, 'out');
     // The line needs a little air around it, so it cuts the eye first.
     return `<mask id="${id}-air" maskUnits="userSpaceOnUse" x="0" y="0" width="64" height="64"><path d="M0 0h64v64H0z" fill="#fff"/><g color="#000">${line(SLASH, { width: 14, draw })}</g></mask>
-      <g mask="url(#${id}-air)"><g ${move({ high: 1 - 0.75 * blink })}>${cut(id, solid(EYE, { corner: 5 }), solid(circle(32, 32, 9)))}${solid(circle(32, 32, 4.5))}</g></g>${line(SLASH, { draw })}`;
+      <g mask="url(#${id}-air)"><g ${move({ high: 1 - 0.85 * blink + 0.1 * hop(time, 250, 340, 560), wide: 1 + 0.06 * blink })}>${cut(id, solid(EYE, { corner: 5 }), solid(circle(32, 32, 9)))}${solid(circle(32, 32, 4.5))}</g></g>${line(SLASH, { draw })}`;
   },
 };

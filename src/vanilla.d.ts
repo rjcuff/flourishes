@@ -114,6 +114,26 @@ export const approved: FlourishData;
 export const silenced: FlourishData;
 export const warned: FlourishData;
 export const celebrated: FlourishData;
+export const home: FlourishData;
+export const welcomed: FlourishData;
+export const entered: FlourishData;
+export const inspired: FlourishData;
+export const shipped: FlourishData;
+export const brewed: FlourishData;
+export const charged: FlourishData;
+export const guarded: FlourishData;
+export const linked: FlourishData;
+export const tagged: FlourishData;
+export const explored: FlourishData;
+export const waited: FlourishData;
+export const read: FlourishData;
+export const grown: FlourishData;
+export const flagged: FlourishData;
+export const tuned: FlourishData;
+export const automated: FlourishData;
+export const vanished: FlourishData;
+export const filed: FlourishData;
+export const online: FlourishData;
 
 export interface PlayOptions { until?: Promise<unknown>; isQuiet?: boolean }
 

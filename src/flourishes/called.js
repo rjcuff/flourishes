@@ -9,10 +9,10 @@ export const called = {
   name: 'called', color: '#33c25e', length: 1150, impact: 60,
   sounds: [[55, 'notify', 0.7, [20, 50, 20, 50, 20]], [330, 'notify', 0.5, 0]],
   draw(time) {
-    const ring = hit(time, 7, 0.07) * (1 - during(time, 260, 620));
+    const ring = hit(time, 6, 0.06) * (1 - during(time, 260, 760));
     const near = time < 60 ? 1 - during(time, 0, 60) : during(time, 80, 260, 'out');
     const far = time < 60 ? 1 - during(time, 0, 60) : during(time, 180, 380, 'out');
-    return `<g ${move({ turn: 7 * ring, from: [28, 36] })}><g ${move({ x: -1.5, y: 1.5, turn: -135 })}>${solid(HANDSET)}</g></g>
+    return `<g ${move({ turn: 13 * ring, from: [28, 36] })}><g ${move({ x: -1.5, y: 1.5, turn: -135 })}>${solid(HANDSET)}</g></g>
       ${line('M37.5 20a8.5 8.5 0 0 1 6.5 6.5', { draw: near })}${line('M39.5 10a18.5 18.5 0 0 1 14.5 14.5', { draw: far })}`;
   },
 };

@@ -11,9 +11,9 @@ export const lit = {
   draw(time, id) {
     const calm = 1 - during(time, 700, 1200, 'linear');
     const low = during(time, 0, 125, 'out');
-    const up = time < 125 ? 1 - 0.18 * low : 0.82 + 0.18 * spring(time - 125, 2.8, 0.36);
+    const up = time < 125 ? 1 - 0.2 * low : 0.8 + 0.2 * spring(time - 125, 2.1, 0.26);
     const sway = hit(time - 125, 2.4, 0.16) * calm;
     const late = hit(time - 195, 2.4, 0.16) * calm;
-    return `<g ${move({ turn: 5 * sway, wide: 1 + 0.5 * (1 - up), high: up, from: [32, 55] })}>${cut(id, solid(FLAME), `<g ${move({ turn: -9 * late, high: 1 + 0.12 * late, from: [32, 52] })}>${solid(INSIDE)}</g>`)}</g>`;
+    return `<g ${move({ turn: 9 * sway, wide: 1 + 0.5 * (1 - up), high: up, from: [32, 55] })}>${cut(id, solid(FLAME), `<g ${move({ turn: -15 * late, high: 1 + 0.2 * late, from: [32, 52] })}>${solid(INSIDE)}</g>`)}</g>`;
   },
 };
