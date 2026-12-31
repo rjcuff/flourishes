@@ -7,6 +7,7 @@ import { move } from './shapes.js';
 const MIX_TIME = 90; // ms. How long an interrupted flourish takes to join the new one
 const FILL_TIME = 170; // ms. How fast an icon gets its color, from the hit on
 const DRAIN_TIME = 240; // ms. And how fast it loses it
+const DOWN_TIME = 70; // ms. The shortest press, so that a quick tap is seen as well
 const CATCH_UP = 2.4; // once the answer is in, nobody should wait for the loop to end
 
 const easeOut = (share) => 1 - (1 - share) ** 3;
@@ -52,6 +53,8 @@ export function createPlayer(svg, flourish, { id, isOn = false, hasSound = true,
   let press = 0; // from 0 to 1, and a little past both
   let pressSpeed = 0;
   let isPressed = false;
+  let pressedAt = 0;
+  let isLeaving = false; // the finger is gone, and the press is still too short
   let frame = 0;
   let last = 0;
   let speed = 1;
@@ -59,7 +62,8 @@ export function createPlayer(svg, flourish, { id, isOn = false, hasSound = true,
   function show() {
     const now = drawFlourish(act, time, id, fill);
     drawing = run?.from && run.age < MIX_TIME ? mixDrawings(run.from, now, run.age / MIX_TIME) : now;
-    const squash = move({ wide: 1 - 0.07 * press });
+    // It sits on something: a press makes it lower and wider, and it springs up a little taller. A logo keeps its shape.
+    const squash = move(flourish.isLogo ? { wide: 1 - 0.07 * press } : { wide: 1 + 0.05 * press, high: 1 - 0.15 * press, from: [32, 57] });
     const picture = `<g ${squash}>${drawing}</g>`;
     if (picture !== shown) putDrawing(svg, shown, picture);
     shown = picture;
@@ -92,8 +96,9 @@ export function createPlayer(svg, flourish, { id, isOn = false, hasSound = true,
 
   // Follows the finger, so it can turn around at any moment.
   function movePress(step) {
+    if (isLeaving && last - pressedAt >= DOWN_TIME) { isPressed = false; isLeaving = false; }
     const target = isPressed ? 1 : 0;
-    const [pull, grip] = isPressed ? [1500, 62] : [700, 42];
+    const [pull, grip] = isPressed ? [1500, 62] : [560, 25];
     for (let left = step; left > 0; left -= 4) {
       const t = Math.min(4, left) / 1000;
       pressSpeed += ((target - press) * pull - pressSpeed * grip) * t;
@@ -115,7 +120,7 @@ export function createPlayer(svg, flourish, { id, isOn = false, hasSound = true,
     if (fill !== wantsFill) moveFill(step);
     movePress(step);
     show();
-    const isBusy = run || fill !== wantsFill || pressSpeed !== 0 || press !== (isPressed ? 1 : 0);
+    const isBusy = run || fill !== wantsFill || pressSpeed !== 0 || press !== (isPressed ? 1 : 0) || isLeaving;
     frame = isBusy ? requestAnimationFrame(tick) : 0;
   }
 
@@ -179,9 +184,9 @@ export function createPlayer(svg, flourish, { id, isOn = false, hasSound = true,
     // Down for as long as a finger is.
     press() {
       if (hasSound) prepareSounds(flourish.sounds.map(([, cue]) => cue));
-      if (!wantsLessMotion()) { isPressed = true; wake(); }
+      if (!wantsLessMotion()) { isPressed = true; isLeaving = false; pressedAt = performance.now(); wake(); }
     },
-    release() { if (isPressed) { isPressed = false; wake(); } },
+    release() { if (isPressed) { isLeaving = true; wake(); } },
     // Shows one exact time, without sound.
     seek(newTime) { run = null; time = clamp(newTime, 0, flourish.length); show(); },
     stop() { cancelAnimationFrame(frame); frame = 0; run = null; },
