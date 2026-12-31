@@ -4,6 +4,8 @@ import { NAME, REPOSITORY } from '../project.js';
 import { GitHub } from './Logo.jsx';
 
 const KEY = 'flourishes-star';
+const COUNT_KEY = 'flourishes-stars';
+const FRESH_TIME = 10 * 60 * 1000; // ms. GitHub answers 60 times an hour for everyone on one network, so not on every page
 const WATCH_TIME = 650; // ms. The star turns and lights up, and then GitHub opens. Safari blocks a new tab after 1000
 const API = REPOSITORY.replace('github.com/', 'api.github.com/repos/');
 const shorten = (count) => (count < 1000 ? String(count) : `${(Math.floor(count / 100) / 10)}k`);
@@ -12,10 +14,15 @@ const shorten = (count) => (count < 1000 ? String(count) : `${(Math.floor(count 
 const wasPressed = () => { try { return localStorage.getItem(KEY) !== null; } catch { return false; } };
 const remember = () => { try { localStorage.setItem(KEY, 'pressed'); } catch { /* see above */ } };
 
+const getKept = () => { try { return JSON.parse(localStorage.getItem(COUNT_KEY)); } catch { return null; } };
+const keep = (count) => { try { localStorage.setItem(COUNT_KEY, JSON.stringify({ count, at: Date.now() })); } catch { /* see above */ } };
+
 async function getStars(options) {
   const response = await fetch(API, options);
   const { stargazers_count: count } = response.ok ? await response.json() : {};
-  return Number.isInteger(count) ? count : null;
+  if (!Number.isInteger(count)) return null;
+  keep(count);
+  return count;
 }
 
 function Star({ isOn, onPress, children }) {
@@ -45,7 +52,11 @@ export function StarButton() {
 
   useEffect(() => {
     setIsRemembered(wasPressed());
-    getStars().then(setStars, () => setStars(null));
+    // The last number stays when GitHub does not answer.
+    const kept = getKept();
+    if (Number.isInteger(kept?.count)) setStars(kept.count);
+    if (Date.now() - kept?.at < FRESH_TIME) return;
+    getStars().catch(() => null).then((count) => setStars(count ?? kept?.count ?? null));
   }, []);
 
   // Who comes back from GitHub may have given one.
