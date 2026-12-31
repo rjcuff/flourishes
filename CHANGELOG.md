@@ -1,5 +1,13 @@
 # Changes
 
+## 0.8.0
+
+- Every icon has weight now: it dips before the hit, squashes from its base, and small parts follow a little late. Same look, still one color
+- `mailed` opens and shows its letter, `deleted` swallows a ball of paper, and a star jumps out of `gifted`
+- 18 new icons: home, welcomed, entered, inspired, shipped, brewed, charged, guarded, linked, tagged, explored, waited, read, grown, flagged, tuned, filed and online. That makes 75
+- `weigh` and `squash` in `flourishes/draw` give your own icons the same weight
+- `npx flourishes scan` suggests the new icons where they fit
+
 ## 0.7.0
 
 - Pro: four new tools for your agent, in the MCP server and as `npx flourishes pro`. They run on your computer, and your code stays there

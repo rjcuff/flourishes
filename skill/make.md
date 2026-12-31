@@ -13,7 +13,7 @@ Say it in one sentence first: "It lifts, drops into place, and the color runs do
 1. Flat and quiet. Filled, rounded shapes in `currentColor`, with holes cut out by `cut()`, and `TONE` for the quieter part. No gradients, shadows or thickness. It has to be clear at 24 pixels.
 2. Color is the news. The icon has the color of the text until the hit, and then turns into its own. The player does that, so never write a color in `draw`.
 3. Small moves. 2 to 6 units out of 64, 3 to 10 percent in size, 5 to 12 degrees. Let `spring()` settle with one small overshoot at most, so a grip of 0.4 or more.
-4. One part leads. The others follow it 40 to 100 ms later, and smaller.
+4. One part leads. The others follow it 40 to 100 ms later, and smaller. `<g ${move(weigh(time, { hit: 145 }))}>` around everything gives it weight: it dips, hits and springs back up from its base.
 5. The first move starts at 0, because it answers the press. It goes a little the other way first.
 6. Falling is `during(..., 'in')`, arriving is `'out'`, and `hop()` goes up and comes down.
 7. Lines are drawn, with `draw` from 0 to 1. Things that leave travel in a curve.

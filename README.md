@@ -1,6 +1,6 @@
 # Flourishes
 
-Make your app feel as good as it looks. Icons, sounds and haptics that move together, ready to drop into your app.
+Make your app feel as good as it looks. Icons, sounds and haptics that add some life to your app. Fun, and still practical.
 
 ```sh
 npm install flourishes
