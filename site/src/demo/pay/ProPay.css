@@ -1,0 +1,130 @@
+.pro-pay {
+  --pro-pay-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* A spring that stops where it should. It is there after half of the time. */
+  --pro-pay-settle: linear(0, 0.04 4%, 0.2 10%, 0.42 17%, 0.64 25.5%, 0.8 34.5%, 0.91 44%, 0.965 54%, 0.99 65%, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  padding: 20px;
+  border-radius: 24px;
+  background: #1a1a1a;
+  color: #f2f2f2;
+  font: inherit;
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 20px;
+  text-align: left;
+}
+.pro-pay * { box-sizing: border-box; }
+
+/* The order and the receipt are both always there, in the same place, so the height never changes. */
+.pro-pay-stage { position: relative; height: 240px; container-type: inline-size; }
+.pro-pay-order,
+.pro-pay-receipt {
+  position: absolute;
+  inset: 0;
+  transition: opacity 160ms ease, transform 320ms var(--pro-pay-settle);
+  will-change: transform, opacity;
+}
+/* It waits until the receipt has left, so two texts are never on top of each other. */
+.pro-pay-order { transition-delay: 110ms; }
+.pro-pay-order[data-off],
+.pro-pay-receipt[data-off] {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 150ms ease, transform 150ms var(--pro-pay-out), visibility 0s 150ms;
+}
+.pro-pay-order[data-off] { transform: translateY(-8px); }
+.pro-pay-receipt[data-off] { transform: translateY(8px); }
+
+.pro-pay-picture { display: grid; place-items: center; height: 140px; border-radius: 14px; background: #242424; }
+.pro-pay-picture svg { display: block; }
+.pro-pay-item { display: flex; justify-content: space-between; margin: 16px 0 12px; padding: 0 2px; font-size: 17px; line-height: 24px; font-weight: 600; }
+.pro-pay-method { display: flex; align-items: center; height: 48px; padding-left: 48px; border-radius: 14px; background: #242424; color: #b8b8b8; font-variant-numeric: tabular-nums; }
+
+.pro-pay-receipt { padding-top: 126px; text-align: center; }
+.pro-pay-title { margin: 0; font-size: 22px; line-height: 28px; font-weight: 600; }
+.pro-pay-note { margin: 4px 0 0; color: #b8b8b8; font-variant-numeric: tabular-nums; }
+
+/* One icon. It is the card in the row, and the same card comes to the middle when it is paid. */
+.pro-pay-icon {
+  position: absolute;
+  top: 36px;
+  left: calc(50% - 48px);
+  width: 96px;
+  height: 96px;
+  pointer-events: none;
+  transform: translate(calc(26px - 50cqi), 132px) scale(0.27);
+  transition: transform 420ms var(--pro-pay-settle);
+}
+.pro-pay-icon[data-big] { transform: none; }
+
+.pro-pay-button {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 48px;
+  margin: 16px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #f2f2f2;
+  color: #141414;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: scale 160ms var(--pro-pay-out), background-color 160ms ease;
+  will-change: scale;
+}
+.pro-pay-button[data-quiet] { background: #2a2a2a; }
+.pro-pay-button[aria-disabled] { cursor: default; }
+.pro-pay-button:active:not([aria-disabled]) { scale: 0.97; }
+.pro-pay-button:focus-visible { outline: 2px solid #f2f2f2; outline-offset: 3px; }
+@media (hover: hover) {
+  .pro-pay-button:hover:not([aria-disabled]) { background: #fff; }
+  .pro-pay-button[data-quiet]:hover { background: #323232; }
+}
+
+/* All the words lie on top of each other. Those before go up, those after come from below. */
+.pro-pay-label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  transition: opacity 160ms ease 70ms, transform 320ms var(--pro-pay-settle) 70ms;
+  will-change: transform, opacity;
+}
+.pro-pay-label:last-child { color: #f2f2f2; }
+.pro-pay-label[data-off] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 110ms ease, transform 140ms var(--pro-pay-out), visibility 0s 140ms;
+}
+.pro-pay-label[data-off='before'] { transform: translateY(-12px); }
+
+.pro-pay-dots { display: inline-flex; gap: 4px; margin-left: 8px; }
+.pro-pay-dots i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; animation: pro-pay-wait 900ms ease-in-out infinite; }
+.pro-pay-dots i:nth-child(2) { animation-delay: 150ms; }
+.pro-pay-dots i:nth-child(3) { animation-delay: 300ms; }
+.pro-pay-label[data-off] i { animation-play-state: paused; }
+@keyframes pro-pay-wait { 0%, 70%, 100% { opacity: 0.25; } 35% { opacity: 1; } }
+
+.pro-pay-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Less motion: it still fades and still answers, but nothing travels. */
+@media (prefers-reduced-motion: reduce) {
+  .pro-pay-order[data-off],
+  .pro-pay-receipt[data-off],
+  .pro-pay-label[data-off] { transform: none; }
+  .pro-pay-icon { transition: none; }
+  .pro-pay-icon[data-big] { color: #2ebd63; }
+  .pro-pay-button:active:not([aria-disabled]) { scale: none; opacity: 0.8; }
+  .pro-pay-dots i { animation: none; opacity: 0.6; }
+}
+
+/* The icon is a strip of pictures here, with some room around it. */
+.pro-pay-icon canvas { display: block; width: 120px; height: 120px; margin: -12px; }

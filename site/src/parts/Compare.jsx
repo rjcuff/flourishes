@@ -16,7 +16,7 @@ const STEP = 60; // ms between two icons when all of them change
 const wantsLessMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // Calls onChange(isVisible) when it comes into view, and when it leaves.
-function useInView(ref, onChange, options) {
+export function useInView(ref, onChange, options) {
   const newest = useRef(onChange);
   useEffect(() => { newest.current = onChange; });
   useEffect(() => {
@@ -27,7 +27,7 @@ function useInView(ref, onChange, options) {
 }
 
 // The sound of one icon from Pro, ready for playSound(`glass-${name}`).
-async function loadSound(pack, name) {
+export async function loadSound(pack, name) {
   const { loudness, buzz, starts } = PACKS[pack].icons[name];
   const file = await fetch(`${PACKS[pack].files}${name}.mp3`).then((answer) => answer.arrayBuffer());
   const Context = window.OfflineAudioContext ?? window.webkitOfflineAudioContext;

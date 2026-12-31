@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { BuyButton, PlanPicker, Price } from '../parts/Plan.jsx';
 import { Compare, TwoFeels } from '../parts/Compare.jsx';
+import { Prompts } from '../parts/Prompts.jsx';
 import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
 
@@ -40,6 +41,7 @@ export default function Pricing() {
       </div>
       <p className="note have-pro">Already have Pro? <a href="/account">Go to your account</a></p>
       <TwoFeels />
+      <Prompts />
       <Compare />
       <BuyButton plan={plan}>Get Pro</BuyButton>
       <dl className="questions">{QUESTIONS.map(([question, answer]) => <div key={question}><dt>{question}</dt><dd>{answer}</dd></div>)}</dl>
