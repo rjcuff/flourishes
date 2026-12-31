@@ -68,8 +68,6 @@ export const LIBRARY = [
   { name: 'grown', title: 'Grown', about: 'Ducks, then shoots up one by one', group: 'Actions' },
   { name: 'flagged', title: 'Flagged', about: 'A gust of wind runs through', group: 'Actions' },
   { name: 'tuned', title: 'Tuned', about: 'Dances left, then right', group: 'Actions' },
-  { name: 'automated', title: 'Automated', about: 'Tilts its head, and blinks', group: 'Actions' },
-  { name: 'vanished', title: 'Vanished', about: 'Fades, and comes back', group: 'Actions' },
   { name: 'filed', title: 'Filed', about: 'A page peeks out', group: 'Actions' },
   { name: 'online', title: 'Online', about: 'A hop, and the waves go out', group: 'Actions' },
   { name: 'loading', title: 'Loading', about: 'Goes round until it knows', group: 'Status' },

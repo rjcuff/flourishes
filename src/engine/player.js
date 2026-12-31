@@ -63,7 +63,7 @@ export function createPlayer(svg, flourish, { id, isOn = false, hasSound = true,
     const now = drawFlourish(act, time, id, fill);
     drawing = run?.from && run.age < MIX_TIME ? mixDrawings(run.from, now, run.age / MIX_TIME) : now;
     // It sits on something: a press makes it lower and wider, and it springs up a little taller. A logo keeps its shape.
-    const squash = move(flourish.isLogo ? { wide: 1 - 0.07 * press } : { wide: 1 + 0.05 * press, high: 1 - 0.15 * press, from: [32, 57] });
+    const squash = move(flourish.isLogo ? { wide: 1 - 0.07 * press } : { wide: 1 + 0.05 * press, high: 1 - 0.07 * press, from: [32, 57] });
     const picture = `<g ${squash}>${drawing}</g>`;
     if (picture !== shown) putDrawing(svg, shown, picture);
     shown = picture;

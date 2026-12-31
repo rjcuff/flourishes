@@ -130,8 +130,6 @@ export const read: FlourishData;
 export const grown: FlourishData;
 export const flagged: FlourishData;
 export const tuned: FlourishData;
-export const automated: FlourishData;
-export const vanished: FlourishData;
 export const filed: FlourishData;
 export const online: FlourishData;
 

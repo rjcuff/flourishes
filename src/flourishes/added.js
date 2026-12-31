@@ -1,23 +1,19 @@
-import { during, hit, hop, mix } from '../engine/motion.js';
-import { cut, line, move, solid, squash, tint } from '../engine/shapes.js';
+import { during, hop, mix } from '../engine/motion.js';
+import { circle, cut, line, move, solid } from '../engine/shapes.js';
 
-const BAG = 'M16.5 24h31a4 4 0 0 1 4 3.7l1.5 20.8a6 6 0 0 1-6 6.5H17a6 6 0 0 1-6-6.5l1.5-20.8a4 4 0 0 1 4-3.7z';
-const APPLE = 'M0-5.5c2-2 8.5-1.8 8.5 4C8.5 4 5 8 2.5 8 1.2 8 1 7.3 0 7.3S-1.2 8-2.5 8C-5 8-8.5 4-8.5-1.5c0-5.8 6.5-6 8.5-4z';
+const BAG = 'M18 22h28a5 5 0 0 1 5 4.6l1.7 22.6a6 6 0 0 1-6 6.4H17.3a6 6 0 0 1-6-6.4L13 26.6a5 5 0 0 1 5-4.6z';
 
-// An apple falls into the bag. The bag gets short and fat, and its handle swings after it.
+// Something drops into the bag. The bag dips, and its handle follows a moment later.
 export const added = {
-  name: 'added', color: '#f761a1', length: 1300, impact: 40,
-  sounds: [[30, 'pick', 0.5, 10], [295, 'drop', 0.9, 24]],
-  draw(time, id, fill) {
-    const calm = 1 - during(time, 750, 1250, 'linear');
-    const isFalling = time > 0 && time < 305;
-    const fall = isFalling ? during(time, 30, 300, 'in') : 0;
-    const gulp = -0.07 * hop(time, 20, 160, 290) + 0.15 * hop(time, 295, 355, 480) - 0.08 * hop(time, 420, 530, 670) + 0.05 * hop(time, 640, 710, 850);
-    const swing = hit(time - 320, 2.6, 0.2) * calm;
-    const apple = { x: 32 + 1.5 * Math.sin(5 * fall), y: mix(-10, 38, fall), turn: mix(-50, 25, fall), from: [0, 0] };
-    const smile = `M23.5 33.5c0 ${(10 + 30 * Math.max(0, gulp)).toFixed(2)} 17 ${(10 + 30 * Math.max(0, gulp)).toFixed(2)} 17 0`;
-    return `<g ${move(squash(gulp))}><g ${move({ y: 14 * Math.max(0, gulp), turn: 9 * swing, from: [32, 26] })}>${line('M22.5 26v-6.5a9.5 9.5 0 0 1 19 0V26', { width: 5, color: tint('#c93a78', fill) })}</g></g>
-      <g opacity="${isFalling ? Math.min(1, time / 50).toFixed(2) : 0}"><g ${move(apple)}>${solid(APPLE, { color: '#ff4b4b' })}${line('M.5-6.5C.5-9 1.5-10.5 3.5-11', { width: 2.4, color: '#38b26a' })}</g></g>
-      <g ${move({ ...squash(gulp), turn: 3 * swing })}>${cut(id, solid(BAG), line(smile, { width: 4.5 }))}<g opacity="${fill.toFixed(2)}">${line(smile, { width: 4.5, color: '#fff' })}</g></g>`;
+  name: 'added', color: '#f761a1', length: 1050, impact: 230,
+  sounds: [[0, 'pick', 0.5, 10], [225, 'drop', 0.9, 24]],
+  draw(time, id) {
+    const falling = time > 228 ? 0 : time; // once it is in, it waits above for the next time
+    const fall = during(falling, 60, 230, 'in');
+    const dip = hop(time, 220, 285, 540);
+    const late = hop(time, 260, 350, 640);
+    return `<g ${move({ y: 5 * late })}>${line('M23 22v-3.5a9 9 0 0 1 18 0V22')}</g>
+      <g ${move({ y: mix(-4, 32, fall) })} opacity="${during(falling, 10, 90, 'out')}">${solid(circle(32, 0, 5.5))}</g>
+      <g ${move({ y: dip, wide: 1 + 0.08 * dip, high: 1 - 0.1 * dip, from: [32, 56] })}>${cut(id, solid(BAG), line(`M24 31c0 ${10 + 5 * dip} 16 ${10 + 5 * dip} 16 0`))}</g>`;
   },
 };

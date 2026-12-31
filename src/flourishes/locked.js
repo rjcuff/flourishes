@@ -1,21 +1,15 @@
-import { during, hit, hop } from '../engine/motion.js';
-import { box, circle, cut, line, move, solid, squash, tint } from '../engine/shapes.js';
+import { during, hop, spring } from '../engine/motion.js';
+import { box, circle, cut, line, move, solid } from '../engine/shapes.js';
 
-const KEYHOLE = `${solid(circle(32, 38.5, 3.8))}${line('M32 40v5.5', { width: 4 })}`;
-
-// The shackle swings wide open and slams shut. The lock feels it, and the keyhole turns.
+// The shackle lifts and tilts, clicks home, and the key turns.
 export const locked = {
-  name: 'locked', color: '#ffb02e', length: 1300, impact: 40,
-  sounds: [[30, 'unlock', 0.5, 10], [395, 'lock', 0.9, [10, 14, 45]]],
-  draw(time, id, fill) {
-    const calm = 1 - during(time, 750, 1250, 'linear');
-    const up = during(time, 0, 130, 'out') * (1 - during(time, 290, 400, 'in'));
-    const swing = during(time, 70, 230, 'out') * (1 - during(time, 230, 340));
-    const gulp = -0.05 * hop(time, 20, 130, 380) + 0.14 * hop(time, 395, 445, 560) - 0.06 * hop(time, 520, 610, 760);
-    const turn = 90 * during(time, 400, 520, 'out') * (1 - during(time, 720, 960));
-    const hole = move({ turn, from: [32, 40.5] });
-    const steel = tint('#93a4bd', fill);
-    return `<g ${move({ ...squash(gulp), turn: 5 * hit(time - 400, 2.6, 0.2) * calm })}><g ${move({ y: -9 * up, wide: 1 - 1.7 * swing, from: [43, 30] })}>${line('M21 32V20.5a11 11 0 0 1 22 0V32', { width: 5.8, color: steel })}</g>
-      ${cut(id, solid(box(11, 27, 42, 28, 8.5)), `<g ${hole}>${KEYHOLE}</g>`)}<g opacity="${fill.toFixed(2)}"><g ${hole} color="#7a4a00">${KEYHOLE}</g></g></g>`;
+  name: 'locked', color: '#0ea5c6', length: 1000, impact: 30,
+  sounds: [[0, 'unlock', 0.4, 10], [355, 'lock', 0.9, [10, 14, 45]]],
+  draw(time, id) {
+    const up = spring(time, 1.9, 0.6) * (1 - during(time, 225, 365, 'in'));
+    const land = hop(time, 358, 410, 640);
+    const key = `${solid(circle(32, 38, 3.6))}${line('M32 39v5.5', { width: 4 })}`;
+    return `<g ${move({ wide: 1 - 0.02 * up + 0.05 * land, high: 1 + 0.03 * up - 0.08 * land, from: [32, 55] })}><g ${move({ y: -5 * up, turn: -11 * up, from: [21, 30] })}>${line('M21 31V20.5a11 11 0 0 1 22 0V31', { width: 5.5 })}</g>
+      ${cut(id, solid(box(11.5, 27, 41, 28, 8)), `<g ${move({ turn: -90 * during(time, 0, 170, 'out') * (1 - during(time, 340, 480, 'inOut')), from: [32, 40.5] })}>${key}</g>`)}</g>`;
   },
 };

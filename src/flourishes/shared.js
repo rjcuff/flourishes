@@ -1,5 +1,5 @@
 import { during, hop, mix, spring } from '../engine/motion.js';
-import { circle, line, move, solid } from '../engine/shapes.js';
+import { circle, line, move, solid, weigh } from '../engine/shapes.js';
 
 const FROM = [17, 32];
 const TO = [[46, 16.5], [46, 47.5]];
@@ -16,6 +16,6 @@ export const shared = {
       const end = [mix(FROM[0], x, reach), mix(FROM[1], y, reach)];
       return `${line(`M${FROM.join(' ')}L${end.map((value) => value.toFixed(2)).join(' ')}`, { width: 4.5 })}<g ${move({ wide: 1 + 0.25 * pop, from: end })}>${solid(circle(...end, 8))}</g>`;
     });
-    return `${arms.join('')}<g ${move({ wide: 1 + 0.24 * hop(time, 0, 110, 300), from: FROM })}>${solid(circle(...FROM, 8.5))}</g>`;
+    return `<g ${move(weigh(time, { hit: 110, size: 0.07, turn: 4 }))}>${arms.join('')}<g ${move({ wide: 1 + 0.24 * hop(time, 0, 110, 300), from: FROM })}>${solid(circle(...FROM, 8.5))}</g></g>`;
   },
 };

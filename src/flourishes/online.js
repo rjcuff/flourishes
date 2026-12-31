@@ -1,5 +1,5 @@
 import { during, hop, spring } from '../engine/motion.js';
-import { circle, line, move, solid } from '../engine/shapes.js';
+import { circle, line, move, solid, weigh } from '../engine/shapes.js';
 
 const WAVES = ['M22 38.5a14 14 0 0 1 20 0', 'M12.5 28.5a27.3 27.3 0 0 1 39 0'];
 
@@ -17,6 +17,6 @@ export const online = {
       const seen = isOld ? 1 - during(time, 20, 130, 'out') : during(time, start, start + 60, 'linear');
       return `<g ${move({ wide: size, from: [32, 49] })} opacity="${seen.toFixed(2)}">${line(path, { width: 5.5 })}</g>`;
     }).join('');
-    return `${waves}<g ${move({ y: -6 * jump, wide: 1 + 0.2 * land, high: 1 - 0.18 * land, from: [32, 54] })}>${solid(circle(32, 49, 5))}</g>`;
+    return `<g ${move(weigh(time, { hit: 100, size: 0.05, turn: 0 }))}>${waves}<g ${move({ y: -6 * jump, wide: 1 + 0.2 * land, high: 1 - 0.18 * land, from: [32, 54] })}>${solid(circle(32, 49, 5))}</g></g>`;
   },
 };

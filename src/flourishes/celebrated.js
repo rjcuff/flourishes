@@ -1,5 +1,5 @@
 import { during, hop, mix, spring } from '../engine/motion.js';
-import { circle, cut, line, move, solid } from '../engine/shapes.js';
+import { circle, cut, line, move, solid, weigh } from '../engine/shapes.js';
 
 const MOUTH = [30, 34];
 const PIECES = [
@@ -20,6 +20,6 @@ export const celebrated = {
       const isIn = time >= 80 && time < 108 + late;
       return `<g opacity="${isIn ? 0 : 1}" ${move({ x: mix(MOUTH[0] - x, 0, out), y: mix(MOUTH[1] - y, 0, out), turn: time < 105 ? 0 : mix(-110, 0, out), wide: Math.max(0.2, Math.min(1.15, out)), from: [x, y] })}>${draw()}</g>`;
     });
-    return `${pieces.join('')}<g ${move({ x: -3 * kick, y: 3 * kick, turn: -8 * kick, wide: 1 + 0.12 * kick, from: [12, 52] })}>${cut(id, solid('M22.5 28 36 41.5 13.5 50.5z', { corner: 6 }), line('M17 36.5l10.5 10.5', { width: 3.5 }))}</g>`;
+    return `<g ${move(weigh(time, { hit: 105, size: 0.1, turn: 0 }))}>${pieces.join('')}<g ${move({ x: -3 * kick, y: 3 * kick, turn: -8 * kick, wide: 1 + 0.12 * kick, from: [12, 52] })}>${cut(id, solid('M22.5 28 36 41.5 13.5 50.5z', { corner: 6 }), line('M17 36.5l10.5 10.5', { width: 3.5 }))}</g></g>`;
   },
 };

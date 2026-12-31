@@ -1,23 +1,17 @@
-import { during, hit, hop, mix, spring } from '../engine/motion.js';
-import { box, cut, line, move, solid, squash, tint } from '../engine/shapes.js';
+import { during, hop, mix, spring } from '../engine/motion.js';
+import { box, cut, line, move, solid, weigh } from '../engine/shapes.js';
 
-const FRONT = 'M8 33a7 7 0 0 1 7-7h34a7 7 0 0 1 7 7v14a8 8 0 0 1-8 8H16a8 8 0 0 1-8-8z';
-
-// The card jumps out of the wallet, drops back in, and the clasp snaps.
+// The card slides through, comes back, and its line is signed.
 export const paid = {
-  name: 'paid', color: '#2ebd63', length: 1350, impact: 80,
-  sounds: [[75, 'pick', 0.7, 12], [505, 'success', 0.9, [14, 80, 30]]],
-  draw(time, id, fill) {
-    const calm = 1 - during(time, 800, 1300, 'linear');
-    const crouch = time < 80 ? 0.1 * during(time, 0, 80, 'out') : 0.1 * (1 - spring(time - 80, 3, 0.45)) * (1 - during(time, 420, 480));
-    const gulp = 0.13 * hop(time, 495, 545, 640) - 0.06 * hop(time, 600, 720, 900);
-    const out = during(time, 80, 290, 'out') * (1 - during(time, 340, 505, 'in'));
-    const card = move({ y: -20 * out, turn: 13 * out, from: [30, 40] });
-    const clasp = move({ x: 3 * hit(time - 510, 4, 0.2) * calm, wide: 1 + 0.25 * hop(time, 505, 560, 720), from: [50, 40] });
-    const front = solid(FRONT);
-    return `<g ${move({ ...squash(crouch + gulp), turn: 5 * hit(time - 80, 2, 0.24) * calm })}>
-      ${cut(`${id}-card`, `<g ${card}>${solid(box(13, 14, 36, 26, 5))}</g>`, `${solid(FRONT, { corner: 5 })}<g ${card}>${line('M10 21.5h42', { width: 4.5 })}</g>`).replace('fill="currentColor" mask', `fill="${tint('#ffc53d', fill)}" opacity="${mix(0.5, 1, fill).toFixed(2)}" mask`)}
-      ${cut(id, front, `<g ${clasp}>${solid(box(41, 34, 20, 12, 6))}</g>`)}
-      <g ${clasp}><g opacity="${fill.toFixed(2)}">${solid(box(41, 34, 20, 12, 6), { color: '#fff' })}</g>${solid('M48.5 37.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5z')}</g></g>`;
+  name: 'paid', color: '#2ebd63', length: 1300, impact: 260,
+  sounds: [[0, 'pick', 0.5, 10], [120, 'tick', 0.5, 10], [255, 'success', 0.9, [14, 80, 30]]],
+  draw(time, id) {
+    const back = during(time, 0, 90, 'out') * (1 - during(time, 90, 170, 'in'));
+    const go = during(time, 90, 200, 'in');
+    const home = time < 260 ? 0 : spring(time - 200, 2.4, 0.6);
+    const x = time < 200 ? -6 * back + 14 * go : mix(14, 0, time < 260 ? spring(time - 200, 2.4, 0.6) : home);
+    const signed = during(time, 270, 470, 'out') * (1 - during(time, 1060, 1160, 'in'));
+    const plain = 1 - during(time, 170, 250) * (1 - during(time, 1160, 1260));
+    return `<g ${move(weigh(time, { hit: 255, size: 0.08, turn: 0 }))}><g ${move({ x, turn: -6 * back + 8 * hop(time, 90, 210, 500) })}>${cut(id, solid(box(8.5, 15, 47, 34, 8)), `<rect x="4" y="22.5" width="56" height="6" fill="currentColor"/><g opacity="${plain}">${line('M17.5 39.5h8', { width: 4 })}</g>${line('M34 38.5l3.5 3.5 8-8.5', { width: 4, draw: signed })}`)}</g></g>`;
   },
 };

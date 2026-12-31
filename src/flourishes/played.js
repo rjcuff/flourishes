@@ -1,5 +1,5 @@
 import { during, hit, mix } from '../engine/motion.js';
-import { move, solid } from '../engine/shapes.js';
+import { move, solid, weigh } from '../engine/shapes.js';
 
 // The left and the right half of both signs, corner by corner.
 const HALVES = [
@@ -15,6 +15,6 @@ export const played = {
     const open = during(fill, 0, 1);
     const give = fill * hit(time - 120, 2.8, 0.26) * (1 - during(time, 550, 900));
     const halves = HALVES.map(([play, pause]) => `M${play.map(([x, y], i) => `${mix(x, pause[i][0], open).toFixed(2)} ${mix(y, pause[i][1], open).toFixed(2)}`).join('L')}z`);
-    return `<g ${move({ wide: 1 + 0.14 * give, high: 1 - 0.12 * give, from: [32, 50] })}>${halves.map((half) => solid(half, { corner: 5 })).join('')}</g>`;
+    return `<g ${move(weigh(time, { hit: 80, size: 0.11, turn: 4 }))}><g ${move({ turn: 0 })}>${halves.map((half) => solid(half, { corner: 5 })).join('')}</g></g>`;
   },
 };
