@@ -9,7 +9,7 @@ const star = (x, y, reach) => {
 // The big one turns into itself, and the small ones light up after it.
 export const generated = {
   name: 'generated', color: '#ab7bff', length: 1300, impact: 110,
-  sounds: [[0, 'tap', 0.4, 0], [105, 'like', 0.7, 18], [300, 'pop', 0.5, 10], [390, 'pop', 0.35, 10]],
+  sounds: [[0, 'tap', 0.4, 0], [105, 'like', 0.7, 18], [300, 'pop', 0.5, 10]],
   draw(time) {
     const small = during(time, 0, 110, 'out');
     const size = time < 110 ? 1 - 0.35 * small : 0.65 + 0.35 * spring(time - 110, 2, 0.34);
