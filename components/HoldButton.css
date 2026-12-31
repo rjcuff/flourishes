@@ -1,0 +1,43 @@
+.hold-button {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 48px;
+  padding: 0 20px 0 16px;
+  border: 0;
+  border-radius: 15px;
+  background: color-mix(in srgb, #e5484d 16%, transparent);
+  color: color-mix(in srgb, #ff4d52 72%, currentColor); /* lighter on dark, darker on light */
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 200ms var(--out), color 200ms ease;
+  will-change: transform;
+}
+.hold-button[data-state='holding'] { transform: scale(0.97); color: #fff; }
+.hold-button[data-state='done'] { color: #fff; cursor: default; }
+
+/* It fills up for as long as you hold it. --held comes from the code, from 0 to 1. */
+.hold-button::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #e5484d; transform: scaleX(var(--held, 0)); transform-origin: 0 50%; }
+.hold-button svg > g > g { color: inherit !important; }
+
+.hold-words { display: grid; justify-items: start; }
+.hold-words > span { grid-area: 1 / 1; white-space: nowrap; transition: opacity 150ms linear; }
+.hold-words > span[aria-hidden='true'] { opacity: 0; }
+
+.hold-button:focus-visible { outline: 2px solid #e5484d; outline-offset: 2px; }
+.hold-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hold-button[data-state='holding'] { transform: none; }
+}

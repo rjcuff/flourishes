@@ -1,14 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CallBar } from '../../components/CallBar.jsx';
 import { CartButton } from '../../components/CartButton.jsx';
+import { ClearList } from '../../components/ClearList.jsx';
 import { CopyField } from '../../components/CopyField.jsx';
+import { DeleteButton } from '../../components/DeleteButton.jsx';
 import { FeedbackRow } from '../../components/FeedbackRow.jsx';
 import { FollowButton } from '../../components/FollowButton.jsx';
+import { HoldButton } from '../../components/HoldButton.jsx';
 import { LikeButton } from '../../components/LikeButton.jsx';
 import { MessageBox } from '../../components/MessageBox.jsx';
 import { PasswordField } from '../../components/PasswordField.jsx';
 import { SaveButton } from '../../components/SaveButton.jsx';
 import { StarRating } from '../../components/StarRating.jsx';
+import { SwipeRow } from '../../components/SwipeRow.jsx';
 import { Switch } from '../../components/Switch.jsx';
 import { TaskRow } from '../../components/TaskRow.jsx';
 import { TranslateText } from '../../components/TranslateText.jsx';
@@ -44,6 +48,31 @@ function Undo() {
       {files.map((file) => <UndoRow key={file} name={file} onDelete={() => setFiles((all) => all.filter((other) => other !== file))}><p>{file}</p></UndoRow>)}
     </ul>
   );
+}
+
+const MAILS = ['Your lamp is on its way', 'Lunch on Thursday?', 'Photos from the lake'];
+
+function Swipe() {
+  const [mails, setMails] = useState(MAILS);
+  if (mails.length === 0) return <button type="button" className="pill" onClick={() => setMails(MAILS)}>Put the mails back</button>;
+  return (
+    <ul className="files swipes">
+      {mails.map((mail) => <SwipeRow key={mail} name={mail} onDelete={() => setMails((all) => all.filter((other) => other !== mail))}><p>{mail}</p></SwipeRow>)}
+    </ul>
+  );
+}
+
+const SEARCHES = ['Desk lamp', 'Small round table', 'Wool blanket'].map((name) => ({ id: name, name }));
+
+// It fills up again by itself, so you can do it once more.
+function Clear() {
+  const [searches, setSearches] = useState(SEARCHES);
+  useEffect(() => {
+    if (searches.length > 0) return undefined;
+    const timer = setTimeout(() => setSearches(SEARCHES), 2200);
+    return () => clearTimeout(timer);
+  }, [searches]);
+  return <div className="demo-wide clears"><ClearList title="Recent searches" items={searches} onClear={() => setSearches([])} renderItem={({ name }) => <p>{name}</p>} /></div>;
 }
 
 const TASKS = ['Water the plants', 'Call the landlord', 'Buy a lamp'];
@@ -104,4 +133,8 @@ export const SHOWS = {
   switch: Settings,
   'copy-field': () => <CopyField text={`npm install ${PACKAGE}`} />,
   'undo-row': Undo,
+  'delete-button': () => <DeleteButton onDelete={() => {}} />,
+  'hold-button': () => <HoldButton onDelete={() => {}} />,
+  'swipe-row': Swipe,
+  'clear-list': Clear,
 };

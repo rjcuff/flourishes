@@ -1,0 +1,68 @@
+.delete-button {
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --wide: 116px; /* of one button. Make it wider for longer words */
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: var(--wide) var(--wide);
+  gap: 8px;
+}
+
+/* At rest the two are on top of each other in the middle. Asking pulls them apart. Only their places change. */
+.delete-button > button {
+  position: relative;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  will-change: transform;
+}
+.delete-no {
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  transform: translateX(calc(var(--wide) / 2 + 4px)) scale(0.9);
+  opacity: 0;
+  transition: transform 220ms var(--in-out), opacity 120ms ease 60ms;
+}
+.delete-yes {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #ededed;
+  color: #141414;
+  transform: translateX(calc(var(--wide) / -2 - 4px));
+  transition: transform 220ms var(--in-out), background-color 180ms ease, color 180ms ease;
+}
+.delete-yes svg > g > g { color: inherit !important; }
+
+.delete-button[data-state='asking'] .delete-no { transform: none; opacity: 1; transition: transform 320ms var(--out), opacity 160ms ease 40ms; }
+.delete-button[data-state='asking'] .delete-yes { transform: none; transition: transform 320ms var(--out), background-color 180ms ease, color 180ms ease; }
+.delete-button:not([data-state='idle']) .delete-yes { background: #e5484d; color: #fff; }
+.delete-button[data-state='deleted'] .delete-yes { cursor: default; }
+
+.delete-button > button:active { scale: 0.97; }
+
+.delete-words { display: grid; justify-items: start; }
+.delete-words > span { grid-area: 1 / 1; white-space: nowrap; transition: opacity 150ms linear; }
+.delete-words > span:last-child { opacity: 0; }
+.delete-button[data-state='deleted'] .delete-words > span { opacity: 0; }
+.delete-button[data-state='deleted'] .delete-words > span:last-child { opacity: 1; }
+
+.delete-button > button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.delete-yes:focus-visible { outline-color: #e5484d !important; }
+.delete-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (hover: hover) and (pointer: fine) {
+  .delete-no:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .delete-button > .delete-no { transform: none; transition: opacity 160ms ease; }
+  .delete-button > .delete-yes { transition: background-color 180ms ease; }
+  .delete-button > button:active { scale: none; filter: brightness(0.85); }
+}

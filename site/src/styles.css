@@ -161,6 +161,10 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .check :checked + svg path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 260ms var(--out) 70ms, opacity 1ms linear 70ms; }
 .check :focus-visible + svg { outline: 2px solid var(--ink); outline-offset: 2px; }
 .files { --undo-inset: 14px; width: min(340px, 100%); }
+.swipes { --swipe-back: #1e1e1e; }
+.swipes li + li { margin-top: 6px; }
+.clears { --clear-inset: 14px; --clear-height: 128px; font-size: 14px; }
+.clears li p { padding: 11px 14px; }
 .demo-wide { width: min(340px, 100%); }
 .upload-demo .note { margin-top: 10px; text-align: center; }
 .switches li { display: flex; align-items: center; justify-content: space-between; padding-right: 14px; }

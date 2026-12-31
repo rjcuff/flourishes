@@ -1,0 +1,48 @@
+.clear-list { --out: cubic-bezier(0.23, 1, 0.32, 1); width: 100%; }
+.clear-top { display: flex; align-items: center; justify-content: space-between; padding-left: var(--clear-inset, 0px); }
+.clear-top > span { opacity: 0.55; }
+.clear-top button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px 0 10px;
+  border: 0;
+  border-radius: 18px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  color: inherit;
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 160ms var(--out), background-color 150ms ease, opacity 200ms ease;
+  will-change: transform;
+}
+.clear-top button:active { transform: scale(0.96); }
+.clear-top button[aria-disabled='true'] { cursor: default; }
+
+/* The list keeps its height, so nothing under it jumps. */
+.clear-body { position: relative; min-height: var(--clear-height, 132px); overflow: hidden; }
+.clear-body ul { margin: 0; padding: 0; list-style: none; }
+
+/* The stroke of the broom goes to the left, and takes one row after the other. */
+.clear-list[data-sweeping] li {
+  transform: translateX(-46%) rotate(-2deg);
+  opacity: 0;
+  transition: transform 300ms cubic-bezier(0.5, 0, 0.75, 0.4) var(--wait), opacity 200ms ease calc(var(--wait) + 90ms);
+  will-change: transform;
+}
+.clear-empty { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; opacity: 0; transform: translateY(6px); pointer-events: none; }
+.clear-empty[data-on] { opacity: 0.55; transform: none; transition: opacity 240ms ease, transform 320ms var(--out); }
+
+.clear-top button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+@media (hover: hover) and (pointer: fine) {
+  .clear-top button:not([aria-disabled='true']):hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clear-list[data-sweeping] li { transform: none; transition: opacity 200ms ease; }
+  .clear-empty { transform: none; }
+  .clear-top button:active { transform: none; filter: brightness(0.85); }
+}

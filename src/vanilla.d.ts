@@ -132,6 +132,16 @@ export const flagged: FlourishData;
 export const tuned: FlourishData;
 export const filed: FlourishData;
 export const online: FlourishData;
+export const shredded: FlourishData;
+export const erased: FlourishData;
+export const cleared: FlourishData;
+export const exited: FlourishData;
+export const asked: FlourishData;
+export const blocked: FlourishData;
+export const printed: FlourishData;
+export const scanned: FlourishData;
+export const coded: FlourishData;
+export const painted: FlourishData;
 
 export interface PlayOptions { until?: Promise<unknown>; isQuiet?: boolean }
 

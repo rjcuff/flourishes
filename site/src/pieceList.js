@@ -16,4 +16,8 @@ export const PIECES = [
   { name: 'switch', title: 'Switch', about: 'Reaches out under your finger' },
   { name: 'copy-field', title: 'Copy field', about: 'Picks up the text, then signs for it' },
   { name: 'undo-row', title: 'Delete with undo', about: 'Goes in the bin, and comes back out' },
+  { name: 'delete-button', title: 'Delete button', about: 'Asks once more, in the same place' },
+  { name: 'hold-button', title: 'Hold to delete', about: 'Feeds the page into the shredder' },
+  { name: 'swipe-row', title: 'Swipe to delete', about: 'The lid opens for your finger' },
+  { name: 'clear-list', title: 'Clear all', about: 'One stroke sweeps the list away' },
 ];
