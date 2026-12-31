@@ -2,3 +2,6 @@ node_modules
 dist
 vendor
 *.tgz
+# The recording studio for videos. Only on this computer, never in Git.
+site/reel
+site/reel.html
