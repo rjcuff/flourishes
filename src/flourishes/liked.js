@@ -1,21 +1,18 @@
-import { clamp, during, hop, mix, spring } from '../engine/motion.js';
+import { during, hop, spring } from '../engine/motion.js';
 import { line, move, solid } from '../engine/shapes.js';
 
 const HEART = 'M32 53C20 45 10 36.5 10 25.5 10 18.3 15.4 13 22 13c4.2 0 7.8 2.2 10 5.8C34.2 15.2 37.8 13 42 13c6.6 0 12 5.3 12 12.5C54 36.5 44 45 32 53z';
 
-// It fills up like a glass, the color still sloshes, and then it beats twice.
+// The color grows from the middle, the heart beats once, and a tiny one floats off.
 export const liked = {
-  name: 'liked', color: '#ff4d6d', length: 1200, impact: 30, keeps: true, toggles: true,
-  sounds: [[20, 'pop', 0.4, 8], [270, 'like', 0.9, [10, 60, 20]], [450, 'like', 0.4, 0]],
+  name: 'liked', color: '#ff4d6d', length: 1000, impact: 40, keeps: true, toggles: true,
+  sounds: [[35, 'like', 0.9, [10, 60, 20]]],
   draw(time, id, fill) {
-    const level = time > 0 ? spring(time - 20, 1.7, 0.6) : 1;
-    const calm = time > 0 ? 1 - during(time, 60, 900, 'out') : 0;
-    const top = mix(58, 9, level);
-    const wave = 7 * calm * Math.sin(time / 62);
-    const beat = 0.2 * hop(time, 250, 325, 470) + 0.11 * hop(time, 440, 510, 720);
-    const echo = during(time, 290, 760, 'out');
-    return `<g opacity="${time > 290 ? 0.4 * (1 - echo) : 0}" ${move({ wide: 1 + 0.5 * echo })}>${solid(HEART)}</g>
-      <g ${move({ wide: 1 + beat, high: 1 + 1.15 * beat, turn: -5 * hop(time, 250, 325, 520) + 4 * hop(time, 440, 510, 720), from: [32, 40] })}>${line(HEART)}
-      <clipPath id="${id}-glass"><path d="${HEART}"/></clipPath><g clip-path="url(#${id}-glass)" opacity="${clamp(fill * 4)}">${solid(`M0 ${(top + wave).toFixed(2)}Q16 ${(top - 1.6 * wave - 3 * calm).toFixed(2)} 32 ${top.toFixed(2)}T64 ${(top - wave).toFixed(2)}V70H0z`)}</g></g>`;
+    const beat = hop(time, 40, 200, 520);
+    const settle = time < 40 ? 1 : 0.9 + 0.1 * spring(time - 40, 2, 0.5);
+    const float = during(time < 800 ? time : 0, 170, 800, 'out');
+    const tiny = hop(time, 170, 300, 800);
+    return `<g ${move({ x: 21 + 3 * Math.sin(float * 5), y: -14 - 15 * float, wide: 0.24 * tiny, turn: 14 })} opacity="${time > 170 && time < 800 ? 0.7 : 0}">${solid(HEART)}</g>
+      <g ${move({ wide: settle + 0.09 * beat, high: settle + 0.13 * beat, turn: -6 * beat, from: [32, 46] })}>${line(HEART)}<g ${move({ wide: 0.4 + 0.62 * fill })} opacity="${fill}">${solid(HEART)}</g></g>`;
   },
 };
