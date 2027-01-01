@@ -1,3 +1,4 @@
+import { track } from '@vercel/analytics';
 import { playSound } from 'flourishes';
 import { useId, useLayoutEffect, useRef } from 'react';
 import { PRO_SERVER } from '../project.js';
@@ -61,7 +62,10 @@ export function Price({ plan }) {
   );
 }
 
+// Counts the press and the plan, nothing about who it was. The browser still sends it while the page goes away, and buying never waits for it.
+const countPress = (plan) => { try { track('Get Pro', { plan }); } catch { /* buying matters more */ } };
+
 // A form and not a link, so nothing can start a purchase by only loading an address.
 export function BuyButton({ plan, children }) {
-  return <form action={`${PRO_SERVER}/api/buy`} method="post"><input type="hidden" name="plan" value={plan} /><button className="button big-button">{children}</button></form>;
+  return <form onSubmit={() => countPress(plan)} action={`${PRO_SERVER}/api/buy`} method="post"><input type="hidden" name="plan" value={plan} /><button className="button big-button">{children}</button></form>;
 }
