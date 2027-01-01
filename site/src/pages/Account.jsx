@@ -56,8 +56,8 @@ function useCountdown() {
 }
 
 // One card. The envelope stays while the email field makes room for the code.
-function SignIn({ reason, onRight, onDone }) {
-  const [email, setEmail] = useState('');
+function SignIn({ title = 'Sign in', reason, address = '', onRight, onDone }) {
+  const [email, setEmail] = useState(address);
   const [isSent, setIsSent] = useState(false);
   const [code, setCode] = useState('');
   const [state, setState] = useState('open'); // open, busy, wrong or right
@@ -121,7 +121,7 @@ function SignIn({ reason, onRight, onDone }) {
   return (
     <div className="step" data-state={state}>
       <div className="step-icon">{icon}</div>
-      <h1><Swap way={isSent ? 1 : -1}>{state === 'right' ? 'You are in' : isSent ? 'Check your email' : 'Sign in'}</Swap></h1>
+      <h1><Swap way={isSent ? 1 : -1}>{state === 'right' ? 'You are in' : isSent ? 'Check your email' : title}</Swap></h1>
       {isSent ? (
         <div className="step-part" key="code">
           <p className="lead">We sent a code to <b>{email.trim()}</b></p>
@@ -247,7 +247,7 @@ export default function Account() {
     load();
   }, []);
 
-  // Someone who picked a plan before signing in goes straight on to paying.
+  // Someone who picked a plan and had to sign in first goes straight on to paying.
   const coming = useRef(null);
   async function getAccount() { coming.current = await ask(); }
   function signedIn() {
@@ -261,9 +261,16 @@ export default function Account() {
   if (!account || !from) return <div className="account-page" aria-busy="true" />;
   const { plan, pro, connect } = from;
   const finishConnect = () => { setFrom({ ...from, connect: null }); load(); };
-  const show = !account.email ? 'sign-in' : !account.plan ? (pro === 'waiting' ? null : 'buy') : connect ? 'connect' : 'home';
+  // Whoever paid without an account got one with that email. A code shows that it is theirs.
+  const mustProve = pro === 'prove' && account.mustProve;
+  const signIn = {
+    paid: { title: 'Pro is yours', reason: 'Sign in with the email you paid with.' },
+    waiting: { title: 'Almost there', reason: 'Your payment is on its way. In a minute, sign in with the email you paid with.' },
+    prove: { title: 'Is it you?', reason: 'A quick code first, then your receipts and plan.', address: account.email ?? '' },
+  }[mustProve || pro !== 'prove' ? pro : null] ?? { reason: plan ? 'So Pro has an account to live on. Paying is next.' : connect ? 'Then you connect this computer.' : 'No password. We email you a code.' };
+  const show = mustProve || (!account.email && pro !== 'error') ? 'sign-in' : !account.plan ? (pro === 'waiting' ? null : 'buy') : connect ? 'connect' : 'home';
   const steps = {
-    'sign-in': () => <SignIn reason={plan ? 'So Pro has an account to live on. Paying is next.' : connect ? 'Then you connect this computer.' : 'No password. We email you a code.'} onRight={getAccount} onDone={signedIn} />,
+    'sign-in': () => <SignIn {...signIn} onRight={getAccount} onDone={signedIn} />,
     buy: () => <Buy first={plan} canBuy={account.canBuy} />,
     connect: () => <Connect request={connect} onDone={finishConnect} />,
     home: () => <Home account={account} isNew={pro === 'welcome'} onChange={load} />,
@@ -272,7 +279,7 @@ export default function Account() {
     <div className="account-page">
       <form ref={buying} action={`${PRO_SERVER}/api/buy`} method="post" hidden><input name="plan" defaultValue={plan ?? ''} /></form>
       {pro === 'error' && !account.plan && <p className="problem" role="alert">The payment did not go through. Please try again.</p>}
-      {pro === 'waiting' && !account.plan && <p className="lead" role="status">Your payment is still on its way. Look again in a minute.</p>}
+      {pro === 'waiting' && account.email && !account.plan && <p className="lead" role="status">Your payment is still on its way. Look again in a minute.</p>}
       {show && <CardStage id={show}>{steps[show]()}</CardStage>}
     </div>
   );

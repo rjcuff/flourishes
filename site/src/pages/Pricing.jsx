@@ -11,6 +11,7 @@ const QUESTIONS = [
   ['How do I get it into my app?', <>Run <code>npx flourishes add glass</code> or <code>add arcade</code>. The first time, your browser opens and you press Connect. The code goes into your project, and you can change all of it.</>],
   ['Can I change the pack later?', 'Yes. Both have the same names, so only the import changes.'],
   ['What if I stop paying?', 'What you added stays in your project and keeps working. You get no new packs and no updates.'],
+  ['Do I need an account first?', 'No. Just pay. Your account is made from the email you pay with.'],
   ['Can I change my plan later?', 'Yes, on your account page. If you go from monthly or yearly to lifetime, the old plan stops by itself.'],
   ['Does free stay free?', 'Yes. Everything that is free today stays free.'],
 ];
