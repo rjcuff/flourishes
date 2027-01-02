@@ -6,7 +6,7 @@ import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
 
 const FREE = [`${LIBRARY.length} icons with sound and haptics`, `${PIECES.length} small components`, 'Skill and MCP for your agent'];
-const PRO = ['Everything in Free', 'Glass and Arcade packs', '114 more icons, 50 more sounds', 'Built components and flows', 'Motion for menus, dialogs and more', 'Better skills and MCP for your agent'];
+const PRO = ['Everything in Free', 'Glass and Arcade packs', '170 more icons, 50 more sounds', 'Built components and flows', 'Motion for menus, dialogs and more', 'Better skills and MCP for your agent'];
 const QUESTIONS = [
   ['How do I get it into my app?', <>Run <code>npx flourishes add glass</code> or <code>add arcade</code>. The first time, your browser opens and you press Connect. The code goes into your project, and you can change all of it.</>],
   ['Can I change the pack later?', 'Yes. Both have the same names, so only the import changes.'],

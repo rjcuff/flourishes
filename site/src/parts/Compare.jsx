@@ -159,7 +159,7 @@ export function TwoFeels() {
 }
 
 const ROWS = [
-  ['Icons', `${LIBRARY.length}`, <>{LIBRARY.length} <b>+ 57 in each pack</b></>],
+  ['Icons', `${LIBRARY.length}`, <>{LIBRARY.length} <b>+ 85 in each pack</b></>],
   ['Sounds', '28', <>28 <b>+ 25 in each pack</b></>],
   ['Components', `${PIECES.length} small ones`, <>{PIECES.length} <b>+ 6 big ones</b></>],
   ['Packs', 'No', <b>Glass and Arcade</b>],
