@@ -27,6 +27,7 @@ const HELP = `
 
   npx flourishes pro motion src     find movement that feels wrong, and how to fix it
   npx flourishes pro plan src       every button, and what it deserves
+  npx flourishes pro switch soft src  what changes when an app takes another pack. --write does it
   npx flourishes pro draw arcade my-icon   a start for an icon in the style of a pack
   npx flourishes pro look <file>    check that icon, and take a picture of every frame
 
@@ -106,11 +107,13 @@ async function addPro(names, folder) {
     await mkdir(dirname(place), { recursive: true });
     await save(relative(root, place), text);
   }
-  if (names.includes('motion')) console.log(`\nImport ${folder}/motion/motion.css once. For Arcade, put data-feel="arcade" on <html>.`);
+  if (names.includes('motion')) console.log(`\nImport ${folder}/motion/motion.css once. For Arcade or Soft, put data-feel="arcade" or data-feel="soft" on <html>.`);
   if (names.every((name) => name === 'motion' || name === 'pro-skill')) return;
-  const pack = names.findLast((name) => name === 'glass' || name === 'arcade') ?? 'glass';
-  console.log(`\nImport from ${folder}/${pack} instead of 'flourishes', and everything sounds and looks like ${pack === 'glass' ? 'Glass' : 'Arcade'}.`);
+  const pack = names.findLast((name) => Object.hasOwn(PACKS, name)) ?? 'glass';
+  console.log(`\nImport from ${folder}/${pack} instead of 'flourishes', and everything sounds and looks like ${PACKS[pack]}.`);
 }
+
+const PACKS = { glass: 'Glass', arcade: 'Arcade', soft: 'Soft' };
 
 const commands = {
   async login() {
@@ -203,14 +206,16 @@ const commands = {
   },
   async pro(words) {
     const like = takeOption(words, 'like', true);
+    const write = Boolean(takeOption(words, 'write'));
     const [tool, first, second] = words;
     const input = {
       motion: () => ({ folder: resolve(first ?? '.') }),
       plan: () => ({ folder: resolve(first ?? '.') }),
+      switch: () => ({ pack: first, folder: resolve(second ?? '.'), write }),
       draw: () => ({ pack: first, name: second, like }),
       look: () => ({ file: resolve(first ?? fail('Which file?')) }),
     }[tool];
-    if (!input) fail('Which one? There is: motion, plan, draw and look.');
+    if (!input) fail('Which one? There is: motion, plan, switch, draw and look.');
     const { text, image, isWrong, name } = await runPro(tool, input()).catch((error) => fail(error.message));
     console.log(text);
     if (image) {

@@ -1,5 +1,13 @@
 # Changes
 
+## 0.10.0
+
+- Pro: a third pack, Soft, with 85 icons stuffed like a pillow and 25 sounds of felt on wood. `npx flourishes add soft`
+- Pro: Glass and Arcade have all 85 icons now
+- Pro: `plan-picker`, `invite-team` and `booking`
+- Pro: `switch_pack` moves an app from one pack to another, in the MCP server and as `npx flourishes pro switch soft src`
+- Pro: the skill knows what buttons, waits and errors should say
+
 ## 0.9.0
 
 - 10 new icons: shredded, erased, cleared, exited, asked, blocked, printed, scanned, coded and painted. That makes 85

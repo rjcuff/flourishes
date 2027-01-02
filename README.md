@@ -24,7 +24,7 @@ Press it. You see it, you hear it, and on a phone you feel it.
 - **Feel Agent** finds the buttons, waits and errors that nothing answers: `npx flourishes scan`
 - **A skill and an MCP server** for coding agents, below
 
-**Pro** adds matching packs: Glass, and Arcade, made of pixels. `npx flourishes add arcade` puts one in your project, and the first time it asks you to connect your account. Your agent also gets tools to plan the feel of an app, check its motion and draw new icons in the same style. See [pricing](https://flourishes.dev/pricing).
+**Pro** adds matching packs: Glass, Arcade, made of pixels, and Soft, stuffed like a pillow. `npx flourishes add arcade` puts one in your project, and the first time it asks you to connect your account. Your agent also gets tools to plan the feel of an app, check its motion and draw new icons in the same style. See [pricing](https://flourishes.dev/pricing).
 
 `npx flourishes list` shows every flourish and component, and when to use it.
 

@@ -54,7 +54,7 @@ server.registerTool('list_logos', {
 }));
 
 server.registerTool('list_pro', {
-  description: 'The parts of Flourishes Pro: Glass and Arcade, two packs of icons and sounds that give a whole app one feel, big React components like a checkout or a streak counter, and a skill. They need a Pro account. The tools plan_feel, check_motion, draw_icon and look_at_icon come with it.',
+  description: 'The parts of Flourishes Pro: Glass, Arcade and Soft, three packs of icons and sounds that give a whole app one feel, big React components like a checkout, a plan picker or a booking, and a skill. They need a Pro account. The tools plan_feel, check_motion, switch_pack, draw_icon and look_at_icon come with it.',
   annotations: reads,
 }, () => say({ parts: PRO, add: 'npx flourishes add glass checkout', connect: 'npx flourishes login' }));
 
@@ -81,6 +81,7 @@ const usePro = (tool) => async (input) => {
     return { ...say(error.message), isError: true };
   }
 };
+const PACKS = ['glass', 'arcade', 'soft'];
 const folder = z.string().default('.').describe('The folder of the app');
 
 server.registerTool('plan_feel', {
@@ -95,10 +96,16 @@ server.registerTool('check_motion', {
   annotations: { ...reads, openWorldHint: true },
 }, usePro('motion'));
 
+server.registerTool('switch_pack', {
+  description: 'Pro. Moves an app to another pack: every import, the big components and the feel of menus and dialogs. Without write it only lists what would change. The new pack has to be in the project first, with `npx flourishes add <pack>`.',
+  inputSchema: { folder, pack: z.enum(PACKS), write: z.boolean().default(false).describe('Change the files') },
+  annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+}, usePro('switch'));
+
 server.registerTool('draw_icon', {
-  description: 'Pro. Everything to draw a new animated icon in the style of the Glass or the Arcade pack: the rules, the helpers, a start, and the code of an icon that is close. Then write the file and use look_at_icon.',
+  description: 'Pro. Everything to draw a new animated icon in the style of the Glass, the Arcade or the Soft pack: the rules, the helpers, a start, and the code of an icon that is close. Then write the file and use look_at_icon.',
   inputSchema: {
-    pack: z.enum(['glass', 'arcade']),
+    pack: z.enum(PACKS),
     name: z.string().describe('In small letters, like plant-watered'),
     like: z.string().optional().describe('An icon of the pack that is close to it, like added'),
   },

@@ -294,7 +294,8 @@ code, pre { font-family: var(--mono); font-size: 13px; }
 .more { display: grid; justify-items: center; width: 100%; margin-top: clamp(48px, 7vw, 88px); text-align: center; }
 .more h2 { font-size: clamp(26px, 3.4vw, 34px); font-weight: 500; line-height: 1.15; letter-spacing: -0.035em; text-wrap: balance; }
 .more .lead { margin-top: 10px; }
-.feel-picker { width: 270px; margin-top: 24px; }
+.feel-picker { grid-template-columns: repeat(4, 1fr); width: min(340px, 100%); margin-top: 24px; }
+.feel-picker::before { width: calc((100% - 8px) / 4); }
 .boths { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; width: min(800px, 100%); margin-top: 20px; }
 .both { position: relative; display: grid; place-items: center; aspect-ratio: 1; padding: 0; border: 0; border-radius: 24px; background: var(--card); color: var(--ink); cursor: pointer; touch-action: manipulation; user-select: none; -webkit-tap-highlight-color: transparent; }
 .both > svg, .both > canvas { grid-area: 1 / 1; transition: opacity 200ms ease calc(var(--turn) * 60ms), transform 160ms var(--out); }

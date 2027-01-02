@@ -6,9 +6,10 @@ import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
 import ARCADE from './arcadeIcons.json';
 import GLASS from './glassIcons.json';
+import SOFT from './softIcons.json';
 
 // The packs, and where their pictures and sounds are.
-const PACKS = { glass: { ...GLASS, title: 'Glass', files: '/pro/' }, arcade: { ...ARCADE, title: 'Arcade', files: '/pro/arcade/' } };
+const PACKS = { glass: { ...GLASS, title: 'Glass', files: '/pro/' }, arcade: { ...ARCADE, title: 'Arcade', files: '/pro/arcade/' }, soft: { ...SOFT, title: 'Soft', files: '/pro/soft/' } };
 const FEELS = [['free', 'Free'], ...Object.entries(PACKS).map(([pack, { title }]) => [pack, title])];
 const ICONS = Object.keys(GLASS.icons).map((name) => LIBRARY.find((entry) => entry.name === name));
 const MIX_TIME = 110; // ms. From where it stands to the start
@@ -100,7 +101,7 @@ function Both({ entry, feel, turn, isNear }) {
   const button = useRef(null);
   const svg = useRef(null);
   const canvases = useRef({});
-  const players = useRef({}); // free, glass and arcade
+  const players = useRef({}); // free, and every pack
   const last = useRef(feel);
   const id = `both${useId().replace(/\W/g, '')}`;
 
@@ -141,7 +142,7 @@ function Both({ entry, feel, turn, isNear }) {
 const useFirst = (make) => useState(make)[0];
 
 export function TwoFeels() {
-  const [feel, setFeel] = useState('arcade');
+  const [feel, setFeel] = useState('soft');
   const [isNear, setIsNear] = useState(false);
   const section = useRef(null);
   useInView(section, (isVisible) => { if (isVisible) setIsNear(true); }, { rootMargin: '300px' });
@@ -161,8 +162,8 @@ export function TwoFeels() {
 const ROWS = [
   ['Icons', `${LIBRARY.length}`, <>{LIBRARY.length} <b>+ 85 in each pack</b></>],
   ['Sounds', '28', <>28 <b>+ 25 in each pack</b></>],
-  ['Components', `${PIECES.length} small ones`, <>{PIECES.length} <b>+ 6 big ones</b></>],
-  ['Packs', 'No', <b>Glass and Arcade</b>],
+  ['Components', `${PIECES.length} small ones`, <>{PIECES.length} <b>+ 9 big ones</b></>],
+  ['Packs', 'No', <b>Glass, Arcade and Soft</b>],
   ['Haptics', 'Made for each icon', 'Made for each icon'],
   ['Skill for your agent', 'Fixes what feels dead', <b>Gives the whole app one feel</b>],
   ['MCP server', 'Finds dead spots', <b>Plans and checks your motion</b>],
