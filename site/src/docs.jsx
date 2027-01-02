@@ -80,7 +80,7 @@ export const DOCS = [
       { title: 'Then ask', list: [['"Add a like button that feels good"'], ['"Use flourishes to fix the dead spots"'], ['"Make a flourish for when someone checks in"']] },
       {
         title: 'What the MCP server can do', text: 'It only reads.',
-        list: [['list_flourishes, get_flourish', 'The icons, when to use them, and their code'], ['list_components, get_component', 'The same for components'], ['list_logos', 'The company logos, and how to use them'], ['find_dead_spots', 'Runs Feel Agent on a folder'], ['plan_feel, check_motion', 'Pro. What every button deserves, and which animations feel wrong'], ['draw_icon, look_at_icon', 'Pro. New icons in the style of a pack, and a picture of every frame']],
+        list: [['list_flourishes, get_flourish', 'The icons, when to use them, and their code'], ['list_components, get_component', 'The same for components'], ['list_logos', 'The company logos, and how to use them'], ['find_dead_spots', 'Runs Feel Agent on a folder'], ['plan_feel, check_motion', 'Pro. What every button deserves, and which animations feel wrong'], ['switch_pack', 'Pro. Moves your app to another pack'], ['draw_icon, look_at_icon', 'Pro. New icons in the style of a pack, and a picture of every frame']],
       },
     ],
   },

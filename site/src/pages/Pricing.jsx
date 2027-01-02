@@ -6,10 +6,10 @@ import { LIBRARY } from '../library.js';
 import { PIECES } from '../pieceList.js';
 
 const FREE = [`${LIBRARY.length} icons with sound and haptics`, `${PIECES.length} small components`, 'Skill and MCP for your agent'];
-const PRO = ['Everything in Free', 'Glass, Arcade and Soft packs', '255 more icons, 75 more sounds', 'Built components and flows', 'Motion for menus, dialogs and more', 'Better skills and MCP for your agent'];
+const PRO = ['Everything in Free', 'Glass, Arcade and Soft packs', '255 more icons, 75 more sounds', '9 big components, like a checkout', 'Motion for menus, dialogs and more', 'Better skills and MCP for your agent'];
 const QUESTIONS = [
   ['How do I get it into my app?', <>Run <code>npx flourishes add glass</code>, <code>add arcade</code> or <code>add soft</code>. The first time, your browser opens and you press Connect. The code goes into your project, and you can change all of it.</>],
-  ['Can I change the pack later?', 'Yes. Both have the same names, so only the import changes.'],
+  ['Can I change the pack later?', 'Yes. They all have the same names, so only the import changes. Your agent can do it for you.'],
   ['What if I stop paying?', 'What you added stays in your project and keeps working. You get no new packs and no updates.'],
   ['Do I need an account first?', 'No. Just pay. Your account is made from the email you pay with.'],
   ['Can I change my plan later?', 'Yes, on your account page. If you go from monthly or yearly to lifetime, the old plan stops by itself.'],
